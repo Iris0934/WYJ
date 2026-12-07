@@ -7,3 +7,11 @@
 - 01-03 将 70 个编号及复合规则分配到任务卡，建立 [unittest 发现入口与证据约定](../tests/development/README.md)。首次发现 0 项、退出非零。加入矩阵实查后定位并修复 D02 的责任阶段漏记，专项复测及 WSL2 回归均为 2 项通过。按 04-07 校正基础内置范围，05-04 负责实际用户函数副作用验证。[协作摘要](../agent_logs/interpreter/phase_01/task_01-03.md)保留全部尝试。
 - 阶段 01 收尾。用户反馈“阶段一初步人工验收通过”，并确认 `.wyj` 为标准扩展名，现行规范无强制扩展名要求时，CLI 按文件内容分析和执行。复核 §2、§2.3、§13.2，确认决定与现行条款无冲突，更新[规范审查](SPEC_REVIEW.md)、[CLI 接口](MODULE_INTERFACES.md)和[任务状态](TASK_STATUS.md)。收尾基于 `dev/phase-01-init` 的 `b75ee1b`，范围为交付核对和文档记录。通过当前会话 ID 定位 Codex 本地原件，仅核对会话元数据，归档待用户审查。
 - 收尾核对基线之外的 22 个交付文件（含 9 个证据文件）、文档相对链接及三张任务卡的提交。PowerShell 管道首次传入内联核查脚本时，中文状态断言因编码失败。改用 UTF-8 传入后，交付核查、规范原件比较和 `git diff --check` 均通过。Windows 中运行 `python -X utf8 -B -m unittest discover -s tests/development -p 'test_*.py' -v`，退出 0，2 项矩阵测试通过。
+- 02-01 完成源文件规范化、Token 和 Unicode 位置基础。目标 WSL2 基线 2 项、专项 8 项、完整回归 10 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-01.md)
+- 02-02 实现 ASCII 名称、保留字及最长符号匹配。WSL2 专项 5 项、完整回归 15 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-02.md)
+- 02-03 实现十进制数字、指数、点号及资源异常处理。WSL2 专项 6 项、完整回归 21 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-03.md)
+- 02-04 完成双引号字符串、五种转义及位置诊断。WSL2 专项 7 项、完整回归 28 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-04.md)
+- 02-05 实现注释、括号栈、逻辑行与精确 EOF。WSL2 专项 8 项、完整回归 36 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-05.md)
+- 02-06 完成阶段 02 词法验收，复现并修复数值转换时的 E_RESOURCE 路径。WSL2 最终专项 6 项、完整回归 42 项通过，留存失败和实际 Token 输出。[协作摘要](../agent_logs/interpreter/phase_02/task_02-06.md)
+- 阶段 02 收尾。用户确认初步人工验收通过，授权提取和审查会话副本，确认后再提交。基线为 `dev/phase-02-lexer` 的 `dcaeff6`。按六张任务卡核对单个源会话中的回归和提交事件，生成含 159 条记录的阶段副本。已移除个人账户和客户端内部元数据，保留内容的常见凭据和隐私模式扫描未命中，回读验证及原件阶段记录比对通过。[归档索引与删减说明](../agent_logs/README.md#阶段-02-会话归档)
+- 用户确认可以提交阶段 02 会话副本。复核副本仍为 291,988 字节，SHA-256 与先前审查结果一致。本次独立提交范围为会话副本、归档索引、开发日志和任务状态。

@@ -1,0 +1,18 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_lexer_foundation.py -v
+test_empty_and_whitespace_have_exact_eof_position (test_lexer_foundation.CursorTests.test_empty_and_whitespace_have_exact_eof_position) ... ok
+test_peek_does_not_move_and_advance_counts_physical_positions (test_lexer_foundation.CursorTests.test_peek_does_not_move_and_advance_counts_physical_positions) ... ok
+test_unrecognized_character_produces_classified_diagnostic (test_lexer_foundation.CursorTests.test_unrecognized_character_produces_classified_diagnostic) ... ok
+test_invalid_utf8_has_normalized_position (test_lexer_foundation.SourceTests.test_invalid_utf8_has_normalized_position) ... ok
+test_isolated_cr_and_nul_are_source_errors_even_in_comments_or_strings (test_lexer_foundation.SourceTests.test_isolated_cr_and_nul_are_source_errors_even_in_comments_or_strings) ... ok
+test_normalizes_single_bom_and_crlf (test_lexer_foundation.SourceTests.test_normalizes_single_bom_and_crlf) ... ok
+test_reads_path_as_bytes_and_maps_missing_file (test_lexer_foundation.SourceTests.test_reads_path_as_bytes_and_maps_missing_file) ... ok
+test_retains_second_bom_as_source_character (test_lexer_foundation.SourceTests.test_retains_second_bom_as_source_character) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

@@ -1,0 +1,62 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_lexer_conformance.py -v
+test_deep_delimiters_and_long_comment_are_consumed_to_eof (test_lexer_conformance.LexerConformanceTests.test_deep_delimiters_and_long_comment_are_consumed_to_eof) ... ok
+test_lexer_leaves_jump_context_to_later_layers (test_lexer_conformance.LexerConformanceTests.test_lexer_leaves_jump_context_to_later_layers) ... ok
+test_multiline_lex_error_reports_first_unconsumed_invalid_character (test_lexer_conformance.LexerConformanceTests.test_multiline_lex_error_reports_first_unconsumed_invalid_character) ... ok
+test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic (test_lexer_conformance.LexerConformanceTests.test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic) ...
+  test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic (test_lexer_conformance.LexerConformanceTests.test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic) (converter='int') ... ERROR
+  test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic (test_lexer_conformance.LexerConformanceTests.test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic) (converter='float') ... ERROR
+test_second_starting_bom_is_not_ignored (test_lexer_conformance.LexerConformanceTests.test_second_starting_bom_is_not_ignored) ... ok
+test_spec_example_has_complete_token_stream_and_exact_ranges (test_lexer_conformance.LexerConformanceTests.test_spec_example_has_complete_token_stream_and_exact_ranges) ... ok
+
+======================================================================
+ERROR: test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic (test_lexer_conformance.LexerConformanceTests.test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic) (converter='int')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/GitHub/WYJ/tests/development/test_lexer_conformance.py", line 81, in test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic
+    _lexer(data).tokenize()
+  File "/mnt/d/GitHub/WYJ/interpreter/lexer.py", line 118, in tokenize
+    token = self._scan_number(start)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/GitHub/WYJ/interpreter/lexer.py", line 237, in _scan_number
+    integer = int(lexeme, 10)
+              ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+MemoryError
+
+======================================================================
+ERROR: test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic (test_lexer_conformance.LexerConformanceTests.test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic) (converter='float')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/GitHub/WYJ/tests/development/test_lexer_conformance.py", line 81, in test_numeric_conversion_memory_error_is_mapped_to_resource_diagnostic
+    _lexer(data).tokenize()
+  File "/mnt/d/GitHub/WYJ/interpreter/lexer.py", line 118, in tokenize
+    token = self._scan_number(start)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/GitHub/WYJ/interpreter/lexer.py", line 229, in _scan_number
+    value = float(lexeme)
+            ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+MemoryError
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.029s
+
+FAILED (errors=2)
+退出码 1
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

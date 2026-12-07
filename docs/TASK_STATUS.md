@@ -7,12 +7,12 @@
 | 01-01 | 语言规范审查与歧义记录 | DONE | [协作摘要](../agent_logs/interpreter/phase_01/task_01-01.md)、[专项](../agent_logs/interpreter/phase_01/evidence/01-01_attempt01_spec.txt) | 回归入口由 01-03 建立 |
 | 01-02 | 建立项目目录与模块接口 | DONE | [协作摘要](../agent_logs/interpreter/phase_01/task_01-02.md)、[WSL2 导入](../agent_logs/interpreter/phase_01/evidence/01-02_attempt01_wsl_import.txt) | 回归入口由 01-03 建立 |
 | 01-03 | 建立规范实现矩阵与开发测试框架 | DONE | [协作摘要](../agent_logs/interpreter/phase_01/task_01-03.md)、[WSL2 回归](../agent_logs/interpreter/phase_01/evidence/01-03_attempt04_wsl_regression.txt) | 语义用例随责任卡实现 |
-| 02-01 | Token 类型、源码位置与扫描基础 | TODO | — | — |
-| 02-02 | 标识符、关键字及运算符识别 | TODO | — | — |
-| 02-03 | 整数、浮点数和科学计数法识别 | TODO | — | — |
-| 02-04 | 字符串及转义字符处理 | TODO | — | — |
-| 02-05 | 注释、括号、逻辑行和 EOF 处理 | TODO | — | — |
-| 02-06 | 词法错误处理与完整回归测试 | TODO | — | — |
+| 02-01 | Token 类型、源码位置与扫描基础 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-01.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-01_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-01_attempt01_regression.txt) | 完整逻辑行及 EOF 留 02-05 |
+| 02-02 | 标识符、关键字及运算符识别 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-02.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-02_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-02_attempt01_regression.txt) | — |
+| 02-03 | 整数、浮点数和科学计数法识别 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-03.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-03_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-03_attempt01_regression.txt) | 独立 .5、5. 的语法拒绝留阶段 03 |
+| 02-04 | 字符串及转义字符处理 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-04.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-04_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-04_attempt01_regression.txt) | — |
+| 02-05 | 注释、括号、逻辑行和 EOF 处理 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-05.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-05_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-05_attempt01_regression.txt) | L04 的语法拒绝留 03-04 |
+| 02-06 | 词法错误处理与完整回归测试 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-06.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-06_attempt03_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-06_attempt03_regression.txt) | 语法拒绝留阶段 03 |
 | 03-01 | AST 节点定义与 Parser 基础设施 | TODO | — | — |
 | 03-02 | 基础表达式与运算符优先级 | TODO | — | — |
 | 03-03 | 数组、记录、下标、成员访问及调用表达式 | TODO | — | — |
@@ -46,7 +46,9 @@
 
 ## 阶段人工验收（由用户确认，Agent 不得代勾）
 
-2026-12-07 用户确认阶段 01 初步人工验收通过。CLI 扩展名事项已决，列入 04-07 的接口与验证计划。原始会话文件已定位，待用户审查归档。阶段 02 待用户另行授权。[规范审查记录](SPEC_REVIEW.md) · [协作记录索引](../agent_logs/README.md)
+2026-12-07 用户先确认阶段 01 初步人工验收通过，随后确认正式验收通过并已合并到 main（本地核对为 `6a67304`）。CLI 扩展名事项已决，列入 04-07 的接口与验证计划。阶段 01 原始会话文件已定位，归档状态待用户确认。[规范审查记录](SPEC_REVIEW.md) · [协作记录索引](../agent_logs/README.md)
+
+2026-12-07 用户确认阶段 02 初步人工验收通过。覆盖 02-01 至 02-06 的会话归档副本已完成凭据与隐私审查，用户批准独立提交。阶段 03 待另行授权。[会话副本](../agent_logs/transcripts/phase_02.jsonl) · [归档说明](../agent_logs/README.md#阶段-02-会话归档)
 
 - [ ] 阶段 01：规范审查与工程初始化（卡证据及阶段必测项已核对）
 - [ ] 阶段 02：Lexer 词法分析器（卡证据及阶段必测项已核对）

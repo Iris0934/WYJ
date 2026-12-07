@@ -1,0 +1,16 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_lexer_numbers.py -v
+test_integer_host_limit_is_reported_as_resource_error (test_lexer_numbers.NumberTests.test_integer_host_limit_is_reported_as_resource_error) ... ok
+test_integers_and_floats_preserve_lexeme_and_type (test_lexer_numbers.NumberTests.test_integers_and_floats_preserve_lexeme_and_type) ... ok
+test_invalid_exponents_suffix_and_nonfinite_literals (test_lexer_numbers.NumberTests.test_invalid_exponents_suffix_and_nonfinite_literals) ... ok
+test_minus_and_dot_boundaries_are_separate_tokens (test_lexer_numbers.NumberTests.test_minus_and_dot_boundaries_are_separate_tokens) ... ok
+test_non_ascii_digit_does_not_extend_literal (test_lexer_numbers.NumberTests.test_non_ascii_digit_does_not_extend_literal) ... ok
+test_special_spellings_remain_identifiers (test_lexer_numbers.NumberTests.test_special_spellings_remain_identifiers) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

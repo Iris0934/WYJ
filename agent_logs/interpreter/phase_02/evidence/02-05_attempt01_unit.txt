@@ -1,0 +1,18 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_lexer_lines.py -v
+test_blank_physical_lines_and_comment_line_endings_are_preserved (test_lexer_lines.LogicalLineTests.test_blank_physical_lines_and_comment_line_endings_are_preserved) ... ok
+test_bracket_errors_have_syntax_code_and_exact_position (test_lexer_lines.LogicalLineTests.test_bracket_errors_have_syntax_code_and_exact_position) ... ok
+test_empty_or_comment_only_file_has_no_synthetic_newline (test_lexer_lines.LogicalLineTests.test_empty_or_comment_only_file_has_no_synthetic_newline) ... ok
+test_lf_and_crlf_match_and_indentation_changes_only_positions (test_lexer_lines.LogicalLineTests.test_lf_and_crlf_match_and_indentation_changes_only_positions) ... ok
+test_nested_brackets_suppress_newlines_and_ignore_string_comment_brackets (test_lexer_lines.LogicalLineTests.test_nested_brackets_suppress_newlines_and_ignore_string_comment_brackets) ... ok
+test_outside_operator_keeps_line_boundary_for_parser (test_lexer_lines.LogicalLineTests.test_outside_operator_keeps_line_boundary_for_parser) ... ok
+test_real_newline_prevents_extra_newline_before_eof (test_lexer_lines.LogicalLineTests.test_real_newline_prevents_extra_newline_before_eof) ... ok
+test_synthetic_newline_uses_eof_position_without_moving_cursor (test_lexer_lines.LogicalLineTests.test_synthetic_newline_uses_eof_position_without_moving_cursor) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

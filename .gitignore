@@ -2,7 +2,7 @@
 # Agent 开发提示词
 # ====================
 /prompts/
-/transcripts/
+transcripts/
 
 # ====================
 # Python 缓存及字节码
