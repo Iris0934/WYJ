@@ -40,4 +40,5 @@
 | 03-01 | [协作摘要](interpreter/phase_03/task_03-01.md) | [专项](interpreter/phase_03/evidence/03-01_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-01_attempt01_regression.txt) | `79b0b9e` | 待用户核对归档 |
 | 03-02 | [协作摘要](interpreter/phase_03/task_03-02.md) | [专项](interpreter/phase_03/evidence/03-02_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-02_attempt01_regression.txt) | `ef3d5e7` | 待用户核对归档 |
 | 03-03 | [协作摘要](interpreter/phase_03/task_03-03.md) | [专项](interpreter/phase_03/evidence/03-03_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-03_attempt01_regression.txt) | `15e6e05` | 待用户核对归档 |
-| 03-04 | [协作摘要](interpreter/phase_03/task_03-04.md) | [专项](interpreter/phase_03/evidence/03-04_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-04_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_03/task_03-04.md` | 待用户核对归档 |
+| 03-04 | [协作摘要](interpreter/phase_03/task_03-04.md) | [专项](interpreter/phase_03/evidence/03-04_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-04_attempt01_regression.txt) | `58a3b81` | 待用户核对归档 |
+| 03-05 | [协作摘要](interpreter/phase_03/task_03-05.md) | [专项](interpreter/phase_03/evidence/03-05_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-05_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_03/task_03-05.md` | 待用户核对归档 |

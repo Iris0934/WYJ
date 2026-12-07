@@ -72,12 +72,23 @@ class Parser:
         self._skip_newlines()
 
     def _statement(self) -> ast.Stmt:
-        """按 §12.1 分流标识符起始的调用和赋值，左值仅从名称起步。"""
+        """按 §12 选择语句产生式，标识符起始由后继 Token 分流。"""
         if (keyword := self._match(TokenKind.LET)) is not None:
             name = self._read_name("a variable name after let")
             self._expect(TokenKind.ASSIGN, "':=' after the variable name")
             initializer = self._expression()
             return ast.Declaration(name, initializer, span=_cover(keyword.span, initializer.span))
+        if (keyword := self._match(TokenKind.WHEN)) is not None:
+            return self._when(keyword)
+        if (keyword := self._match(TokenKind.WHILE)) is not None:
+            condition = self._expression()
+            body, end = self._closed_block()
+            return ast.While(condition, body, span=_cover(keyword.span, end.span))
+        if (keyword := self._match(TokenKind.REPEAT)) is not None:
+            count = self._expression()
+            self._expect(TokenKind.TIMES, "'times' after the repeat count")
+            body, end = self._closed_block()
+            return ast.Repeat(count, body, span=_cover(keyword.span, end.span))
 
         name = self._read_name("a statement")
         if self._peek().kind is TokenKind.LPAREN:
@@ -90,6 +101,54 @@ class Parser:
         self._expect(TokenKind.ASSIGN, "':=' after the assignment target")
         value = self._expression()
         return ast.Assignment(target, value, span=_cover(name.span, value.span))
+
+    def _when(self, keyword: Token) -> ast.When:
+        """解析有序分支，otherwise when 与独立 otherwise 共用外层 end。"""
+        branches = [self._conditional_branch(keyword)]
+        otherwise = None
+        while (next_branch := self._match(TokenKind.OTHERWISE)) is not None:
+            if self._match(TokenKind.WHEN) is not None:
+                branches.append(self._conditional_branch(next_branch))
+            else:
+                self._finish_line()
+                otherwise = self._block(TokenKind.END)
+                break
+        end = self._expect(TokenKind.END, "'end' for the when statement")
+        return ast.When(branches, otherwise, span=_cover(keyword.span, end.span))
+
+    def _conditional_branch(self, keyword: Token) -> ast.ConditionalBranch:
+        """分支块可在下一分支或整个 when 的结束处停止。"""
+        condition = self._expression()
+        self._start_block()
+        body = self._block(TokenKind.OTHERWISE, TokenKind.END)
+        return ast.ConditionalBranch(condition, body, span=_cover(keyword.span, body.span))
+
+    def _start_block(self) -> None:
+        """按 §2.2 要求 do 后结束逻辑行。"""
+        self._expect(TokenKind.DO, "'do' before the block")
+        self._finish_line()
+
+    def _closed_block(self) -> tuple[ast.Block, Token]:
+        """解析由 do 和 end 包围的块，适用于只允许 end 的构造。"""
+        self._start_block()
+        body = self._block(TokenKind.END)
+        return body, self._expect(TokenKind.END, "'end' for the block")
+
+    def _block(self, *terminators: TokenKind) -> ast.Block:
+        """只停在当前构造允许的边界，结束符由该构造的外层方法消费。"""
+        statements: list[ast.Stmt] = []
+        while (kind := self._peek().kind) not in terminators:
+            if kind in (TokenKind.EOF, TokenKind.OTHERWISE, TokenKind.END):
+                expected = " or ".join(repr(item.name.lower()) for item in terminators)
+                raise self._expected(expected)
+            statements.append(self._statement())
+            self._finish_line()
+        if statements:
+            span = _cover(statements[0].span, statements[-1].span)
+        else:
+            boundary = self._peek().span
+            span = SourceSpan(boundary.filename, boundary.start, boundary.start)
+        return ast.Block(statements, span=span)
 
     def _expression(self) -> ast.Expr:
         """从 §12 优先级最低的 or 层进入，紧绑定的运算先在内层构树。"""
