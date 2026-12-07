@@ -1,0 +1,19 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p 'test_runtime_arithmetic.py' -v
+streams: stdout and stderr merged
+test_big_integer_and_mixed_arithmetic (test_runtime_arithmetic.ArithmeticTests.test_big_integer_and_mixed_arithmetic) ... ok
+test_division_types_floor_and_remainder_sign (test_runtime_arithmetic.ArithmeticTests.test_division_types_floor_and_remainder_sign) ... ok
+test_host_resource_error_has_wyj_location (test_runtime_arithmetic.ArithmeticTests.test_host_resource_error_has_wyj_location) ... ok
+test_long_left_associative_chain_uses_explicit_stack (test_runtime_arithmetic.ArithmeticTests.test_long_left_associative_chain_uses_explicit_stack) ... ok
+test_operand_evaluation_precedes_type_checks (test_runtime_arithmetic.ArithmeticTests.test_operand_evaluation_precedes_type_checks) ... ok
+test_precedence_grouping_left_association_and_unary (test_runtime_arithmetic.ArithmeticTests.test_precedence_grouping_left_association_and_unary) ... ok
+test_rounding_underflow_and_negative_zero (test_runtime_arithmetic.ArithmeticTests.test_rounding_underflow_and_negative_zero) ... ok
+test_scalar_literals_and_variable_read (test_runtime_arithmetic.ArithmeticTests.test_scalar_literals_and_variable_read) ... ok
+test_types_are_checked_before_operating (test_runtime_arithmetic.ArithmeticTests.test_types_are_checked_before_operating) ... ok
+test_zero_and_overflow_report_operator (test_runtime_arithmetic.ArithmeticTests.test_zero_and_overflow_report_operator) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.048s
+
+OK
+exit_code: 0
