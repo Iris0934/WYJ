@@ -1,5 +1,6 @@
 """用 WYJ 源表达式验证 LANGUAGE.md §6 的比较与短路规则。"""
 
+from io import StringIO
 import unittest
 
 from interpreter.environment import Environment
@@ -14,7 +15,7 @@ class LogicTests(unittest.TestCase):
     """覆盖精确比较、身份、短路行为和布尔类型门禁。"""
 
     def setUp(self):
-        self.runtime = Interpreter()
+        self.runtime = Interpreter(stdin=StringIO(), stdout=StringIO())
         self.env = Environment()
 
     def evaluate(self, text):

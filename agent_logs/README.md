@@ -64,4 +64,9 @@
 | 04-03 | [协作摘要](interpreter/phase_04/task_04-03.md) | [专项](interpreter/phase_04/evidence/04-03_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-03_attempt01_regression.txt) | `57346cf` | 待阶段末归档 |
 | 04-04 | [协作摘要](interpreter/phase_04/task_04-04.md) | [专项](interpreter/phase_04/evidence/04-04_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-04_attempt01_regression.txt) | `3997c58` | 待阶段末归档 |
 | 04-05 | [协作摘要](interpreter/phase_04/task_04-05.md) | [专项](interpreter/phase_04/evidence/04-05_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-05_attempt01_regression.txt) | `ae28893` | 待阶段末归档 |
-| 04-06 | [协作摘要](interpreter/phase_04/task_04-06.md) | [专项](interpreter/phase_04/evidence/04-06_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-06_attempt01_regression.txt) | 待提交后核对 | 待阶段末归档 |
+| 04-06 | [协作摘要](interpreter/phase_04/task_04-06.md) | [专项](interpreter/phase_04/evidence/04-06_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-06_attempt01_regression.txt) | `1cb945e` | 待阶段末归档 |
+| 04-07 | [协作摘要](interpreter/phase_04/task_04-07.md) | [专项](interpreter/phase_04/evidence/04-07_attempt02_unit.txt)、[回归](interpreter/phase_04/evidence/04-07_attempt02_regression.txt) | 见本卡独立 Git 提交 | 待阶段末归档 |
+
+[基础运行时验收](../docs/RUNTIME_ACCEPTANCE.md) · [阶段四完整回归](interpreter/phase_04/evidence/04-07_attempt02_regression.txt)
+
+阶段 04 对应会话 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`，原件为 CodexHome 下的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`。同一会话也含此前阶段。已定位阶段四授权、逐卡提交及最终实测所在的开发轮次，覆盖 04-01 至 04-07。阶段四原始会话待用户审查及归档。

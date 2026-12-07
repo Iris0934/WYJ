@@ -1,14 +1,18 @@
-"""沿 AST 执行 WYJ 声明、赋值及表达式，遵循 LANGUAGE.md §4–8。
+"""沿已检查的 AST 执行基础 WYJ 脚本，遵循 LANGUAGE.md §4–8、§10–11。
 
-名称通过 Environment 查找，Token 提供运算符类别和诊断位置。
+变量通过 Environment 查找，内置调用通过共享签名和处理表分派。
 """
 
 from collections.abc import Callable, Sequence
 from operator import add, floordiv, ge, gt, le, lt, mod, mul, sub, truediv
+from typing import TextIO
 
 from . import ast_nodes as ast
+from .builtin_functions import BUILTIN_FUNCTIONS
+from .builtin_signatures import BUILTIN_ARITIES
 from .environment import Environment
 from .errors import ErrorCode, WyjError
+from .source_positions import SourceSpan
 from .tokens import Token, TokenKind
 from .values import (
     Value,
@@ -91,7 +95,27 @@ def _compare(operator: Token, left: Value, right: Value) -> bool:
 
 
 class Interpreter:
-    """通过 AST 求值，在运行边界把宿主资源异常映射为 WYJ 诊断。"""
+    """持有调用者提供的 I/O，每次 run 创建独立全局环境。"""
+
+    def __init__(self, *, stdin: TextIO, stdout: TextIO) -> None:
+        self._stdin = stdin
+        self._stdout = stdout
+
+    def run(self, program: ast.Program) -> None:
+        """顺序执行通过静态检查的基础程序；运行错误向 CLI 传播。"""
+        # 阶段五将在执行前注册函数。现阶段对任何顶层函数定义明确
+        # 报告能力边界，包括函数定义在首次调用之后的情况。
+        for item in program.items:
+            if isinstance(item, ast.FunctionDef):
+                raise WyjError(ErrorCode.UNSUPPORTED, "user functions are not supported in phase 04", item.span)
+        env = Environment()
+        for item in program.items:
+            try:
+                self._execute(item, env)
+            except (MemoryError, RecursionError) as error:
+                raise WyjError(
+                    ErrorCode.RESOURCE, "statement exceeds host resources", item.span
+                ) from error
 
     def _execute(self, stmt: ast.Stmt, env: Environment) -> None:
         """执行一条语句，在初始化成功或目标可写后才更新绑定或对象。"""
@@ -103,6 +127,12 @@ class Interpreter:
             case ast.Assignment(target=target, value=expr):
                 write = self._capture_target(target, env)
                 write(self._evaluate(expr, env))
+            case ast.CallStatement(call=call):
+                self._evaluate(call, env)
+            case ast.When() | ast.While() | ast.Repeat():
+                raise WyjError(
+                    ErrorCode.UNSUPPORTED, "control flow is not supported in phase 04", stmt.span
+                )
             case _:
                 raise TypeError(f"unsupported statement node: {type(stmt).__name__}")
 
@@ -163,6 +193,8 @@ class Interpreter:
                 return {field.name.text: self._evaluate(field.value, env) for field in fields}
             case ast.Access(base=base, suffixes=suffixes):
                 return self._read_access(self._evaluate(base, env), suffixes, env)
+            case ast.Call(name=name, arguments=arguments):
+                return self._call(name.text, arguments, env, expr.span)
             case _:
                 raise TypeError(f"unsupported expression node: {type(expr).__name__}")
 
@@ -224,3 +256,24 @@ class Interpreter:
         if name not in container:
             raise WyjError(ErrorCode.FIELD, f"unknown record field {name!r}", suffix.name.span)
         return container, name
+
+    def _call(
+        self, name: str, arguments: Sequence[ast.Expr], env: Environment, span: SourceSpan
+    ) -> Value:
+        """按 §10.1 先查名和元数，再从左至右求实参并调用内置函数。"""
+        arity = BUILTIN_ARITIES.get(name)
+        if arity is None:
+            raise WyjError(ErrorCode.NAME, f"undefined function {name!r}", span)
+        if len(arguments) != arity:
+            raise WyjError(
+                ErrorCode.ARITY,
+                f"{name!r} expects {arity} argument(s), got {len(arguments)}",
+                span,
+            )
+        handler = BUILTIN_FUNCTIONS.get(name)
+        if handler is None:
+            raise WyjError(
+                ErrorCode.UNSUPPORTED, f"builtin {name!r} is not supported in phase 04", span
+            )
+        args = [self._evaluate(argument, env) for argument in arguments]
+        return handler(args, self._stdin, self._stdout, span)

@@ -1,6 +1,7 @@
 """用实际 WYJ 表达式验证 LANGUAGE.md §4.2、§6–6.4 的算术。"""
 
 import math
+from io import StringIO
 import unittest
 from unittest.mock import patch
 
@@ -16,7 +17,7 @@ class ArithmeticTests(unittest.TestCase):
     """验证算术值、类型、诊断和求值边界。"""
 
     def setUp(self):
-        self.runtime = Interpreter()
+        self.runtime = Interpreter(stdin=StringIO(), stdout=StringIO())
         self.env = Environment()
 
     def evaluate(self, text):

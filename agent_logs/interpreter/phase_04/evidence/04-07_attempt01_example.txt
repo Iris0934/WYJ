@@ -1,0 +1,8 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B main.py examples/phase_04_basics.wyj
+streams: stdout and stderr merged
+7
+小王 的平均分：90.0
+90
+false
+exit_code: 0

@@ -29,3 +29,4 @@
 - 04-04 实现比较、严格布尔及短路求值。 WSL2 专项 8 项、完整回归 136 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-04.md)
 - 04-05 完成复合值构造、读取和共享。 WSL2 专项 6 项、完整回归 142 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-05.md)
 - 04-06 完成变量及复合赋值与捕获写入。 WSL2 专项 6 项、完整回归 148 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-06.md)
+- 04-07 接通基础执行、五个内置及 CLI，编写基础运行时验收报告。 WSL2 专项 20 项、完整回归 168 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-07.md)

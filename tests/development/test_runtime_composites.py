@@ -1,5 +1,6 @@
 """用 WYJ 源表达式验证 LANGUAGE.md §7–8 的构造和链式读取。"""
 
+from io import StringIO
 import unittest
 
 from interpreter.environment import Environment
@@ -14,7 +15,7 @@ class CompositeRuntimeTests(unittest.TestCase):
     """确认复合值共享与访问失败顺序。"""
 
     def setUp(self):
-        self.runtime = Interpreter()
+        self.runtime = Interpreter(stdin=StringIO(), stdout=StringIO())
         self.env = Environment()
 
     def evaluate(self, text):

@@ -49,6 +49,8 @@ AST 的 `span` 为关键字参数。Program 与 Block 保留源码顺序的顶�
 
 `Value` 作为运行层的类型定义与判断集中在 `values.py`。它覆盖规范的七类值，标量以宿主同类值表示，数组和记录分别以 list、dict 承载可变共享对象。类型判断显式区分 Boolean 与 Integer，复合值按身份比较。`CapturedTarget` 由运行层内部定义，不存入 AST。CLI 与运行时的 I/O 契约按 §11.2 保护保留空格、输出 LF 和输入提示先刷新的行为。测试可用独立文本流或调用 CLI 子进程。
 
+阶段 04 已接通上述接口的基础部分。`CapturedTarget` 是保存已检查位置的写入函数。数组的重查、读取和 `remove_at` 共用 `check_array_index`。内置处理函数由 `BUILTIN_FUNCTIONS` 提供，名称元数来自 `BUILTIN_ARITIES`。阶段 04 在静态检查后、实际执行前报告脚本中的用户函数定义，执行到控制流或未接通的内置函数时报 `E_UNSUPPORTED`。基础 `print` 写输出流失败时报 `E_OUTPUT`。Python 的整数十进制文本转换上限保留，输出转换超限报 `E_RESOURCE`。输入提示及读取语义由 05-06 接通。
+
 ## 依赖方向
 
 - CLI 调用源读取、Lexer、Parser、StaticChecker、Runtime，并统一显示诊断。包入口不从 CLI 导入。

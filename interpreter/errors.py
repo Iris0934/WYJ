@@ -24,7 +24,9 @@ class ErrorCode(StrEnum):
     CONVERT = "E_CONVERT"
     RANGE = "E_RANGE"
     INPUT = "E_INPUT"
+    OUTPUT = "E_OUTPUT"
     RESOURCE = "E_RESOURCE"
+    UNSUPPORTED = "E_UNSUPPORTED"
 
 
 _CATEGORIES = {
@@ -41,7 +43,9 @@ _CATEGORIES = {
     ErrorCode.CONVERT: "RuntimeError",
     ErrorCode.RANGE: "RuntimeError",
     ErrorCode.INPUT: "RuntimeError",
+    ErrorCode.OUTPUT: "RuntimeError",
     ErrorCode.RESOURCE: "ResourceError",
+    ErrorCode.UNSUPPORTED: "RuntimeError",
 }
 
 

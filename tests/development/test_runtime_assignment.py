@@ -1,5 +1,6 @@
 """用已检查的 WYJ AST 验证 LANGUAGE.md §5.2、§5.4、§7–8 的写入。"""
 
+from io import StringIO
 import unittest
 from unittest.mock import patch
 
@@ -18,7 +19,7 @@ class AssignmentTests(unittest.TestCase):
     """覆盖写入、共享、捕获以及失败时保留已有副作用。"""
 
     def setUp(self):
-        self.runtime = Interpreter()
+        self.runtime = Interpreter(stdin=StringIO(), stdout=StringIO())
         self.env = Environment()
 
     def execute(self, text, env=None):
