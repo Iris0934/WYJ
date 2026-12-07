@@ -668,6 +668,109 @@ end"""
                 self.assert_error(self.run_script(f"let n := {literal}\n{call}"), "E_RESOURCE")
 
 
+    def test_phase_06_02_source_bytes_and_logical_lines(self):
+        # 三种括号共享跨行规则，BOM 和 CRLF 不改变 Token 或程序结果。
+        source = """let letter := record {
+    print: [
+        (007 + 2 *
+          3),
+        2.5E-4,
+    ],
+}
+let Letter := 1e3
+let _x1 := "汉#\\t\\"\\\\"
+print(letter.print[0])
+print(letter.print[1])
+print(Letter)
+print(_x1)"""
+        for data in (source.encode("utf-8"), b"\xef\xbb\xbf" + source.replace("\n", "\r\n").encode("utf-8")):
+            with self.subTest(bom=data.startswith(b"\xef\xbb\xbf")):
+                self.assert_success(self.run_script(data), '13\n0.00025\n1000.0\n汉#\t"\\\n')
+
+    def test_phase_06_02_numeric_types_and_explicit_tolerance(self):
+        script = """let wide := 100000000000000000000
+print(wide * wide)
+print(9007199254740993 > 9007199254740992.0)
+print(9007199254740993 == 9007199254740992.0)
+print(true == 1)
+print(true == 1.0)
+print(-0.0 == 0)
+print(1e-300 * 1e-300)
+let error := 0.1 + 0.2 - 0.3
+print(error > -0.000001 and error < 0.000001)
+print((1 + 2) * 3)
+print(24 // 4 // 2)
+print(7 % -3)
+print(4 / 2)
+print(not not true or false and false)"""
+        self.assert_success(
+            self.run_script(script),
+            "10000000000000000000000000000000000000000\n"
+            "true\nfalse\nfalse\nfalse\ntrue\n0.0\ntrue\n9\n3\n-2\n2.0\ntrue\n",
+        )
+
+    def test_phase_06_02_compound_evaluation_and_assignment_order(self):
+        # RHS 调用重绑定 a 后，原数组仍应收到写入。各输出记录真实求值顺序。
+        script = """let a := [10, 20]
+let alias := a
+fn mark(n) do
+    print(n)
+    return n
+end
+fn replace(left, right) do
+    a := [left + right]
+    return record {value: a[0]}
+end
+a[mark(0)] := replace(mark(2), mark(3)).value + mark(4)
+print(alias[0])
+print(a[0])
+print(false and mark(99) == 99)
+print(true or missing())
+let r := record {tail: [mark(5), mark(6),], x: mark(7),}
+print(r.tail[1] + r.x)"""
+        self.assert_success(self.run_script(script), "0\n2\n3\n4\n9\n5\nfalse\ntrue\n5\n6\n7\n13\n")
+
+    def test_phase_06_02_recursive_control_flow_with_shared_record(self):
+        # 局部递归层分别保存 n，所有层共享记录及其中的数组。
+        script = """print(countdown(record {print: []}, 3))
+fn countdown(state, n) do
+    repeat 2 times do
+        when n == 0 do
+            return len(state.print)
+        otherwise when n > 0 do
+            append(state.print, n)
+            let total := countdown(state, n - 1)
+            return total + remove_at(state.print, 0)
+        otherwise
+            break
+        end
+    end
+end
+let box := record {value: null}
+let alias := box
+box.value := alias
+print(box.value == box)
+print(box == record {value: alias})"""
+        self.assert_success(self.run_script(script), "9\ntrue\nfalse\n")
+
+    def test_phase_06_02_builtin_pipeline_preserves_input_and_types(self):
+        script = """let raw := input("Value: ")
+let values := []
+when is_float(raw) and not is_int(raw) do
+    print(append(values, round(float(raw), 0)))
+end
+print("[" + raw + "]")
+print(contains(raw, "."))
+print(str(remove_at(values, 0)))
+print(int(-3.99))
+print(len(values))
+print(len("é😊"))"""
+        self.assert_success(
+            self.run_script(script, stdin_data=b"  +3.5  "),
+            "Value: null\n[  +3.5  ]\ntrue\n4.0\n-3\n0\n3\n",
+        )
+
+
 class RuntimeEntryTests(unittest.TestCase):
     """在进程内检查注入流、运行状态和宿主输出错误。"""
 

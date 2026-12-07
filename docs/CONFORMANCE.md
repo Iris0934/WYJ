@@ -171,8 +171,20 @@
 | 标识 | 状态 | 影响、实际证据与责任卡 |
 |---|---|---|
 | D-06-01 | 失败，待修复 | §11.2、§13.2。WSL2 运行 `python3 -B main.py examples/phase_04_basics.wyj > /dev/full`，脚本输出在 Python 最终刷新时失败，stderr 为宿主异常，退出 120。预期在 WYJ 调用位置给出项目既有 `E_OUTPUT` 并停止。06-03 建立稳定复现断言，06-04 修复。 |
-| G-06-01 | 未验证，待 06-02 | 补实际 `examples/hello.wyj`，复跑基础算术、共享、控制流、递归、学生示例，并独立检查数值、内置和副作用的组合。 |
+| G-06-01 | 已验证，06-02 | 补实际 `examples/hello.wyj`，复跑基础算术、共享、控制流、递归、学生示例，并独立检查数值、内置和副作用的组合。 |
 | G-06-02 | 未验证，待 06-03 | 以精确诊断逐个复验源、词法、语法、静态及运行类别，覆盖 EOF、浮点正零、动态死分支、受控宿主资源边界及输出设备失败。 |
 | G-06-03 | 未验证，待 06-06 | 无先前缓存的本地干净 Git 检出复验。 |
 
 [输出失败基线实测](../agent_logs/interpreter/phase_06/evidence/06-01_attempt01_output_probe.txt) · [06-01 摘要及结构核对](../agent_logs/interpreter/phase_06/task_06-01.md)
+
+## 正常程序与组合边界复验
+
+| 规则 | CLI 用例 | 结果 |
+|---|---|---|
+| L01–L03、L05–L08、L10、R01、R02、E03 | `test_phase_06_02_source_bytes_and_logical_lines` | LF 与单 BOM/CRLF 的两次运行均通过。跨三类括号、前导零、指数、区分大小写及字符串转义输出一致。 |
+| D01–D03、O01–O05、O08–O09、O13–O14 | `test_phase_06_02_numeric_types_and_explicit_tolerance` | 41 位整数输出精确，大整数比较未损失精度，验证了负零、下溢、浮点容差和逻辑优先级。 |
+| V07、O10、O15、A01、A02、R01、F01、F06 | `test_phase_06_02_compound_evaluation_and_assignment_order` | 目标下标先于实参，RHS 重绑定后原数组为 9、新数组为 5，数组/记录构造依序执行，短路跳过调用。 |
+| D04、C01、C03、F02–F04、A04 | `test_phase_06_02_recursive_control_flow_with_shared_record` | 前向递归调用跨分支和循环返回，复合参数传递共享状态，记录自引用按身份比较。 |
+| A04、B01、B02、B04–B09 | `test_phase_06_02_builtin_pipeline_preserves_input_and_types` | 十二个内置经一次真实程序组合调用，确认提示、末尾无 LF 输入、保留空格、转换、舍入、复合更新与标量输出。 |
+
+测试所用 stdout 为独立推导的精确字节。另逐个运行 hello、算术及复合数据示例、递归示例和 §14 学生示例，四个进程均退出 0，stderr 均为空。[专项输出](../agent_logs/interpreter/phase_06/evidence/06-02_attempt01_cli.txt) · [四个示例实际输出](../agent_logs/interpreter/phase_06/evidence/06-02_attempt01_examples.txt)

@@ -35,7 +35,7 @@
 | 05-06 | 数值转换、舍入和输入输出函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-06.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | 完整 CLI 集成与移除阶段占位留 05-07 |
 | 05-07 | 完整解释器功能集成与回归测试 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-07.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_regression.txt) | 工程前置条件具备，等待用户人工验收 |
 | 06-01 | 规范一致性逐项审查 | DONE | [协作摘要](../agent_logs/interpreter/phase_06/task_06-01.md)、[专项](../agent_logs/interpreter/phase_06/evidence/06-01_attempt01_matrix.txt)、[回归](../agent_logs/interpreter/phase_06/evidence/06-01_attempt01_regression.txt) | D-06-01 交 06-03 复现、06-04 修复 |
-| 06-02 | 正常程序与边界行为验证 | TODO | — | — |
+| 06-02 | 正常程序与边界行为验证 | DONE | [协作摘要](../agent_logs/interpreter/phase_06/task_06-02.md)、[专项](../agent_logs/interpreter/phase_06/evidence/06-02_attempt01_cli.txt)、[回归](../agent_logs/interpreter/phase_06/evidence/06-02_attempt01_regression.txt) | D-06-01 待后续卡修复 |
 | 06-03 | 异常程序及错误诊断验证 | TODO | — | — |
 | 06-04 | 跨模块回归测试与缺陷修复 | TODO | — | — |
 | 06-05 | 源码注释与代码可读性审查 | TODO | — | — |

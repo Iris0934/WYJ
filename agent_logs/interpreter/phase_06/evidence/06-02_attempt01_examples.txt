@@ -1,0 +1,15 @@
+python3 -B - (逐个用 python3 -B main.py 运行示例)
+/usr/bin/python3 -B main.py examples/hello.wyj stdin = b''
+stdout = 'Hello, WYJ!\n'
+stderr = '' exit = 0
+/usr/bin/python3 -B main.py examples/phase_04_basics.wyj stdin = b''
+stdout = '7\n小王 的平均分：90.0\n90\nfalse\n'
+stderr = '' exit = 0
+/usr/bin/python3 -B main.py examples/phase_05_functions.wyj stdin = b''
+stdout = 'WYJ runtime\n2\n0\n7\n120\nfalse\n2.0\n'
+stderr = '' exit = 0
+/usr/bin/python3 -B main.py examples/phase_05_students.wyj stdin = b'Alice\n'
+stdout = '请输入学生姓名：学生姓名：Alice\n平均成绩：90.0\n成绩评价：优秀\n----------------\n----------------\n----------------\n'
+stderr = '' exit = 0
+
+exit_code=0
