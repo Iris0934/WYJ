@@ -103,6 +103,14 @@ class _ContinueLoop(Exception):
     """表示跳过最近循环当前轮剩余语句的内部跳转。"""
 
 
+class _ReturnFromCall(Exception):
+    """携带返回值，穿过分支与循环，直达本次函数调用边界。"""
+
+    def __init__(self, value: Value) -> None:
+        super().__init__()
+        self.value = value
+
+
 @dataclass(slots=True)
 class _RunContext:
     """保存一次脚本运行的全局环境与预注册的用户函数。"""
@@ -163,8 +171,9 @@ class Interpreter:
                 raise _BreakLoop()
             case ast.Continue():
                 raise _ContinueLoop()
-            case ast.Return():
-                raise WyjError(ErrorCode.UNSUPPORTED, "explicit return is pending Task 05-04", stmt.span)
+            case ast.Return(value=expr):
+                value = None if expr is None else self._evaluate(expr, env)
+                raise _ReturnFromCall(value)
             case _:
                 raise TypeError(f"unsupported statement node: {type(stmt).__name__}")
 
@@ -366,10 +375,13 @@ class Interpreter:
     def _call_user(
         self, function: ast.FunctionDef, args: Sequence[Value], global_env: Environment
     ) -> Value:
-        """用全局父环境建立局部绑定，函数自然结束时返回 Null。"""
+        """用全局父环境建立局部绑定，仅在本次调用边界处理 return（§10）。"""
         # 局部环境作为参数传递，调用者的环境无需切换或在异常后重建。
         local = Environment(global_env)
         for parameter, value in zip(function.parameters, args, strict=True):
             local.define(parameter.text, value)
-        self._execute_block(function.body, local)
+        try:
+            self._execute_block(function.body, local)
+        except _ReturnFromCall as signal:
+            return signal.value
         return None

@@ -330,10 +330,152 @@ end
             "left\nright\nnull\nnull\n",
         )
 
-    def test_phase_05_03_reached_explicit_return_is_pending(self):
-        script = "fn pending() do\n    return 7\nend\n"
-        self.assert_success(self.run_script(script))
-        self.assert_error(self.run_script(script + "pending()"), "E_UNSUPPORTED", location=":2:5:")
+    def test_phase_05_04_forward_return_and_direct_and_mutual_recursion(self):
+        script = """print(factorial(5))
+fn factorial(n) do
+    when n <= 1 do
+        return 1
+    end
+    let partial := factorial(n - 1)
+    return n * partial
+end
+fn even(n) do
+    when n == 0 do
+        return true
+    end
+    return odd(n - 1)
+end
+fn odd(n) do
+    when n == 0 do
+        return false
+    end
+    return even(n - 1)
+end
+print(even(8))
+print(odd(8))
+print(odd(7))"""
+        self.assert_success(self.run_script(script), "120\ntrue\nfalse\ntrue\n")
+
+    def test_phase_05_04_returns_cross_nested_loops_and_stop_one_invocation(self):
+        script = """fn search() do
+    repeat 2 times do
+        while true do
+            when true do
+                return [9]
+            end
+        end
+    end
+    print(missing)
+end
+fn empty() do
+    return
+    print(missing)
+end
+fn caller() do
+    repeat 2 times do
+        print(search()[0])
+        print(empty())
+    end
+    return 3.5
+end
+caller()
+print(caller())"""
+        self.assert_success(self.run_script(script), "9\nnull\n9\nnull\n9\nnull\n9\nnull\n3.5\n")
+        bad = 'print("start")\nfn bad() do\n    break\nend\nrepeat 1 times do\n    bad()\nend'
+        self.assert_error(self.run_script(bad), "E_STATIC")
+
+    def test_phase_05_04_parameter_rebinding_and_object_sharing(self):
+        script = """let n := 1
+let a := [1]
+let r := record {value: 1}
+fn rewrite(n, a, r) do
+    n := n + 1
+    a[0] := 9
+    r.value := 8
+    a := [100]
+    r := record {value: 200}
+    return [n, a, r]
+end
+let values := rewrite(n, a, r)
+print(n)
+print(a[0])
+print(r.value)
+print(values[0])
+print(values[1][0])
+print(values[2].value)"""
+        self.assert_success(self.run_script(script), "1\n9\n8\n2\n100\n200\n")
+
+    def test_phase_05_04_user_function_effects_follow_evaluation_order(self):
+        preface = """fn mark(x) do
+    print(x)
+    return x
+end
+fn pair(a, b) do
+    return a + b
+end
+"""
+        script = """print(mark(1) + mark(2) * mark(3))
+let a := [mark(4), mark(5)]
+let r := record {left: mark(6), right: mark(7)}
+print(pair(mark(8), mark(9)))
+print(false and mark(10))
+print(true or mark(11))"""
+        self.assert_success(
+            self.run_script(preface + script),
+            "1\n2\n3\n7\n4\n5\n6\n7\n8\n9\n17\nfalse\ntrue\n",
+        )
+        for tail, code, stdout in (
+            ("missing(mark(1))", "E_NAME", ""),
+            ("pair(mark(1))", "E_ARITY", ""),
+            ("pair(mark(1), 2, 3)", "E_ARITY", ""),
+            ("pair(missing, mark(1))", "E_NAME", ""),
+            ("print(missing + mark(1))", "E_NAME", ""),
+            ("print(true + mark(1))", "E_TYPE", "1\n"),
+        ):
+            with self.subTest(tail=tail):
+                self.assert_error(self.run_script(preface + tail), code, stdout)
+
+    def test_phase_05_04_assignment_captures_target_before_rhs_rebinding(self):
+        script = """let a := [10, 20]
+let original := a
+let i := 0
+fn next_index() do
+    i := i + 1
+    print("index")
+    return i - 1
+end
+fn replace() do
+    a := [40, 50]
+    print("rhs")
+    return 99
+end
+a[next_index()] := replace()
+print(i)
+print(original[0])
+print(a[0])"""
+        self.assert_success(self.run_script(script), "index\nrhs\n1\n99\n40\n")
+
+    def test_phase_05_04_shrinking_captured_array_keeps_effects_then_fails(self):
+        script = """let items := [10]
+fn index() do
+    print("index")
+    return 0
+end
+fn shrink() do
+    remove_at(items, 0)
+    print("rhs")
+    print(len(items))
+    return 99
+end
+items[index()] := shrink()"""
+        self.assert_error(self.run_script(script), "E_INDEX", "index\nrhs\n0\n", ":12:6:")
+        self.assert_error(self.run_script(script.rsplit("\n", 1)[0] + "\nitems[1] := shrink()"), "E_INDEX")
+
+    def test_phase_05_04_recursion_limit_and_function_error_are_diagnostics(self):
+        deep = 'print("start")\nfn deep() do\n    return deep()\nend\nprint(deep())'
+        self.assert_error(self.run_script(deep), "E_RESOURCE", "start\n", ":3:12:")
+        bad = 'fn fail() do\n    return 1 / 0\nend\nprint("start")\nrepeat 1 times do\n    fail()\nend'
+        self.assert_error(self.run_script(bad), "E_ZERO", "start\n", ":2:14:")
 
     def test_phase_five_features_are_explicitly_unavailable(self):
         for script in (
