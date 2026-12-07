@@ -34,7 +34,7 @@
 | 05-05 | 数组及字符串内置函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-05.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_regression.txt) | 输入与数值相关内置留 05-06 |
 | 05-06 | 数值转换、舍入和输入输出函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-06.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | 完整 CLI 集成与移除阶段占位留 05-07 |
 | 05-07 | 完整解释器功能集成与回归测试 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-07.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_regression.txt) | 工程前置条件具备，等待用户人工验收 |
-| 06-01 | 规范一致性逐项审查 | TODO | — | — |
+| 06-01 | 规范一致性逐项审查 | DONE | [协作摘要](../agent_logs/interpreter/phase_06/task_06-01.md)、[专项](../agent_logs/interpreter/phase_06/evidence/06-01_attempt01_matrix.txt)、[回归](../agent_logs/interpreter/phase_06/evidence/06-01_attempt01_regression.txt) | D-06-01 交 06-03 复现、06-04 修复 |
 | 06-02 | 正常程序与边界行为验证 | TODO | — | — |
 | 06-03 | 异常程序及错误诊断验证 | TODO | — | — |
 | 06-04 | 跨模块回归测试与缺陷修复 | TODO | — | — |
@@ -57,6 +57,8 @@
 2026-12-07 用户确认阶段 04 正式人工验收通过并已合并 main（本地核对为 `0d05276`），授权连续执行阶段 05。阶段 05 七张卡的专项、完整回归和集成已通过。[阶段五验收报告](FUNCTIONS_ACCEPTANCE.md)
 
 2026-12-07 用户确认阶段 05 初步人工验收通过。已核对 05-01 至 05-07 的会话覆盖，阶段一至五累计快照已归档至本地 `agent_logs/transcripts/phase_05.jsonl`，未经敏感信息审查及脱敏。归档目录由 Git 忽略。阶段 06 待另行授权。[归档索引](../agent_logs/README.md#阶段-05-本地累计会话快照)
+
+2026-12-08 用户确认阶段 05 正式人工验收通过，阶段五提交已合并至 `main`（本地核对为 `2b31177`），并明确授权阶段 06 连续执行。
 
 - [ ] 阶段 01：规范审查与工程初始化（卡证据及阶段必测项已核对）
 - [ ] 阶段 02：Lexer 词法分析器（卡证据及阶段必测项已核对）

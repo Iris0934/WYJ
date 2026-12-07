@@ -189,3 +189,7 @@
 | E01–E03 | 3 | 已实现、通过。语法静态失败先于脚本 I/O，动态失败保留先前输出，保留名称诊断。 |
 
 [阶段五验收报告](FUNCTIONS_ACCEPTANCE.md) · [矩阵结构实查](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_matrix.txt)
+
+## 阶段 06 的逐项复验
+
+06-01 已在阶段五合并后的源码上复跑基线，逐项核对 70 个编号及复合行为的断言。真实通过、宿主输出异常和补验责任见 [规范一致性报告](CONFORMANCE.md)。

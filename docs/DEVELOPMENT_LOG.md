@@ -39,3 +39,4 @@
 - 05-06 完成 input、int、float、is_int、is_float、round，复核 print。验证十二个签名与处理表一致，转换按 Unicode strip 与 ASCII 规则，舍入保留类型，输入提示先刷新，空行、CRLF、无末尾 LF、EOF 及流异常均有实测。 WSL2 专项 9 项、完整回归 198 项通过。[05-06 协作摘要](../agent_logs/interpreter/phase_05/task_05-06.md)
 - 05-07 完成全语言 CLI 集成，移除开发期能力诊断。运行 §14 和递归复合示例，核对全链路、静态错误无输出、动态错误保留输出、独立运行和 70 个规范编号。 WSL2 专项 6 项、完整回归 204 项通过。[05-07 协作摘要](../agent_logs/interpreter/phase_05/task_05-07.md)
 - 阶段 05 收尾。用户确认初步人工验收通过，收尾基于 `dev/phase-05-functions` 的 `e9f818a`。按会话 ID 核对阶段一至五的累计范围、阶段五七张任务卡的提交与 204 项最终回归，将当前快照逐字节复制至 `agent_logs/transcripts/phase_05.jsonl`。回读校验通过，共 2,945 条记录、9,501,230 字节。按用户要求仅在本地保存，未经敏感信息审查及脱敏。使用 `git check-ignore -v`、`git ls-files` 和 `git ls-tree` 核对归档规则与跟踪状态。收尾提交范围为索引、开发日志与任务状态。[归档索引](../agent_logs/README.md#阶段-05-本地累计会话快照)
+- 06-01 完成 §0–17 和 70 个编号的基线审查。WSL2 重跑 204 项通过，结构核对通过，另复现缓冲输出 D-06-01，保留退出 120 的异常证据。 [协作摘要](../agent_logs/interpreter/phase_06/task_06-01.md)

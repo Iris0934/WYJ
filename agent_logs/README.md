@@ -96,3 +96,9 @@
 - 快照覆盖自会话开始至 2026-12-07 23:59:18（UTC+08:00），包含阶段一至五。快照前 7,182,615 字节与阶段四本地累计快照一致。已核对阶段五授权、Task 05-01 至 Task 05-07 的七次提交、204 项最终回归及本次初步人工验收与收尾请求。
 - [本地快照](transcripts/phase_05.jsonl)共 2,945 条完整 JSONL 记录、9,501,230 字节，SHA-256 为 `1b447580ac2e5729ffc9fa32ed77340fa33c2e25db6a415c3864cd3f707490f6`。归档回读与原件对应字节范围一致。按用户要求仅在本地保存，未经敏感信息审查及脱敏。
 - `transcripts/` 由 `.gitignore` 忽略。已核对 Git 索引及提交树，归档目录无跟踪文件。
+
+## 解释器阶段 06
+
+| 卡 | 协作摘要 | 测试证据 | 已核对提交 | 原始会话 |
+|---|---|---|---|---|
+| 06-01 | [协作摘要](interpreter/phase_06/task_06-01.md) | [专项](interpreter/phase_06/evidence/06-01_attempt01_matrix.txt)、[回归](interpreter/phase_06/evidence/06-01_attempt01_regression.txt) | 见该卡提交 | 待用户核对 |
