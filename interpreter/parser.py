@@ -40,12 +40,16 @@ class Parser:
             raise WyjError(ErrorCode.SYNTAX, "token stream is missing EOF", end)
 
     def parse(self) -> ast.Program:
-        """从头解析空程序与空行，普通语句由后续任务卡接入。"""
+        """按 §12 解析程序，逐条消费逻辑行并验证尾部唯一 EOF。"""
         self._index = 0
         start = self._peek().span
+        items: list[ast.Stmt | ast.FunctionDef] = []
         self._skip_newlines()
+        while self._peek().kind is not TokenKind.EOF:
+            items.append(self._statement())
+            self._finish_line()
         end = self._expect(TokenKind.EOF).span
-        return ast.Program([], span=_cover(start, end))
+        return ast.Program(items, span=_cover(start, end))
 
     def parse_expression(self) -> ast.Expr:
         """为开发检查解析单个逻辑行表达式，含两侧空行并完整消费 EOF。"""
@@ -61,6 +65,31 @@ class Parser:
         """在产生式允许空行的边界消费连续 NEWLINE。"""
         while self._match(TokenKind.NEWLINE) is not None:
             pass
+
+    def _finish_line(self) -> None:
+        """要求当前语句有逻辑行结束符，再跳过可选空行。"""
+        self._expect(TokenKind.NEWLINE, "end of the statement line")
+        self._skip_newlines()
+
+    def _statement(self) -> ast.Stmt:
+        """按 §12.1 分流标识符起始的调用和赋值，左值仅从名称起步。"""
+        if (keyword := self._match(TokenKind.LET)) is not None:
+            name = self._read_name("a variable name after let")
+            self._expect(TokenKind.ASSIGN, "':=' after the variable name")
+            initializer = self._expression()
+            return ast.Declaration(name, initializer, span=_cover(keyword.span, initializer.span))
+
+        name = self._read_name("a statement")
+        if self._peek().kind is TokenKind.LPAREN:
+            call = self._call(name)
+            return ast.CallStatement(call, span=call.span)
+
+        suffixes = self._access_suffixes()
+        target_end = suffixes[-1].span if suffixes else name.span
+        target = ast.AssignmentTarget(name, suffixes, span=_cover(name.span, target_end))
+        self._expect(TokenKind.ASSIGN, "':=' after the assignment target")
+        value = self._expression()
+        return ast.Assignment(target, value, span=_cover(name.span, value.span))
 
     def _expression(self) -> ast.Expr:
         """从 §12 优先级最低的 or 层进入，紧绑定的运算先在内层构树。"""

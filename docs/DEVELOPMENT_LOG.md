@@ -18,3 +18,4 @@
 - 03-01 建立 AST、源码区间与 Parser 游标，记录 §12 产生式映射。WSL2 基线 42 项、专项 7 项、完整回归 49 项通过。[协作摘要](../agent_logs/interpreter/phase_03/task_03-01.md)
 - 03-02 实现基础表达式优先级、结合性、括号与完整输入消费。WSL2 专项 9 项、完整回归 58 项通过。[协作摘要](../agent_logs/interpreter/phase_03/task_03-02.md)
 - 03-03 完成容器、调用表达式与有序访问，区分尾逗号规则。WSL2 专项 8 项、完整回归 66 项通过。[协作摘要](../agent_logs/interpreter/phase_03/task_03-03.md)
+- 03-04 完成基础语句和完整程序的逻辑行检查，关闭 L04、.5 与 5. 的语法延期。WSL2 专项 8 项、完整回归 74 项通过。[协作摘要](../agent_logs/interpreter/phase_03/task_03-04.md)
