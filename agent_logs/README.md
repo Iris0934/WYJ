@@ -146,3 +146,5 @@ WSL2 实测 144 个用例全部通过，覆盖规范 70 个编号与 12 个内�
 应用已完成工程测试，等待人工验收。WSL2 中 15 项交互测试通过，包含同会话五步演示。[协作摘要](application/DEVELOPMENT.md) · [实测证据](application/evidence/attempt01_suite.txt) · [测试报告](../app/TEST_REPORT.md)
 
 [原始会话本地快照](transcripts/application.jsonl)来自当前会话 `01a2519a-8dd7-7da1-aa43-e1e5fa566e7b`，保存在 Git 忽略目录，未经脱敏。快照覆盖截至复制时已经落盘的内容。
+
+已核对应用交付提交 `24eb19ccd066a6d7075abafb2c0a2fb873f37223`。2026-12-08 02:03（UTC+08:00）的快照包含 220 条可解析记录，共 782,028 字节，覆盖主提交的工具结果。[记录与校验信息](application/DEVELOPMENT.md#git-与原始会话)

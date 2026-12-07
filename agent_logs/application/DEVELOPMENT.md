@@ -29,3 +29,7 @@ Skill 文件 SHA-256 为 `7749dc369a87095af23495a692411b67eeae9d2eace1d2c26c674d
 预提交基线为 `32e8245d86fb6c81d033f1049bd27af63f4040f6`。拟提交应用、说明、独立测试、实测证据及任务索引。提交后使用 `git rev-parse HEAD`、`git log -1 --oneline` 与工作区状态核对。
 
 从当前进程的 `CODEX_THREAD_ID` 定位到会话 `01a2519a-8dd7-7da1-aa43-e1e5fa566e7b`。同一会话的真实 JSONL 快照已保存到本地 `agent_logs/transcripts/application.jsonl`，未经脱敏。回读尾部记录成功，归档目录由 Git 忽略。快照只覆盖复制前已经落盘的事件。
+
+主提交完成后，`git rev-parse HEAD` 核对应用交付提交为 `24eb19ccd066a6d7075abafb2c0a2fb873f37223`（`feat: build WYJ campus navigator`），当时分支为 `dev/application`，工作区干净。默认沙箱拒绝创建 Git 索引锁，获授权后完成暂存和提交。暂存审查中，原样保留了合并输出里 `unittest` 进度行携带的行尾空格。其余文件通过默认空白检查，测试证据文件通过单独的空白检查（排除行尾空格规则）。
+
+02:03（UTC+08:00）更新本地快照，覆盖应用落地、实测和主提交的工具结果。回读全部 220 条 JSONL 记录均可解析。快照大小为 782,028 字节，SHA-256 为 `04f86f1ba077eebb5a160999e367a2bc4b6f70274e5d08c5ff848d2bc2a30360`。Git 提交树中无该快照。归档和提交记录通过独立文档提交收尾。
