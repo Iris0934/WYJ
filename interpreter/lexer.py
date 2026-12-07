@@ -225,22 +225,28 @@ class Lexer:
             raise WyjError(ErrorCode.LEX, "invalid numeric suffix", self._span(start))
 
         lexeme = self._source.text[start.offset:self._offset]
-        if floating:
-            value = float(lexeme)
-            if not isfinite(value):
-                raise WyjError(
-                    ErrorCode.LEX, "non-finite float literal", self._span(start)
-                )
-            return self._token(TokenKind.FLOAT, start, value)
-
         try:
-            integer = int(lexeme, 10)
-        except ValueError as error:
-            # 拼写已按 ASCII 数字确认，ValueError 表示宿主十进制转换限制。
+            value = float(lexeme) if floating else int(lexeme, 10)
+        except MemoryError as error:
             raise WyjError(
-                ErrorCode.RESOURCE, "integer literal exceeds conversion limit", self._span(start)
+                ErrorCode.RESOURCE,
+                "insufficient memory to convert numeric literal",
+                self._span(start),
             ) from error
-        return self._token(TokenKind.INTEGER, start, integer)
+        except ValueError as error:
+            # 整数拼写已确认，int 的 ValueError 来自宿主十进制转换限制。
+            # 合法浮点拼写不应出现 ValueError；保留异常供定位内部缺陷。
+            if floating:
+                raise
+            raise WyjError(
+                ErrorCode.RESOURCE,
+                "integer literal exceeds conversion limit",
+                self._span(start),
+            ) from error
+        if floating and not isfinite(value):
+            raise WyjError(ErrorCode.LEX, "non-finite float literal", self._span(start))
+        kind = TokenKind.FLOAT if floating else TokenKind.INTEGER
+        return self._token(kind, start, value)
 
     def _scan_digits(self) -> None:
         """消费连续的 ASCII 十进制数字。"""

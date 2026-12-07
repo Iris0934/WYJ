@@ -12,3 +12,4 @@
 - 02-03 实现十进制数字、指数、点号及资源异常处理。WSL2 专项 6 项、完整回归 21 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-03.md)
 - 02-04 完成双引号字符串、五种转义及位置诊断。WSL2 专项 7 项、完整回归 28 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-04.md)
 - 02-05 实现注释、括号栈、逻辑行与精确 EOF。WSL2 专项 8 项、完整回归 36 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-05.md)
+- 02-06 完成阶段 02 词法验收，复现并修复数值转换时的 E_RESOURCE 路径。WSL2 最终专项 6 项、完整回归 42 项通过，留存失败和实际 Token 输出。[协作摘要](../agent_logs/interpreter/phase_02/task_02-06.md)

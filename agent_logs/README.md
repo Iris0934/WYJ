@@ -20,4 +20,7 @@
 | 02-02 | [协作摘要](interpreter/phase_02/task_02-02.md) | [专项](interpreter/phase_02/evidence/02-02_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-02_attempt01_regression.txt) | `b68586a` | 待用户核对归档 |
 | 02-03 | [协作摘要](interpreter/phase_02/task_02-03.md) | [专项](interpreter/phase_02/evidence/02-03_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-03_attempt01_regression.txt) | `a75707a` | 待用户核对归档 |
 | 02-04 | [协作摘要](interpreter/phase_02/task_02-04.md) | [专项](interpreter/phase_02/evidence/02-04_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-04_attempt01_regression.txt) | `e6451a6` | 待用户核对归档 |
-| 02-05 | [协作摘要](interpreter/phase_02/task_02-05.md) | [专项](interpreter/phase_02/evidence/02-05_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-05_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_02/task_02-05.md` | 待用户核对归档 |
+| 02-05 | [协作摘要](interpreter/phase_02/task_02-05.md) | [专项](interpreter/phase_02/evidence/02-05_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-05_attempt01_regression.txt) | `9a4b5e5` | 待用户核对归档 |
+| 02-06 | [协作摘要](interpreter/phase_02/task_02-06.md) | [专项](interpreter/phase_02/evidence/02-06_attempt03_unit.txt)、[回归](interpreter/phase_02/evidence/02-06_attempt03_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_02/task_02-06.md` | 待用户核对归档 |
+
+阶段 02 覆盖 02-01 至 02-06。[Lexer 验收报告](../docs/LEXER_ACCEPTANCE.md)汇总覆盖、测试及阶段边界。会话 ID 见首卡摘要，原始会话待用户核对归档。
