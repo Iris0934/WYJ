@@ -34,7 +34,7 @@
 | `interpreter.py`（04、05） | `_evaluate(expr: Expr, env: Environment) -> Value`、`_execute(stmt: Stmt, env: Environment) -> None`、`_capture_target(target: AssignmentTarget, env: Environment) -> CapturedTarget` | 捕获变量所在环境和名称，或容器对象与索引/字段。完成目标检查后才求 RHS，写回已保存目标，数组索引再检查；避免重复求值或因 rebind 写到新对象。循环和函数只消费属于自己的控制转移。 |
 | `interpreter.py`（04、05） | `_call(name: str, arguments: Sequence[Expr], env: Environment, span: SourceSpan) -> Value` | 统一内置及用户函数的查名和元数检查，在调用者环境从左到右求实参。用户函数建立以全局为父的新局部环境；内置函数在收到值后检查类型。 |
 | `builtin_signatures.py`（03-07）、`builtin_functions.py`（04、05） | `BUILTIN_ARITIES: Mapping[str, int]`、`BuiltinFunction = Callable[[Sequence[Value], TextIO, TextIO, SourceSpan], Value]` | 内置名称与元数仅定义在签名模块；StaticChecker 读取成员资格，运行时从该表检查元数并分派处理函数。处理函数接收已求值参数、输入流、输出流和调用位置。04-07 启用 print、str、len、append、remove_at，05 核对十二个处理函数与签名一致。 |
-| `main.py`（04-07、05-07） | `main(argv: Sequence[str] \| None = None, *, stdin: TextIO \| None = None, stdout: TextIO \| None = None, stderr: TextIO \| None = None) -> int` | 接收一个路径，依次执行读取、Lexer、Parser、静态检查和运行，默认使用进程标准流。阶段 04 验证基础子集，阶段 05 提供完整入口。正常退出 0，用户错误输出诊断并非零退出。静态错误路径不上送运行层。 |
+| `main.py`（04-07、05-07） | `main(argv: Sequence[str] \| None = None, *, stdin: TextIO \| None = None, stdout: TextIO \| None = None, stderr: TextIO \| None = None) -> int` | 接收一个路径，直接读取文件内容，扩展名不参与校验。依次执行 Lexer、Parser、静态检查和运行，默认使用进程标准流。阶段 04 验证基础子集，阶段 05 提供完整入口。正常退出 0，用户错误输出诊断并非零退出。静态错误路径不上送运行层。[扩展名决定](SPEC_REVIEW.md) |
 
 `Value` 作为运行层的类型定义与判断集中在 `values.py`。它覆盖规范的七类值，标量以宿主同类值表示，数组和记录分别以 list、dict 承载可变共享对象。类型判断显式区分 Boolean 与 Integer，复合值按身份比较。`CapturedTarget` 由运行层内部定义，不存入 AST。CLI 与运行时的 I/O 契约按 §11.2 保护保留空格、输出 LF 和输入提示先刷新的行为。测试可用独立文本流或调用 CLI 子进程。
 
