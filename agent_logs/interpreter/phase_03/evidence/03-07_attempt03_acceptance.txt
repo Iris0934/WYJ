@@ -1,0 +1,60 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -
+内联输入
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+import re
+
+base = Path('agent_logs/interpreter/phase_03')
+state = Path('docs/TASK_STATUS.md')
+plan = Path('docs/IMPLEMENTATION_PLAN.md')
+spec_path = Path('LANGUAGE.md')
+report = Path('docs/PARSER_ACCEPTANCE.md')
+docs = [Path('README.md'), state, plan, report, Path('docs/MODULE_INTERFACES.md'),
+        Path('docs/DEVELOPMENT_LOG.md'), Path('agent_logs/README.md'),
+        *sorted(base.glob('task_*.md'))]
+for doc in docs:
+    for link in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf-8-sig')):
+        if '://' not in link and not link.startswith('#'):
+            assert (doc.parent / link.split('#', 1)[0]).is_file(), (doc, link)
+print('Stage documentation, per-card records, and local evidence links are present.')
+status = state.read_text(encoding='utf-8-sig')
+cards = re.findall(r'^\| (03-0[1-7]) \| [^|]+ \| (\w+) \|', status, re.M)
+assert cards == [(f'03-{i:02}', 'DONE') for i in range(1, 8)]
+assert re.search(r'^\| 04-01 \| [^|]+ \| TODO \|', status, re.M)
+assert re.search(r'^- \[ \] .* 03', status, re.M)
+print('Seven task cards are DONE. Stage 04 remains TODO and manual acceptance remains open.')
+spec = spec_path.read_text(encoding='utf-8-sig')
+assert sha256(spec_path.read_bytes()).hexdigest() == (
+    '1c4131c58bfd884b69c24594fe48e2109325d2ab4449c8c17538e7b0d656191e'
+)
+matrix = spec.split('### 16.2 ')[1].split('### 16.3 ')[0]
+pattern = r'^\| ([A-Z]\d{2}) \|'
+expected = Counter(re.findall(pattern, matrix, re.M))
+observed = Counter(re.findall(pattern, plan.read_text(encoding='utf-8-sig'), re.M))
+assert expected == observed and len(expected) == 70
+print('LANGUAGE.md unchanged; 70 specification IDs remain mapped.')
+for card, count in enumerate((49, 58, 66, 74, 82, 90, 106), 1):
+    attempt = '03' if card == 7 else '01'
+    path = base / f'evidence/03-{card:02}_attempt{attempt}_regression.txt'
+    assert f'Ran {count} tests ' in path.read_text(encoding='utf-8')
+assert 'Ran 42 tests ' in (base / 'evidence/03-01_attempt01_baseline.txt').read_text(encoding='utf-8')
+assert 'FAILED (errors=2)' in (base / 'evidence/03-07_attempt01_parser.txt').read_text(encoding='utf-8')
+print('WSL2 regressions: 42 baseline, then 49, 58, 66, 74, 82, 90, and 106. Prior failure evidence present.')
+assert {p.name for p in Path('interpreter').glob('*.py')} == {
+    '__init__.py', 'lexer.py', 'tokens.py', 'source.py', 'source_positions.py', 'errors.py',
+    'ast_nodes.py', 'parser.py', 'static_checker.py', 'builtin_signatures.py',
+}
+assert not Path('main.py').exists()
+print('Implementation scope verified through Lexer, AST, Parser, static diagnostics, and builtin metadata.')
+
+输出
+Stage documentation, per-card records, and local evidence links are present.
+Seven task cards are DONE. Stage 04 remains TODO and manual acceptance remains open.
+LANGUAGE.md unchanged; 70 specification IDs remain mapped.
+WSL2 regressions: 42 baseline, then 49, 58, 66, 74, 82, 90, and 106. Prior failure evidence present.
+Implementation scope verified through Lexer, AST, Parser, static diagnostics, and builtin metadata.
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

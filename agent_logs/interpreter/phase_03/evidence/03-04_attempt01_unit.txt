@@ -1,0 +1,18 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_parser_statements.py -v
+test_assignment_target_retains_index_and_field_source_positions (test_parser_statements.StatementTests.test_assignment_target_retains_index_and_field_source_positions) ... ok
+test_keeps_direct_call_statement_distinct_from_call_result_access (test_parser_statements.StatementTests.test_keeps_direct_call_statement_distinct_from_call_result_access) ... ok
+test_l04_rejects_operator_followed_by_newline_outside_brackets (test_parser_statements.StatementTests.test_l04_rejects_operator_followed_by_newline_outside_brackets) ... ok
+test_parenthesized_multiline_operator_remains_legal (test_parser_statements.StatementTests.test_parenthesized_multiline_operator_remains_legal) ... ok
+test_parse_empty_and_ordered_statements_across_logical_lines (test_parser_statements.StatementTests.test_parse_empty_and_ordered_statements_across_logical_lines) ... ok
+test_rejects_chained_assignment_same_line_statements_and_invalid_tail (test_parser_statements.StatementTests.test_rejects_chained_assignment_same_line_statements_and_invalid_tail) ... ok
+test_rejects_illegal_targets_and_noncall_expression_statements (test_parser_statements.StatementTests.test_rejects_illegal_targets_and_noncall_expression_statements) ... ok
+test_rejects_leading_and_trailing_dot_numbers_at_syntax_layer (test_parser_statements.StatementTests.test_rejects_leading_and_trailing_dot_numbers_at_syntax_layer) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

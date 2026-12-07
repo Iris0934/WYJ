@@ -1,0 +1,23 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_static_checker.py -v
+test_accepts_jump_positions_and_function_returns (test_static_checker.StaticCheckerTests.test_accepts_jump_positions_and_function_returns) ... ok
+test_allows_builtin_field_name_and_separate_function_namespace (test_static_checker.StaticCheckerTests.test_allows_builtin_field_name_and_separate_function_namespace) ... ok
+test_builtin_metadata_covers_exact_spec_fixed_arities (test_static_checker.StaticCheckerTests.test_builtin_metadata_covers_exact_spec_fixed_arities) ... ok
+test_checks_zero_iterations_and_uncalled_functions (test_static_checker.StaticCheckerTests.test_checks_zero_iterations_and_uncalled_functions) ... ok
+test_does_not_resolve_dynamic_names_arities_types_indices_or_values (test_static_checker.StaticCheckerTests.test_does_not_resolve_dynamic_names_arities_types_indices_or_values) ... ok
+test_duplicate_fields_are_checked_through_expression_subtrees (test_static_checker.StaticCheckerTests.test_duplicate_fields_are_checked_through_expression_subtrees) ... ok
+test_duplicate_function_and_parameter_point_to_second_spelling (test_static_checker.StaticCheckerTests.test_duplicate_function_and_parameter_point_to_second_spelling) ... ok
+test_handles_long_left_associative_tree_without_recursive_checker (test_static_checker.StaticCheckerTests.test_handles_long_left_associative_tree_without_recursive_checker) ... ok
+test_loop_depth_ends_with_the_loop_and_is_local_to_each_function (test_static_checker.StaticCheckerTests.test_loop_depth_ends_with_the_loop_and_is_local_to_each_function) ... ok
+test_rejects_dead_branch_break_even_after_an_earlier_statement (test_static_checker.StaticCheckerTests.test_rejects_dead_branch_break_even_after_an_earlier_statement) ... ok
+test_rejects_top_level_return_even_inside_a_loop_and_branch (test_static_checker.StaticCheckerTests.test_rejects_top_level_return_even_inside_a_loop_and_branch) ... ok
+test_reserved_builtin_names_in_all_binding_positions (test_static_checker.StaticCheckerTests.test_reserved_builtin_names_in_all_binding_positions) ... ok
+test_reusing_checker_starts_with_fresh_function_set (test_static_checker.StaticCheckerTests.test_reusing_checker_starts_with_fresh_function_set) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.050s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

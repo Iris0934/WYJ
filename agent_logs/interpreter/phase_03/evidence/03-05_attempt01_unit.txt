@@ -1,0 +1,18 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_parser_blocks.py -v
+test_empty_and_blank_blocks_are_legal (test_parser_blocks.BlockTests.test_empty_and_blank_blocks_are_legal) ... ok
+test_lexer_comments_and_continued_condition_respect_block_headers (test_parser_blocks.BlockTests.test_lexer_comments_and_continued_condition_respect_block_headers) ... ok
+test_multiple_branches_and_otherwise_preserve_order (test_parser_blocks.BlockTests.test_multiple_branches_and_otherwise_preserve_order) ... ok
+test_nested_loops_and_branch_leave_following_statement_intact (test_parser_blocks.BlockTests.test_nested_loops_and_branch_leave_following_statement_intact) ... ok
+test_rejects_missing_do_times_end_or_excess_end (test_parser_blocks.BlockTests.test_rejects_missing_do_times_end_or_excess_end) ... ok
+test_rejects_unowned_or_repeated_otherwise (test_parser_blocks.BlockTests.test_rejects_unowned_or_repeated_otherwise) ... ok
+test_requires_logical_line_after_do_otherwise_and_end (test_parser_blocks.BlockTests.test_requires_logical_line_after_do_otherwise_and_end) ... ok
+test_when_after_standalone_otherwise_is_nested_with_own_end (test_parser_blocks.BlockTests.test_when_after_standalone_otherwise_is_nested_with_own_end) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

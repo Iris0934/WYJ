@@ -1,0 +1,17 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_parser_foundation.py -v
+test_function_parameters_and_branches_keep_their_source_order (test_parser_foundation.AstFoundationTests.test_function_parameters_and_branches_keep_their_source_order) ... ok
+test_record_retains_order_duplicates_and_field_locations (test_parser_foundation.AstFoundationTests.test_record_retains_order_duplicates_and_field_locations) ... ok
+test_target_separates_root_name_and_ordered_suffixes (test_parser_foundation.AstFoundationTests.test_target_separates_root_name_and_ordered_suffixes) ... ok
+test_match_and_peek_preserve_order_without_overconsuming (test_parser_foundation.CursorTests.test_match_and_peek_preserve_order_without_overconsuming) ... ok
+test_missing_eof_and_early_eof_are_rejected_at_the_boundary (test_parser_foundation.CursorTests.test_missing_eof_and_early_eof_are_rejected_at_the_boundary) ... ok
+test_parse_empty_input_and_blank_lines (test_parser_foundation.CursorTests.test_parse_empty_input_and_blank_lines) ... ok
+test_unexpected_token_and_eof_report_precise_positions (test_parser_foundation.CursorTests.test_unexpected_token_and_eof_report_precise_positions) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
