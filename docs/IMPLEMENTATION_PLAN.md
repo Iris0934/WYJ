@@ -162,3 +162,7 @@
 | 04-05 | D04、A01–A03、R01、R03，§6.3 构造与链式求值顺序。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-05_attempt01_unit.txt) |
 | 04-06 | V01–V03、V07、D04、A02–A05、R02–R03。覆盖重复 let、失败不绑定、位置捕获、共享成员写入与重查数组范围。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_unit.txt) |
 | 04-07 | L01–L02、L04、D02、D04、V07、O10、O15、A04–A05、C06、F06、B01、B04、B09、E01–E03。覆盖基础内置、输出格式与流、错误分类、调用和赋值副作用。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-07_attempt02_unit.txt) |
+
+## 阶段 05 的实测证据
+
+- 05-01 按 §9.1 首个匹配后结束分支选择，顺序块沿用环境。CLI 验证嵌套、空块、未执行分支、条件类型及静态错误无输出。 [05-01 协作摘要](../agent_logs/interpreter/phase_05/task_05-01.md)。

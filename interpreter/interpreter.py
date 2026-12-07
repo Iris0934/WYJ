@@ -1,4 +1,4 @@
-"""沿已检查的 AST 执行基础 WYJ 脚本，遵循 LANGUAGE.md §4–8、§10–11。
+"""沿已检查的 AST 执行基础 WYJ 脚本，遵循 LANGUAGE.md §4–11。
 
 变量通过 Environment 查找，内置调用通过共享签名和处理表分派。
 """
@@ -129,12 +129,29 @@ class Interpreter:
                 write(self._evaluate(expr, env))
             case ast.CallStatement(call=call):
                 self._evaluate(call, env)
-            case ast.When() | ast.While() | ast.Repeat():
+            case ast.When():
+                self._execute_when(stmt, env)
+            case ast.While() | ast.Repeat():
                 raise WyjError(
                     ErrorCode.UNSUPPORTED, "control flow is not supported in phase 04", stmt.span
                 )
             case _:
                 raise TypeError(f"unsupported statement node: {type(stmt).__name__}")
+
+    def _execute_block(self, block: ast.Block, env: Environment) -> None:
+        """顺序执行块内语句，沿用当前环境（§5.2、§9.5）。"""
+        for stmt in block.statements:
+            self._execute(stmt, env)
+
+    def _execute_when(self, stmt: ast.When, env: Environment) -> None:
+        """按 §9.1 查找首个成立分支，只执行选中的语句块。"""
+        for branch in stmt.branches:
+            value = self._evaluate(branch.condition, env)
+            if require_boolean(value, branch.condition.span, "when condition"):
+                self._execute_block(branch.body, env)
+                return
+        if stmt.otherwise is not None:
+            self._execute_block(stmt.otherwise, env)
 
     def _capture_target(self, target: ast.AssignmentTarget, env: Environment) -> CapturedTarget:
         """按 §5.4 检查并捕获左值，返回只对该位置写入的函数。"""

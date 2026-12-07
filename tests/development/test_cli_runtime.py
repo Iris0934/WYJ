@@ -160,9 +160,48 @@ class CliRuntimeTests(unittest.TestCase):
             "E_INDEX", "4\n", ":3:2:",
         )
 
+    def test_phase_05_01_selects_first_match_with_nested_and_empty_blocks(self):
+        script = """when false do
+    print(missing)
+otherwise when true do
+    when false do
+    otherwise
+        print("chosen")
+    end
+otherwise when missing do
+    print("later")
+otherwise
+    print("fallback")
+end
+when true do
+otherwise
+    print(missing)
+end
+when false do
+    print(missing)
+end"""
+        self.assert_success(self.run_script(script), "chosen\n")
+
+    def test_phase_05_01_block_bindings_use_current_environment(self):
+        self.assert_success(
+            self.run_script("let n := 1\nwhen true do\n    let n := n + 1\n    let visible := n\nend\nprint(visible)\nprint(n)"),
+            "2\n2\n",
+        )
+        self.assert_error(
+            self.run_script("when false do\n    let hidden := 7\nend\nprint(hidden)"),
+            "E_NAME", location=":4:7:",
+        )
+
+    def test_phase_05_01_checks_conditions_and_validates_whole_program(self):
+        self.assert_error(self.run_script("when 1 do\nend"), "E_TYPE", location=":1:6:")
+        self.assert_error(
+            self.run_script('print("start")\nwhen false do\n    break\nend'),
+            "E_STATIC",
+        )
+
     def test_phase_five_features_are_explicitly_unavailable(self):
         for script in (
-            "later()\nfn later() do\nend", "when true do\nend", "while false do\nend",
+            "later()\nfn later() do\nend", "while false do\nend",
             "repeat 0 times do\nend", 'input("prompt")', 'int("1")', 'float("1")',
             'is_int("1")', 'is_float("1")', 'contains("", "")', "round(2.5, 0)",
         ):
