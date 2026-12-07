@@ -51,3 +51,5 @@
 - 2026-12-08 用户确认独立黑盒自动测试套件初步人工验收通过。收尾基线为 `dev/blackbox-tests` 上的 `052b107`。已将覆盖解释器六个开发阶段和独立黑盒测试过程的累计会话快照保存到本地 `agent_logs/transcripts/blackbox_tests.jsonl`，核对了第 3770 条黑盒任务授权及第 3984 条初步人工验收记录。快照未经脱敏，由 Git 忽略。本次仅更新收尾文档，沿用已有测试证据。[归档索引](../agent_logs/README.md#独立黑盒测试本地累计会话快照)
 
 2026-12-08 Codex 按用户授权验收人类编程指南、Agent Skill 及三个教学示例。Skill 校验通过，WSL2 CLI 检查 5 项全部通过，含成绩非法输入和无有效成绩。更新指南的示例运行说明和证据链接，完成本地会话快照。[协作摘要](../agent_logs/developer_guide/DEVELOPMENT.md) · [测试证据](../agent_logs/developer_guide/evidence/attempt01_examples.txt)
+
+2026-12-08 完成课程任务五校园导航应用的工程验证。使用 WYJ 编程 Skill、编程指南和语言规范编写应用，WSL2 的 15 项交互测试及五步现场演示均通过，待人工验收。[协作摘要](../agent_logs/application/DEVELOPMENT.md) · [测试报告](../app/TEST_REPORT.md)

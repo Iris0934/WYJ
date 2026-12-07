@@ -1,0 +1,22 @@
+command: python3 app/run_tests.py
+test_T01_start_and_exit (__main__.CampusTests.test_T01_start_and_exit) ... ok
+test_T02_map_and_places (__main__.CampusTests.test_T02_map_and_places) ... ok
+test_T03_search (__main__.CampusTests.test_T03_search) ... ok
+test_T04_shortest (__main__.CampusTests.test_T04_shortest) ... ok
+test_T05_same_place (__main__.CampusTests.test_T05_same_place) ... ok
+test_T06_closure_both_directions (__main__.CampusTests.test_T06_closure_both_directions) ... ok
+test_T07_comparison_preserves_closure (__main__.CampusTests.test_T07_comparison_preserves_closure) ... ok
+test_T08_restore (__main__.CampusTests.test_T08_restore) ... ok
+test_T09_ordered_itinerary (__main__.CampusTests.test_T09_ordered_itinerary) ... ok
+test_T10_unreachable (__main__.CampusTests.test_T10_unreachable) ... ok
+test_T11_invalid_and_duplicate (__main__.CampusTests.test_T11_invalid_and_duplicate) ... ok
+test_T12_statistics_and_map_status (__main__.CampusTests.test_T12_statistics_and_map_status) ... ok
+test_T13_comparison_boundaries (__main__.CampusTests.test_T13_comparison_boundaries) ... ok
+test_T14_failed_itinerary_has_no_summary (__main__.CampusTests.test_T14_failed_itinerary_has_no_summary) ... ok
+test_T15_live_demo_in_one_session (__main__.CampusTests.test_T15_live_demo_in_one_session) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.455s
+
+OK
+suite exit=0

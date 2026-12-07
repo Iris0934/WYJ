@@ -140,3 +140,9 @@ WSL2 实测 144 个用例全部通过，覆盖规范 70 个编号与 12 个内�
 指南和 Skill 已完成工程验收，待人工确认。WSL2 三个示例的 5 项 CLI 检查全部通过。[协作摘要](developer_guide/DEVELOPMENT.md) · [测试证据](developer_guide/evidence/attempt01_examples.txt)
 
 [本地累计会话快照](transcripts/developer_guide.jsonl)的会话 ID 为 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`，来自与独立黑盒测试快照相同的 CodexHome 原件。前 14,083,070 字节与黑盒归档一致，第 4065 条记录为本次验收授权。快照截至 2026-12-08 01:27:52（UTC+08:00），共 4,131 条完整记录、14,838,120 字节，SHA-256 为 `d65656885a70ecb2344cb61b2132d86c0a33727723d96f5cbb92022c402cc967`。已回读核对，原件保持只读。快照仅在本地保存，未经脱敏，由 Git 忽略。
+
+## 课程任务五 · WYJ Campus Navigator
+
+应用已完成工程测试，等待人工验收。WSL2 中 15 项交互测试通过，包含同会话五步演示。[协作摘要](application/DEVELOPMENT.md) · [实测证据](application/evidence/attempt01_suite.txt) · [测试报告](../app/TEST_REPORT.md)
+
+[原始会话本地快照](transcripts/application.jsonl)来自当前会话 `01a2519a-8dd7-7da1-aa43-e1e5fa566e7b`，保存在 Git 忽略目录，未经脱敏。快照覆盖截至复制时已经落盘的内容。

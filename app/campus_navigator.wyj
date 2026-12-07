@@ -1,0 +1,420 @@
+# 地点与道路按连续编号存放，编号可直接作为数组下标。
+let places := [
+    record {id: 0, name: "校门", category: "出入口"},
+    record {id: 1, name: "教学楼", category: "教学区"},
+    record {id: 2, name: "图书馆", category: "学习区"},
+    record {id: 3, name: "宿舍", category: "生活区"},
+    record {id: 4, name: "食堂", category: "生活区"},
+    record {id: 5, name: "实验楼", category: "教学区"},
+    record {id: 6, name: "操场", category: "运动区"},
+    record {id: 7, name: "体育馆", category: "运动区"},
+    record {id: 8, name: "校医院", category: "服务区"},
+    record {id: 9, name: "行政楼", category: "服务区"},
+    record {id: 10, name: "咖啡厅", category: "生活区"},
+    record {id: 11, name: "东门", category: "出入口"},
+]
+
+fn make_road(id, from_id, to_id, distance) do
+    return record {id: id, from_id: from_id, to_id: to_id, distance: distance, enabled: true}
+end
+
+let roads := [
+    make_road(0, 0, 1, 120),
+    make_road(1, 1, 2, 180),
+    make_road(2, 0, 3, 150),
+    make_road(3, 1, 4, 100),
+    make_road(4, 2, 5, 160),
+    make_road(5, 3, 4, 90),
+    make_road(6, 4, 5, 140),
+    make_road(7, 3, 6, 200),
+    make_road(8, 4, 7, 110),
+    make_road(9, 5, 8, 130),
+    make_road(10, 6, 7, 160),
+    make_road(11, 7, 8, 100),
+    make_road(12, 9, 0, 220),
+    make_road(13, 9, 1, 230),
+    make_road(14, 9, 3, 250),
+    make_road(15, 10, 4, 210),
+    make_road(16, 10, 5, 220),
+    make_road(17, 10, 7, 200),
+    make_road(18, 11, 2, 240),
+    make_road(19, 11, 8, 260),
+]
+let walking_speed := 75
+
+# 两端的邻接项共享道路记录，封闭一次即对两个方向生效（规范 §4.1、§7–8）。
+fn build_adjacency() do
+    let adjacency := []
+    repeat len(places) times do
+        append(adjacency, [])
+    end
+    let i := 0
+    while i < len(roads) do
+        let road := roads[i]
+        append(adjacency[road.from_id], record {neighbor: road.to_id, road: road})
+        append(adjacency[road.to_id], record {neighbor: road.from_id, road: road})
+        i := i + 1
+    end
+    return adjacency
+end
+
+let adjacency := build_adjacency()
+
+# 先限制文本长度，再按规范 §11.3 检查并转换，避免宿主整数转换超限。
+fn read_integer(text) do
+    when len(text) <= 20 and is_int(text) do
+        return int(text)
+    end
+    return null
+end
+
+fn read_place(prompt) do
+    let text := input(prompt)
+    let id := read_integer(text)
+    when id != null and id >= 0 and id < len(places) do
+        return id
+    end
+    let i := 0
+    while i < len(places) do
+        when places[i].name == text do
+            return places[i].id
+        end
+        i := i + 1
+    end
+    print("地点不存在，请输入完整名称或有效编号。")
+    return null
+end
+
+fn endpoints() do
+    let source := read_place("起点（名称或编号）：")
+    when source == null do
+        return null
+    end
+    let target := read_place("终点（名称或编号）：")
+    when target == null do
+        return null
+    end
+    return record {source: source, target: target}
+end
+
+# 从终点沿前驱回溯。每个地点的入边长度等于它和前驱的累计距离之差。
+fn restore_path(source, target, distances, previous) do
+    let reverse_path := []
+    let node := target
+    while node != source do
+        let parent := previous[node]
+        append(reverse_path, record {id: node, meters: distances[node] - distances[parent]})
+        node := parent
+    end
+    let path := [record {id: source, meters: 0}]
+    let i := len(reverse_path) - 1
+    while i >= 0 do
+        append(path, reverse_path[i])
+        i := i - 1
+    end
+    return record {path: path, distance: distances[target]}
+end
+
+# 线性选择未确定的最小距离。正权道路保证节点一旦选中，其距离即为最短。
+fn shortest_path(source, target, all_open) do
+    let distances := []
+    let visited := []
+    let previous := []
+    repeat len(places) times do
+        append(distances, null)
+        append(visited, false)
+        append(previous, null)
+    end
+    distances[source] := 0
+    repeat len(places) times do
+        let nearest := null
+        let i := 0
+        while i < len(places) do
+            when not visited[i] and distances[i] != null do
+                # 短路先排除 null，等距时保留先扫描到的较小编号（规范 §6）。
+                when nearest == null or distances[i] < distances[nearest] do
+                    nearest := i
+                end
+            end
+            i := i + 1
+        end
+        when nearest == null do
+            break
+        end
+        visited[nearest] := true
+        when nearest == target do
+            return restore_path(source, target, distances, previous)
+        end
+        let neighbors := adjacency[nearest]
+        let j := 0
+        while j < len(neighbors) do
+            let edge := neighbors[j]
+            let next_id := edge.neighbor
+            when not visited[next_id] and (all_open or edge.road.enabled) do
+                let candidate := distances[nearest] + edge.road.distance
+                when distances[next_id] == null or candidate < distances[next_id] do
+                    distances[next_id] := candidate
+                    previous[next_id] := nearest
+                end
+            end
+            j := j + 1
+        end
+    end
+    return null
+end
+
+fn walking_minutes(meters) do
+    return str(round(meters / walking_speed, 2)) + " 分钟"
+end
+
+fn path_text(path) do
+    let text := places[path[0].id].name
+    let i := 1
+    while i < len(path) do
+        text := text + " → " + places[path[i].id].name
+        i := i + 1
+    end
+    return text
+end
+
+fn show_place(place) do
+    print(str(place.id) + " | " + place.name + " | " + place.category)
+end
+
+fn show_places() do
+    print("地点编号 | 名称 | 类别")
+    let i := 0
+    while i < len(places) do
+        show_place(places[i])
+        i := i + 1
+    end
+end
+
+fn show_road(road) do
+    let status := "封闭"
+    when road.enabled do
+        status := "开放"
+    end
+    print(
+        str(road.id) + " | " + places[road.from_id].name + " ↔ " + places[road.to_id].name +
+        " | " + str(road.distance) + " 米 | " + status
+    )
+end
+
+fn show_roads() do
+    print("道路编号 | 双向连接 | 距离 | 当前状态")
+    let i := 0
+    while i < len(roads) do
+        show_road(roads[i])
+        i := i + 1
+    end
+end
+
+fn show_map() do
+    print("模拟校园示意图（道路状态以列表为准）")
+    print("校门 ---- 教学楼 ---- 图书馆\n |          |          |")
+    print("宿舍 ---- 食堂 ------ 实验楼\n |          |          |")
+    print("操场 ---- 体育馆 ---- 校医院")
+    print("行政楼连接校门、教学楼和宿舍。")
+    print("咖啡厅连接食堂、实验楼和体育馆。")
+    print("东门连接图书馆和校医院。")
+    show_roads()
+end
+
+fn search_places() do
+    let keyword := input("请输入地点名称或类别关键词：")
+    when keyword == "" do
+        print("搜索关键词不能为空。")
+        return
+    end
+    let matches := 0
+    let i := 0
+    while i < len(places) do
+        let place := places[i]
+        when contains(place.name, keyword) or contains(place.category, keyword) do
+            show_place(place)
+            matches := matches + 1
+        end
+        i := i + 1
+    end
+    when matches == 0 do
+        print("未找到匹配地点。")
+    otherwise
+        print("匹配地点数：" + str(matches))
+    end
+end
+
+fn show_shortest() do
+    let pair := endpoints()
+    when pair == null do
+        return
+    end
+    print("起点：" + places[pair.source].name + "，终点：" + places[pair.target].name)
+    let result := shortest_path(pair.source, pair.target, false)
+    when result == null do
+        print("当前道路状态下，两地点不可达。")
+        return
+    end
+    print("路线：" + path_text(result.path))
+    let i := 1
+    while i < len(result.path) do
+        let stop := result.path[i]
+        print(places[result.path[i - 1].id].name + " → " + places[stop.id].name + "：" + str(stop.meters) + " 米")
+        i := i + 1
+    end
+    print("最短总距离：" + str(result.distance) + " 米")
+    print("经过地点数量：" + str(len(result.path)))
+    print("经过道路数量：" + str(len(result.path) - 1))
+    print("预计步行时间：" + walking_minutes(result.distance))
+end
+
+# 先收齐地点并计算各段，任一段失败就结束本次规划。
+fn plan_itinerary() do
+    let source := read_place("行程起点（名称或编号）：")
+    when source == null do
+        return
+    end
+    let count := read_integer(input("目的地数量（1～" + str(len(places)) + "）："))
+    when count == null or count < 1 or count > len(places) do
+        print("目的地数量无效。")
+        return
+    end
+    let stops := []
+    repeat count times do
+        let stop := read_place("目的地 " + str(len(stops) + 1) + "（名称或编号）：")
+        when stop == null do
+            return
+        end
+        append(stops, stop)
+    end
+    let segments := []
+    let total := 0
+    let i := 0
+    while i < len(stops) do
+        let target := stops[i]
+        let result := shortest_path(source, target, false)
+        when result == null do
+            print("行程无法完成，第 " + str(i + 1) + " 段不可达：" + places[source].name + " → " + places[target].name)
+            return
+        end
+        append(segments, result)
+        total := total + result.distance
+        source := target
+        i := i + 1
+    end
+    i := 0
+    while i < len(segments) do
+        let segment := segments[i]
+        print("第 " + str(i + 1) + " 段：" + path_text(segment.path) + "（" + str(segment.distance) + " 米）")
+        i := i + 1
+    end
+    print("行程总距离：" + str(total) + " 米")
+    print("行程预计步行时间：" + walking_minutes(total))
+end
+
+fn set_road_status(enabled) do
+    show_roads()
+    let id := read_integer(input("请输入道路编号："))
+    when id == null or id < 0 or id >= len(roads) do
+        print("道路编号无效。")
+        return
+    end
+    let road := roads[id]
+    when road.enabled == enabled do
+        when enabled do
+            print("该道路已开放。")
+        otherwise
+            print("该道路已封闭。")
+        end
+        return
+    end
+    road.enabled := enabled
+    print("道路状态已更新。")
+    show_road(road)
+end
+
+# 原始查询只改变读边条件，当前封闭状态无需复制或恢复。
+fn compare_routes() do
+    let pair := endpoints()
+    when pair == null do
+        return
+    end
+    let original := shortest_path(pair.source, pair.target, true)
+    let current := shortest_path(pair.source, pair.target, false)
+    print("原始最短路线：" + path_text(original.path) + "（" + str(original.distance) + " 米）")
+    when current == null do
+        print("当前路线不可达，无法计算增加量。")
+        return
+    end
+    print("当前最短路线：" + path_text(current.path) + "（" + str(current.distance) + " 米）")
+    let extra := current.distance - original.distance
+    print("额外步行距离：" + str(extra) + " 米")
+    print("额外步行时间：" + walking_minutes(extra))
+    when original.distance == 0 do
+        print("原始距离为 0 米，距离增加比例不适用。")
+    otherwise
+        print("距离增加比例：" + str(round(extra * 100 / original.distance, 2)) + "%")
+    end
+end
+
+fn show_statistics() do
+    let open_count := 0
+    let open_length := 0
+    let closed := []
+    let i := 0
+    while i < len(roads) do
+        let road := roads[i]
+        when road.enabled do
+            open_count := open_count + 1
+            open_length := open_length + road.distance
+        otherwise
+            append(closed, road)
+        end
+        i := i + 1
+    end
+    print("地点总数：" + str(len(places)))
+    print("道路总数：" + str(len(roads)))
+    print("开放道路数量：" + str(open_count))
+    print("封闭道路数量：" + str(len(closed)))
+    print("开放道路总长度：" + str(open_length) + " 米")
+    print("封闭道路列表：")
+    when len(closed) == 0 do
+        print("无封闭道路。")
+    end
+    i := 0
+    while i < len(closed) do
+        show_road(closed[i])
+        i := i + 1
+    end
+end
+
+print("==========================================\n       WYJ Campus Navigator v1.0\n          智能校园路线规划系统\n==========================================")
+while true do
+    print("\n[1] 查看校园地图\n[2] 查看地点列表\n[3] 搜索校园地点\n[4] 查询最短路径\n[5] 多目的地路线规划")
+    print("[6] 封闭校园道路\n[7] 恢复校园道路\n[8] 路线对比分析\n[9] 地图统计信息\n[0] 退出系统\n")
+    let choice := read_integer(input("请选择操作："))
+    when choice == 1 do
+        show_map()
+    otherwise when choice == 2 do
+        show_places()
+    otherwise when choice == 3 do
+        search_places()
+    otherwise when choice == 4 do
+        show_shortest()
+    otherwise when choice == 5 do
+        plan_itinerary()
+    otherwise when choice == 6 do
+        set_road_status(false)
+    otherwise when choice == 7 do
+        set_road_status(true)
+    otherwise when choice == 8 do
+        compare_routes()
+    otherwise when choice == 9 do
+        show_statistics()
+    otherwise when choice == 0 do
+        print("感谢使用，校园导航已退出。")
+        break
+    otherwise
+        print("无效菜单选项，请输入 0～9。")
+    end
+end
