@@ -41,7 +41,24 @@ class Parser:
 
     def parse(self) -> ast.Program:
         """按 §12 解析程序，逐条消费逻辑行并验证尾部唯一 EOF。"""
+        return self._parse_from_start(self._program)
+
+    def parse_expression(self) -> ast.Expr:
+        """为开发检查解析单个逻辑行表达式，含两侧空行并完整消费 EOF。"""
+        return self._parse_from_start(self._expression_line)
+
+    def _parse_from_start[T](self, read: Callable[[], T]) -> T:
+        """重置入口的游标，按 §13.2 映射宿主递归资源上限。"""
         self._index = 0
+        try:
+            return read()
+        except RecursionError as error:
+            raise WyjError(
+                ErrorCode.RESOURCE, "parser nesting exceeds host recursion limit", self._peek().span
+            ) from error
+
+    def _program(self) -> ast.Program:
+        """消费 program 产生式，复合语句也需要终止逻辑行。"""
         start = self._peek().span
         items: list[ast.Stmt | ast.FunctionDef] = []
         self._skip_newlines()
@@ -51,9 +68,8 @@ class Parser:
         end = self._expect(TokenKind.EOF).span
         return ast.Program(items, span=_cover(start, end))
 
-    def parse_expression(self) -> ast.Expr:
-        """为开发检查解析单个逻辑行表达式，含两侧空行并完整消费 EOF。"""
-        self._index = 0
+    def _expression_line(self) -> ast.Expr:
+        """验证表达式的行终止与 EOF，拒绝多余输入。"""
         self._skip_newlines()
         expression = self._expression()
         self._expect(TokenKind.NEWLINE, "end of the expression line")

@@ -42,4 +42,7 @@
 | 03-03 | [协作摘要](interpreter/phase_03/task_03-03.md) | [专项](interpreter/phase_03/evidence/03-03_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-03_attempt01_regression.txt) | `15e6e05` | 待用户核对归档 |
 | 03-04 | [协作摘要](interpreter/phase_03/task_03-04.md) | [专项](interpreter/phase_03/evidence/03-04_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-04_attempt01_regression.txt) | `58a3b81` | 待用户核对归档 |
 | 03-05 | [协作摘要](interpreter/phase_03/task_03-05.md) | [专项](interpreter/phase_03/evidence/03-05_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-05_attempt01_regression.txt) | `72702c0` | 待用户核对归档 |
-| 03-06 | [协作摘要](interpreter/phase_03/task_03-06.md) | [专项](interpreter/phase_03/evidence/03-06_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-06_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_03/task_03-06.md` | 待用户核对归档 |
+| 03-06 | [协作摘要](interpreter/phase_03/task_03-06.md) | [专项](interpreter/phase_03/evidence/03-06_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-06_attempt01_regression.txt) | `03daf4a` | 待用户核对归档 |
+| 03-07 | [协作摘要](interpreter/phase_03/task_03-07.md) | [专项](interpreter/phase_03/evidence/03-07_attempt02_unit.txt)、[回归](interpreter/phase_03/evidence/03-07_attempt03_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_03/task_03-07.md` | 待用户核对归档 |
+
+阶段 03 覆盖 03-01 至 03-07。[验收报告](../docs/PARSER_ACCEPTANCE.md)对应真实 AST、回归和运行时延期项。已只读核对原始会话路径及客户端会话 ID，原件位于 CodexHome `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`，会话 ID `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`。待用户审查归档。

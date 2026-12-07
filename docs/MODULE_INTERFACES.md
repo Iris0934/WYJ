@@ -20,10 +20,10 @@
 
 | 归属 | 计划签名或数据 | 契约 |
 |---|---|---|
-| `ast_nodes.py`（03-01） | `Program(items: list[FunctionDef \| Stmt], span: SourceSpan)`、`Expr`、`Stmt` | 核心节点及诊断相关的子结构保存源区间。表达式承载字面量、变量、运算、调用、构造、下标和字段访问；语句承载声明、赋值、直接调用、分支、循环与跳转。函数定义仅存在于顶层项。 |
+| `ast_nodes.py`（03-01） | `Program(items: list[FunctionDef \| Stmt], *, span: SourceSpan)`、`Expr`、`Stmt` | 核心节点及诊断相关的子结构保存源区间。表达式承载字面量、变量、运算、调用、构造、下标和字段访问。语句承载声明、赋值、直接调用、分支、循环与跳转。函数定义仅存在于顶层项。 |
 | `ast_nodes.py`（03） | `AssignmentTarget(name: Name, suffixes: list[IndexAccess \| FieldAccess], *, span: SourceSpan)`、`RecordField(name: Name, value: Expr, *, span: SourceSpan)` | 赋值目标仅从名称起始，后接零个或多个访问后缀。名称节点同时保留文本与准确区间。Record 字面量保存有序字段列表，允许静态检查定位重复项，运行时按该顺序求值。 |
-| `parser.py`（03） | `Parser(tokens: Sequence[Token])`、`parse() -> Program` | 递归下降，消耗 Token 直到唯一的末尾 EOF。语法分析不依赖静态检查或 I/O，语法不匹配报告 E_SYNTAX。 |
-| `static_checker.py`（03-07） | `StaticChecker().check(program: Program) -> None` | 执行前遍历完整 AST，检查顶层/函数和循环上下文、所有重复名称及保留名用途。分支条件和表达式均不求值；未定义名称及元数错误在运行时判定。 |
+| `parser.py`（03） | `Parser(tokens: Sequence[Token])`、`parse() -> Program`、`parse_expression() -> Expr` | 程序入口按逻辑行递归下降，完整消费唯一的末尾 EOF。表达式入口供开发检查，要求单个表达式逻辑行并消费 EOF。语法错误报告 E_SYNTAX，宿主递归超限报告 E_RESOURCE。 |
+| `static_checker.py`（03-07） | `StaticChecker().check(program: Program) -> None` | 在执行前遍历完整 AST，检查顶层与函数的独立循环上下文、重复函数/形参/字段和保留名称绑定。非法结构报告 E_STATIC。未知名称、参数数量和表达式的值在运行时判定。 |
 
 AST 的 `span` 为关键字参数。Program 与 Block 保留源码顺序的顶层项和语句。
 

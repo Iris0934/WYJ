@@ -14,6 +14,7 @@ class ErrorCode(StrEnum):
     SOURCE = "E_SOURCE"
     LEX = "E_LEX"
     SYNTAX = "E_SYNTAX"
+    STATIC = "E_STATIC"
     RESOURCE = "E_RESOURCE"
 
 
@@ -21,6 +22,7 @@ _CATEGORIES = {
     ErrorCode.SOURCE: "SourceError",
     ErrorCode.LEX: "LexError",
     ErrorCode.SYNTAX: "SyntaxError",
+    ErrorCode.STATIC: "StaticError",
     ErrorCode.RESOURCE: "ResourceError",
 }
 
