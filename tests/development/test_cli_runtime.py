@@ -7,6 +7,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from interpreter.builtin_functions import BUILTIN_FUNCTIONS
+from interpreter.builtin_signatures import BUILTIN_ARITIES
 from interpreter.errors import ErrorCode, WyjError
 from interpreter.interpreter import Interpreter
 from interpreter.lexer import Lexer
@@ -22,21 +24,22 @@ ROOT = Path(__file__).resolve().parents[2]
 class CliRuntimeTests(unittest.TestCase):
     """按原始字节检查输出、诊断、退出状态和阶段四执行边界。"""
 
-    def invoke(self, *args):
+    def invoke(self, *args, stdin_data=None):
         return subprocess.run(
             [sys.executable, "-B", str(ROOT / "main.py"), *args],
             cwd=ROOT,
-            stdin=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL if stdin_data is None else None,
+            input=stdin_data,
             capture_output=True,
             timeout=5,
         )
 
-    def run_script(self, source, suffix=".wyj"):
+    def run_script(self, source, suffix=".wyj", *, stdin_data=None):
         data = source.encode("utf-8") if isinstance(source, str) else source
         with TemporaryDirectory() as temp:
             script = Path(temp) / f"source with spaces{suffix}"
             script.write_bytes(data)
-            return self.invoke(str(script))
+            return self.invoke(str(script), stdin_data=stdin_data)
 
     def assert_success(self, result, stdout=""):
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -521,13 +524,93 @@ print(str(true) + "|" + str(null) + "|" + str(2.0))"""
             with self.subTest(script=script):
                 self.assert_error(self.run_script(script), code)
 
-    def test_phase_five_features_are_explicitly_unavailable(self):
-        for script in (
-            'input("prompt")', 'int("1")', 'float("1")',
-            'is_int("1")', 'is_float("1")', "round(2.5, 0)",
+    def test_phase_05_06_dispatch_has_all_twelve_declared_names(self):
+        self.assertEqual(len(BUILTIN_ARITIES), 12)
+        self.assertEqual(BUILTIN_FUNCTIONS.keys(), BUILTIN_ARITIES.keys())
+
+    def test_phase_05_06_io_and_numeric_builtins_enforce_fixed_arity(self):
+        for builtin, args in (
+            ("print", ["0"]), ("input", ['"prompt"']), ("int", ["1"]), ("float", ["1"]),
+            ("is_int", ['"1"']), ("is_float", ['"1"']), ("round", ["1.5", "0"]),
         ):
-            with self.subTest(script=script):
-                self.assert_error(self.run_script(script), "E_UNSUPPORTED")
+            for actual in (args[:-1], [*args, 'print("skip")']):
+                with self.subTest(builtin=builtin, actual=actual):
+                    self.assert_error(
+                        self.run_script(f"{builtin}({', '.join(actual)})"), "E_ARITY"
+                    )
+
+    def test_phase_05_06_conversion_values_and_type_dispatch(self):
+        script = """print(int(" +007 "))
+print(int(-3.99))
+print(int(12))
+print(float(" -2.5E2 "))
+print(float("12"))
+print(float(12))
+print(float(12.5))
+print(float("-1e-9999"))"""
+        self.assert_success(self.run_script(script), "7\n-3\n12\n-250.0\n12.0\n12.0\n12.5\n-0.0\n")
+        for call in (
+            "int(true)", "int([])", "float(null)", "float(false)", "float(record {})",
+            "is_int(7)", "is_float(1.0)", "round(false, 0)", 'round("2.5", 0)',
+            'input(1)', "print(record {})",
+        ):
+            with self.subTest(call=call):
+                self.assert_error(self.run_script(call), "E_TYPE")
+
+    def test_phase_05_06_numeric_text_boundaries(self):
+        rows = (
+            ("007", True, True), ("-12", True, True), (" +12 ", True, True),
+            ("3.0", False, True), ("1e3", False, True), ("1.5E-2", False, True),
+            ("", False, False), ("+", False, False), ("12 3", False, False),
+            (".5", False, False), ("5.", False, False), ("1e", False, False),
+            ("１２", False, False), ("1_000", False, False), ("nan", False, False),
+            ("inf", False, False), ("1e9999", False, False),
+        )
+        source = "\n".join(
+            f'print(is_int("{text}"))\nprint(is_float("{text}"))' for text, _, _ in rows
+        )
+        stdout = "".join(
+            f"{str(integer).lower()}\n{str(floating).lower()}\n" for _, integer, floating in rows
+        )
+        self.assert_success(self.run_script(source), stdout)
+
+        for builtin, text in (
+            ("int", "1.0"), ("int", "1e3"), ("int", "１２"), ("int", "1_000"),
+            ("float", ".5"), ("float", "5."), ("float", "nan"), ("float", "inf"),
+            ("float", ""), ("float", "１２"), ("float", "1_000"),
+        ):
+            with self.subTest(builtin=builtin, text=text):
+                self.assert_error(self.run_script(f'{builtin}("{text}")'), "E_CONVERT")
+        self.assert_error(self.run_script('float("1e9999")'), "E_RANGE")
+        self.assert_error(self.run_script("float(" + "9" * 400 + ")"), "E_RANGE")
+
+    def test_phase_05_06_integer_parser_limit_only_affects_conversion(self):
+        text = "9" * 5000
+        script = f'let text := "{text}"\nprint(is_int(text))\nprint(int(text))'
+        self.assert_error(self.run_script(script), "E_RESOURCE", "true\n", ":3:7:")
+
+    def test_phase_05_06_round_preserves_type_and_uses_host_ties_to_even(self):
+        script = """print(round(2.5, 0))
+print(round(3.5, 0))
+print(round(-2.5, 0))
+print(round(3.14159, 2))
+print(round(2.675, 2))
+print(round(42, 5))
+print(round(1.25, 999999999999999999999))"""
+        self.assert_success(self.run_script(script), "2.0\n4.0\n-2.0\n3.14\n2.67\n42\n1.25\n")
+        for digits, code in (("-1", "E_RANGE"), ("1.0", "E_TYPE"), ("true", "E_TYPE")):
+            with self.subTest(digits=digits):
+                self.assert_error(self.run_script(f"round(2.5, {digits})"), code)
+
+    def test_phase_05_06_input_preserves_lines_and_only_fails_at_true_eof(self):
+        script = 'repeat 3 times do\n    print("[" + input("读: ") + "]")\nend'
+        self.assert_success(
+            self.run_script(script, stdin_data=b"\n  Amy  \r\nlast"),
+            "读: []\n读: [  Amy  ]\n读: [last]\n",
+        )
+        result = self.run_script('input("Name: ")', stdin_data=b"")
+        self.assert_error(result, "E_INPUT", "Name: ", ":1:1:")
+        self.assertTrue(result.stderr.endswith(b":1:1: RuntimeError [E_INPUT]: end of input\n"))
 
     def test_processes_start_without_previous_bindings(self):
         self.assert_success(self.run_script("let a := [1]\nprint(a[0])"), "1\n")
@@ -579,6 +662,56 @@ class RuntimeEntryTests(unittest.TestCase):
             runtime.run(self.parse("print(7)"))
         self.assertIs(error.exception.code, ErrorCode.OUTPUT)
         self.assertEqual(error.exception.span.start.column, 1)
+
+    def test_phase_05_06_input_flushes_prompt_before_reading(self):
+        events = []
+
+        class Output(StringIO):
+            """记录提示写入跟刷新发生的时机。"""
+
+            def write(self, text):
+                events.append(("write", text))
+                return super().write(text)
+
+            def flush(self):
+                events.append(("flush",))
+
+        class Input(StringIO):
+            """将读取时机追加到同一事件列表。"""
+
+            def readline(self):
+                events.append(("read",))
+                return super().readline()
+
+        runtime = Interpreter(stdin=Input(" value \n"), stdout=Output())
+        runtime.run(self.parse('print(input("Prompt: "))'))
+        self.assertEqual(events, [("write", "Prompt: "), ("flush",), ("read",), ("write", " value \n")])
+
+    def test_phase_05_06_host_input_failure_and_flush_failure_are_distinct(self):
+        class BadRead(StringIO):
+            """模拟输入流读取失败。"""
+
+            def readline(self):
+                raise OSError("read failed")
+
+        class BadFlush(StringIO):
+            """模拟提示刷新失败。读取不应发生。"""
+
+            def flush(self):
+                raise OSError("flush failed")
+
+        program = self.parse('input(">")')
+        stdout = StringIO()
+        runtime = Interpreter(stdin=BadRead(), stdout=stdout)
+        with self.assertRaises(WyjError) as ctx:
+            runtime.run(program)
+        self.assertIs(ctx.exception.code, ErrorCode.INPUT)
+        self.assertEqual(stdout.getvalue(), ">")
+
+        runtime = Interpreter(stdin=BadRead(), stdout=BadFlush())
+        with self.assertRaises(WyjError) as ctx:
+            runtime.run(program)
+        self.assertIs(ctx.exception.code, ErrorCode.OUTPUT)
 
     def test_main_accepts_injected_standard_streams(self):
         stdout, stderr = StringIO(), StringIO()

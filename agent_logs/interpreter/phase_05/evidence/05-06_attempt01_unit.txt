@@ -1,0 +1,18 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_\*.py -k phase_05_06 -v
+test_phase_05_06_conversion_values_and_type_dispatch (test_cli_runtime.CliRuntimeTests.test_phase_05_06_conversion_values_and_type_dispatch) ... ok
+test_phase_05_06_dispatch_has_all_twelve_declared_names (test_cli_runtime.CliRuntimeTests.test_phase_05_06_dispatch_has_all_twelve_declared_names) ... ok
+test_phase_05_06_input_preserves_lines_and_only_fails_at_true_eof (test_cli_runtime.CliRuntimeTests.test_phase_05_06_input_preserves_lines_and_only_fails_at_true_eof) ... ok
+test_phase_05_06_integer_parser_limit_only_affects_conversion (test_cli_runtime.CliRuntimeTests.test_phase_05_06_integer_parser_limit_only_affects_conversion) ... ok
+test_phase_05_06_io_and_numeric_builtins_enforce_fixed_arity (test_cli_runtime.CliRuntimeTests.test_phase_05_06_io_and_numeric_builtins_enforce_fixed_arity) ... ok
+test_phase_05_06_numeric_text_boundaries (test_cli_runtime.CliRuntimeTests.test_phase_05_06_numeric_text_boundaries) ... ok
+test_phase_05_06_round_preserves_type_and_uses_host_ties_to_even (test_cli_runtime.CliRuntimeTests.test_phase_05_06_round_preserves_type_and_uses_host_ties_to_even) ... ok
+test_phase_05_06_host_input_failure_and_flush_failure_are_distinct (test_cli_runtime.RuntimeEntryTests.test_phase_05_06_host_input_failure_and_flush_failure_are_distinct) ... ok
+test_phase_05_06_input_flushes_prompt_before_reading (test_cli_runtime.RuntimeEntryTests.test_phase_05_06_input_flushes_prompt_before_reading) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.097s
+
+OK
+
+exit_code: 0

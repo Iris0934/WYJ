@@ -32,7 +32,7 @@
 | 05-03 | 函数注册、参数绑定与局部环境 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-03.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_regression.txt) | 显式 return 与递归专项留 05-04 |
 | 05-04 | 函数返回、递归与调用边界 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-04.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_regression.txt) | 阶段一及阶段四延期的用户函数副作用已完成 |
 | 05-05 | 数组及字符串内置函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-05.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_regression.txt) | 输入与数值相关内置留 05-06 |
-| 05-06 | 数值转换、舍入和输入输出函数 | TODO | — | — |
+| 05-06 | 数值转换、舍入和输入输出函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-06.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | 完整 CLI 集成与移除阶段占位留 05-07 |
 | 05-07 | 完整解释器功能集成与回归测试 | TODO | — | — |
 | 06-01 | 规范一致性逐项审查 | TODO | — | — |
 | 06-02 | 正常程序与边界行为验证 | TODO | — | — |
