@@ -1,0 +1,4 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_*.py -v
+streams: stdout and stderr merged
+exit_code:
