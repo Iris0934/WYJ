@@ -1,4 +1,4 @@
-"""用独立 WYJ 文件及 CLI 进程验证 LANGUAGE.md §2.3、§4–8、§11、§13。"""
+"""用独立 WYJ 文件及 CLI 进程验证 LANGUAGE.md §2–14 的执行与诊断契约。"""
 
 from io import StringIO
 from pathlib import Path

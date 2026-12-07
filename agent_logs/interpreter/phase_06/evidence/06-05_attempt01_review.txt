@@ -1,0 +1,20 @@
+python3 -B - (源码树、依赖、注释和行数核对)
+main.py 57 50 43 dependencies: interpreter.errors, interpreter.interpreter, interpreter.lexer, interpreter.parser, interpreter.source, interpreter.static_checker
+interpreter/__init__.py 5 4 0 dependencies: —
+interpreter/ast_nodes.py 224 135 102 dependencies: interpreter.source_positions, interpreter.tokens
+interpreter/builtin_functions.py 205 164 141 dependencies: interpreter.errors, interpreter.source_positions, interpreter.values
+interpreter/builtin_signatures.py 26 22 18 dependencies: —
+interpreter/environment.py 36 27 18 dependencies: interpreter.errors, interpreter.source_positions, interpreter.values
+interpreter/errors.py 68 55 49 dependencies: interpreter.source_positions
+interpreter/interpreter.py 380 336 299 dependencies: interpreter.ast_nodes, interpreter.builtin_functions, interpreter.builtin_signatures, interpreter.environment, interpreter.errors, interpreter.source_positions, interpreter.tokens, interpreter.values
+interpreter/lexer.py 310 275 249 dependencies: interpreter.errors, interpreter.source, interpreter.source_positions, interpreter.tokens
+interpreter/parser.py 363 314 273 dependencies: interpreter.ast_nodes, interpreter.errors, interpreter.source_positions, interpreter.tokens
+interpreter/source.py 64 51 42 dependencies: interpreter.errors, interpreter.source_positions
+interpreter/source_positions.py 24 16 11 dependencies: —
+interpreter/static_checker.py 106 96 83 dependencies: interpreter.ast_nodes, interpreter.builtin_signatures, interpreter.errors
+interpreter/tokens.py 73 62 57 dependencies: interpreter.source_positions
+interpreter/values.py 70 52 42 dependencies: interpreter.errors, interpreter.source_positions
+物理行 / 非空行 / 去除文档字符串及独立注释后的非空行: 2011 1659 1427
+15 个核心文件，22 个测试文件，无解释执行 AST 修改
+
+exit_code=0

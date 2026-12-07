@@ -85,7 +85,7 @@ class Binary(Expr):
 
 @dataclass(frozen=True, slots=True)
 class Call(Expr):
-    """表达仅由普通标识符命名的调用。"""
+    """表达由 IDENT 发起的调用，内置名与用户函数名用同一节点表示。"""
 
     name: Name
     arguments: list[Expr]
