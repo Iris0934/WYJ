@@ -1,0 +1,15 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p 'test_runtime_composites.py' -v
+streams: stdout and stderr merged
+test_array_index_rejects_wrong_types_and_positions (test_runtime_composites.CompositeRuntimeTests.test_array_index_rejects_wrong_types_and_positions) ... ok
+test_construction_and_access_retain_shared_reference (test_runtime_composites.CompositeRuntimeTests.test_construction_and_access_retain_shared_reference) ... ok
+test_each_evaluation_creates_a_new_container (test_runtime_composites.CompositeRuntimeTests.test_each_evaluation_creates_a_new_container) ... ok
+test_empty_mixed_and_nested_containers (test_runtime_composites.CompositeRuntimeTests.test_empty_mixed_and_nested_containers) ... ok
+test_failures_expose_construction_and_access_order (test_runtime_composites.CompositeRuntimeTests.test_failures_expose_construction_and_access_order) ... ok
+test_unknown_field_and_non_record_receiver (test_runtime_composites.CompositeRuntimeTests.test_unknown_field_and_non_record_receiver) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+exit_code: 0

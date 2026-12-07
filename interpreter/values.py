@@ -44,6 +44,24 @@ def require_boolean(value: Value, span: SourceSpan, context: str) -> bool:
     return value
 
 
+def require_array(value: Value, span: SourceSpan, context: str) -> list[Value]:
+    """要求 Array，以统一数组下标与内置操作的容器检查。"""
+    if type(value) is not list:
+        raise WyjError(ErrorCode.TYPE, f"{context} requires Array, got {type_name(value)}", span)
+    return value
+
+
+def check_array_index(array: list[Value], index: Value, span: SourceSpan) -> int:
+    """按 §7.1 检查下标的精确类型和当前范围，避免宿主负下标语义。"""
+    if type(index) is not int:
+        raise WyjError(
+            ErrorCode.TYPE, f"array index requires Integer, got {type_name(index)}", span
+        )
+    if not 0 <= index < len(array):
+        raise WyjError(ErrorCode.INDEX, "array index out of bounds", span)
+    return index
+
+
 def validate_value(value: Value, span: SourceSpan | None = None) -> Value:
     """验证运行时值及 Float 有限性，返回原值供后续传递。"""
     type_name(value)

@@ -62,4 +62,5 @@
 | 04-01 | [协作摘要](interpreter/phase_04/task_04-01.md) | [专项](interpreter/phase_04/evidence/04-01_attempt03_unit.txt)、[回归](interpreter/phase_04/evidence/04-01_attempt03_regression.txt) | `e63f756` | 待阶段末归档 |
 | 04-02 | [协作摘要](interpreter/phase_04/task_04-02.md) | [专项](interpreter/phase_04/evidence/04-02_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-02_attempt01_regression.txt) | `3a4e2f6` | 待阶段末归档 |
 | 04-03 | [协作摘要](interpreter/phase_04/task_04-03.md) | [专项](interpreter/phase_04/evidence/04-03_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-03_attempt01_regression.txt) | `57346cf` | 待阶段末归档 |
-| 04-04 | [协作摘要](interpreter/phase_04/task_04-04.md) | [专项](interpreter/phase_04/evidence/04-04_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-04_attempt01_regression.txt) | 待提交后核对 | 待阶段末归档 |
+| 04-04 | [协作摘要](interpreter/phase_04/task_04-04.md) | [专项](interpreter/phase_04/evidence/04-04_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-04_attempt01_regression.txt) | `3997c58` | 待阶段末归档 |
+| 04-05 | [协作摘要](interpreter/phase_04/task_04-05.md) | [专项](interpreter/phase_04/evidence/04-05_attempt01_unit.txt)、[回归](interpreter/phase_04/evidence/04-05_attempt01_regression.txt) | 待提交后核对 | 待阶段末归档 |

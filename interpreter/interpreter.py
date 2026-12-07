@@ -1,15 +1,24 @@
-"""沿 AST 执行 WYJ 表达式，遵循 LANGUAGE.md §4、§6 的运算规则。
+"""沿 AST 执行 WYJ 表达式，遵循 LANGUAGE.md §4、§6–8 的规则。
 
 名称通过 Environment 查找，Token 提供运算符类别和诊断位置。
 """
 
 from operator import add, floordiv, ge, gt, le, lt, mod, mul, sub, truediv
+from collections.abc import Sequence
 
 from . import ast_nodes as ast
 from .environment import Environment
 from .errors import ErrorCode, WyjError
 from .tokens import Token, TokenKind
-from .values import Value, is_number, require_boolean, type_name, validate_value
+from .values import (
+    Value,
+    check_array_index,
+    is_number,
+    require_array,
+    require_boolean,
+    type_name,
+    validate_value,
+)
 
 
 _ARITHMETIC = {
@@ -23,6 +32,9 @@ _ARITHMETIC = {
 _INTEGER_ONLY = (TokenKind.FLOOR_DIV, TokenKind.PERCENT)
 _DIVISION = (TokenKind.SLASH, *_INTEGER_ONLY)
 _ORDERING = {TokenKind.LT: lt, TokenKind.LE: le, TokenKind.GT: gt, TokenKind.GE: ge}
+
+type AccessSuffix = ast.IndexAccess | ast.FieldAccess
+type AccessLocation = tuple[list[Value], int] | tuple[dict[str, Value], str]
 
 
 def _arithmetic(operator: Token, left: Value, right: Value) -> Value:
@@ -109,6 +121,13 @@ class Interpreter:
                 return -value
             case ast.Binary():
                 return self._evaluate_binary(expr, env)
+            case ast.ArrayLiteral(elements=elements):
+                return [self._evaluate(element, env) for element in elements]
+            case ast.RecordLiteral(fields=fields):
+                # 静态检查已拒绝同名字段。列表顺序就是 §8.1 的初始化顺序。
+                return {field.name.text: self._evaluate(field.value, env) for field in fields}
+            case ast.Access(base=base, suffixes=suffixes):
+                return self._read_access(self._evaluate(base, env), suffixes, env)
             case _:
                 raise TypeError(f"unsupported expression node: {type(expr).__name__}")
 
@@ -140,3 +159,33 @@ class Interpreter:
         if kind in (TokenKind.EQ, TokenKind.NE) or kind in _ORDERING:
             return _compare(operator, left, right)
         return _arithmetic(operator, left, right)
+
+    def _read_access(
+        self, base: Value, suffixes: Sequence[AccessSuffix], env: Environment
+    ) -> Value:
+        """按源码顺序读取后缀，下一次访问直接使用上一次读到的值。"""
+        value = base
+        for suffix in suffixes:
+            container, key = self._access_location(value, suffix, env)
+            value = container[key]
+        return value
+
+    def _access_location(
+        self, container: Value, suffix: AccessSuffix, env: Environment
+    ) -> AccessLocation:
+        """定位一个已存在的数组元素或记录字段，保留原容器引用。"""
+        if isinstance(suffix, ast.IndexAccess):
+            # 容器由调用方先求值；只在到达此后缀时求下标（§6.3）。
+            index = self._evaluate(suffix.index, env)
+            array = require_array(container, suffix.span, "index access")
+            return array, check_array_index(array, index, suffix.span)
+        name = suffix.name.text
+        if type(container) is not dict:
+            raise WyjError(
+                ErrorCode.TYPE,
+                f"field access requires Record, got {type_name(container)}",
+                suffix.span,
+            )
+        if name not in container:
+            raise WyjError(ErrorCode.FIELD, f"unknown record field {name!r}", suffix.name.span)
+        return container, name
