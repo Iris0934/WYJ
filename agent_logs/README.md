@@ -37,12 +37,20 @@
 
 | 卡 | 协作摘要 | 测试证据 | 已核对提交 | 原始会话 |
 |---|---|---|---|---|
-| 03-01 | [协作摘要](interpreter/phase_03/task_03-01.md) | [专项](interpreter/phase_03/evidence/03-01_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-01_attempt01_regression.txt) | `79b0b9e` | 待用户核对归档 |
-| 03-02 | [协作摘要](interpreter/phase_03/task_03-02.md) | [专项](interpreter/phase_03/evidence/03-02_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-02_attempt01_regression.txt) | `ef3d5e7` | 待用户核对归档 |
-| 03-03 | [协作摘要](interpreter/phase_03/task_03-03.md) | [专项](interpreter/phase_03/evidence/03-03_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-03_attempt01_regression.txt) | `15e6e05` | 待用户核对归档 |
-| 03-04 | [协作摘要](interpreter/phase_03/task_03-04.md) | [专项](interpreter/phase_03/evidence/03-04_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-04_attempt01_regression.txt) | `58a3b81` | 待用户核对归档 |
-| 03-05 | [协作摘要](interpreter/phase_03/task_03-05.md) | [专项](interpreter/phase_03/evidence/03-05_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-05_attempt01_regression.txt) | `72702c0` | 待用户核对归档 |
-| 03-06 | [协作摘要](interpreter/phase_03/task_03-06.md) | [专项](interpreter/phase_03/evidence/03-06_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-06_attempt01_regression.txt) | `03daf4a` | 待用户核对归档 |
-| 03-07 | [协作摘要](interpreter/phase_03/task_03-07.md) | [专项](interpreter/phase_03/evidence/03-07_attempt02_unit.txt)、[回归](interpreter/phase_03/evidence/03-07_attempt03_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_03/task_03-07.md` | 待用户核对归档 |
+| 03-01 | [协作摘要](interpreter/phase_03/task_03-01.md) | [专项](interpreter/phase_03/evidence/03-01_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-01_attempt01_regression.txt) | `79b0b9e` | [累计快照待确认](transcripts/phase_03.jsonl) |
+| 03-02 | [协作摘要](interpreter/phase_03/task_03-02.md) | [专项](interpreter/phase_03/evidence/03-02_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-02_attempt01_regression.txt) | `ef3d5e7` | [累计快照待确认](transcripts/phase_03.jsonl) |
+| 03-03 | [协作摘要](interpreter/phase_03/task_03-03.md) | [专项](interpreter/phase_03/evidence/03-03_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-03_attempt01_regression.txt) | `15e6e05` | [累计快照待确认](transcripts/phase_03.jsonl) |
+| 03-04 | [协作摘要](interpreter/phase_03/task_03-04.md) | [专项](interpreter/phase_03/evidence/03-04_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-04_attempt01_regression.txt) | `58a3b81` | [累计快照待确认](transcripts/phase_03.jsonl) |
+| 03-05 | [协作摘要](interpreter/phase_03/task_03-05.md) | [专项](interpreter/phase_03/evidence/03-05_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-05_attempt01_regression.txt) | `72702c0` | [累计快照待确认](transcripts/phase_03.jsonl) |
+| 03-06 | [协作摘要](interpreter/phase_03/task_03-06.md) | [专项](interpreter/phase_03/evidence/03-06_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-06_attempt01_regression.txt) | `03daf4a` | [累计快照待确认](transcripts/phase_03.jsonl) |
+| 03-07 | [协作摘要](interpreter/phase_03/task_03-07.md) | [专项](interpreter/phase_03/evidence/03-07_attempt02_unit.txt)、[回归](interpreter/phase_03/evidence/03-07_attempt03_regression.txt) | `9e7198f` | [累计快照待确认](transcripts/phase_03.jsonl) |
 
-阶段 03 覆盖 03-01 至 03-07。[验收报告](../docs/PARSER_ACCEPTANCE.md)对应真实 AST、回归和运行时延期项。已只读核对原始会话路径及客户端会话 ID，原件位于 CodexHome `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`，会话 ID `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`。待用户审查归档。
+2026-12-07 用户确认阶段 03 初步人工验收通过。[验收报告](../docs/PARSER_ACCEPTANCE.md)对应真实 AST、回归和运行时延期项。
+
+### 阶段 03 累计会话快照
+
+- [累计快照](transcripts/phase_03.jsonl)来自会话 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`，覆盖阶段 01 的 01-01 至 01-03、阶段 02 的 02-01 至 02-06、阶段 03 的 03-01 至 03-07。已在实际工具输出中核对共 16 张任务卡的提交事件。阶段一规则检查、前期收尾及阶段二归档交互也在范围内。
+- 时间边界为会话开始至阶段三开发轮次结束，附本次归档请求的用户消息。快照从原件第 1–1738 行及第 1742 行提取保留记录，源文件为 CodexHome 的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`。与[阶段二归档](transcripts/phase_02.jsonl)重叠的 159 条记录逐条一致，原件与此前归档均保持原样。
+- 副本为 UTF-8 JSONL，573 条记录，共 1,192,184 字节，SHA-256 为 `fae8f6d4a3df01d436925a66131c3fc84a4e476ed854a6b3e19c26cd4ab76d1e`。保留用户消息、可见回复、工具调用和结果，以及基本会话和轮次标识。删去账户和客户端内部元数据、内部推理、重复执行事件及用量记录。
+- **敏感信息审查**。遮蔽一处早期工具输出中的个人目录名。对保留内容及内嵌结构化文本复查，常见密码、API Key、访问令牌、授权头、私钥、含凭据 URL、邮箱及个人目录模式均未命中。会话 ID、项目路径和工具版本等溯源信息保留。逐行回读并比对了原件快照范围。
+- **状态**。累计副本及收尾文档待用户确认。当前 `.gitignore` 的 `transcripts/` 规则会忽略新副本，确认后按 `phase_03.jsonl` 的确切路径单独暂存，再与三份收尾文档独立提交。
