@@ -6,32 +6,32 @@
 
 | 卡 | 协作摘要 | 检查及测试证据 | 已核对提交 | 原始会话 |
 |---|---|---|---|---|
-| 01-01 | [审查摘要](interpreter/phase_01/task_01-01.md) | [输入基线](interpreter/phase_01/evidence/01-01_attempt01_inputs.txt)、[专项检查](interpreter/phase_01/evidence/01-01_attempt01_spec.txt) | `3198628` | 已定位，待用户审查归档 |
-| 01-02 | [初始化摘要](interpreter/phase_01/task_01-02.md) | [目录与忽略规则](interpreter/phase_01/evidence/01-02_attempt01_structure.txt)、[WSL2 导入](interpreter/phase_01/evidence/01-02_attempt01_wsl_import.txt) | `e59eee1` | 已定位，待用户审查归档 |
-| 01-03 | [矩阵和阶段验收摘要](interpreter/phase_01/task_01-03.md) | [专项复测](interpreter/phase_01/evidence/01-03_attempt03_matrix.txt)、[WSL2 回归](interpreter/phase_01/evidence/01-03_attempt04_wsl_regression.txt)、[阶段验收](interpreter/phase_01/evidence/01-03_attempt05_acceptance.txt) | `b75ee1b` | 已定位，待用户审查归档 |
+| 01-01 | [审查摘要](interpreter/phase_01/task_01-01.md) | [输入基线](interpreter/phase_01/evidence/01-01_attempt01_inputs.txt)、[专项检查](interpreter/phase_01/evidence/01-01_attempt01_spec.txt) | `3198628` | [本地累计快照](#阶段-06-本地累计会话快照) |
+| 01-02 | [初始化摘要](interpreter/phase_01/task_01-02.md) | [目录与忽略规则](interpreter/phase_01/evidence/01-02_attempt01_structure.txt)、[WSL2 导入](interpreter/phase_01/evidence/01-02_attempt01_wsl_import.txt) | `e59eee1` | [本地累计快照](#阶段-06-本地累计会话快照) |
+| 01-03 | [矩阵和阶段验收摘要](interpreter/phase_01/task_01-03.md) | [专项复测](interpreter/phase_01/evidence/01-03_attempt03_matrix.txt)、[WSL2 回归](interpreter/phase_01/evidence/01-03_attempt04_wsl_regression.txt)、[阶段验收](interpreter/phase_01/evidence/01-03_attempt05_acceptance.txt) | `b75ee1b` | [本地累计快照](#阶段-06-本地累计会话快照) |
 
-阶段 01 覆盖 01-01 至 01-03，用户已确认初步人工验收通过。阶段收尾时只核对了当前 Codex 原始会话的本地路径与会话 ID。原件在仓库外，待用户审查归档。可提交副本和脱敏说明在审查完成后登记。
+阶段 01 覆盖 01-01 至 01-03，用户已确认初步人工验收通过。阶段一收尾当时核对了当前 Codex 原始会话的本地路径与会话 ID，相关开发过程现包含于[本地累计快照](#阶段-06-本地累计会话快照)。
 
 ## 解释器阶段 02
 
 | 卡 | 协作摘要 | 测试证据 | 已核对提交 | 原始会话 |
 |---|---|---|---|---|
-| 02-01 | [协作摘要](interpreter/phase_02/task_02-01.md) | [专项](interpreter/phase_02/evidence/02-01_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-01_attempt01_regression.txt) | `c4448d5` | [已确认提交](transcripts/phase_02.jsonl) |
-| 02-02 | [协作摘要](interpreter/phase_02/task_02-02.md) | [专项](interpreter/phase_02/evidence/02-02_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-02_attempt01_regression.txt) | `b68586a` | [已确认提交](transcripts/phase_02.jsonl) |
-| 02-03 | [协作摘要](interpreter/phase_02/task_02-03.md) | [专项](interpreter/phase_02/evidence/02-03_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-03_attempt01_regression.txt) | `a75707a` | [已确认提交](transcripts/phase_02.jsonl) |
-| 02-04 | [协作摘要](interpreter/phase_02/task_02-04.md) | [专项](interpreter/phase_02/evidence/02-04_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-04_attempt01_regression.txt) | `e6451a6` | [已确认提交](transcripts/phase_02.jsonl) |
-| 02-05 | [协作摘要](interpreter/phase_02/task_02-05.md) | [专项](interpreter/phase_02/evidence/02-05_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-05_attempt01_regression.txt) | `9a4b5e5` | [已确认提交](transcripts/phase_02.jsonl) |
-| 02-06 | [协作摘要](interpreter/phase_02/task_02-06.md) | [专项](interpreter/phase_02/evidence/02-06_attempt03_unit.txt)、[回归](interpreter/phase_02/evidence/02-06_attempt03_regression.txt) | `dcaeff6` | [已确认提交](transcripts/phase_02.jsonl) |
+| 02-01 | [协作摘要](interpreter/phase_02/task_02-01.md) | [专项](interpreter/phase_02/evidence/02-01_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-01_attempt01_regression.txt) | `c4448d5` | [独立副本缺失，见累计快照](#阶段-06-本地累计会话快照) |
+| 02-02 | [协作摘要](interpreter/phase_02/task_02-02.md) | [专项](interpreter/phase_02/evidence/02-02_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-02_attempt01_regression.txt) | `b68586a` | [独立副本缺失，见累计快照](#阶段-06-本地累计会话快照) |
+| 02-03 | [协作摘要](interpreter/phase_02/task_02-03.md) | [专项](interpreter/phase_02/evidence/02-03_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-03_attempt01_regression.txt) | `a75707a` | [独立副本缺失，见累计快照](#阶段-06-本地累计会话快照) |
+| 02-04 | [协作摘要](interpreter/phase_02/task_02-04.md) | [专项](interpreter/phase_02/evidence/02-04_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-04_attempt01_regression.txt) | `e6451a6` | [独立副本缺失，见累计快照](#阶段-06-本地累计会话快照) |
+| 02-05 | [协作摘要](interpreter/phase_02/task_02-05.md) | [专项](interpreter/phase_02/evidence/02-05_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-05_attempt01_regression.txt) | `9a4b5e5` | [独立副本缺失，见累计快照](#阶段-06-本地累计会话快照) |
+| 02-06 | [协作摘要](interpreter/phase_02/task_02-06.md) | [专项](interpreter/phase_02/evidence/02-06_attempt03_unit.txt)、[回归](interpreter/phase_02/evidence/02-06_attempt03_regression.txt) | `dcaeff6` | [独立副本缺失，见累计快照](#阶段-06-本地累计会话快照) |
 
 2026-12-07 用户确认阶段 02 初步人工验收通过。[Lexer 验收报告](../docs/LEXER_ACCEPTANCE.md)汇总覆盖、测试及阶段边界。
 
 ### 阶段 02 会话归档
 
 - 单个会话 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4` 覆盖 Task 02-01 至 Task 02-06。按六张卡逐一核对了成功回归和实际 Git 提交事件。原件位于 CodexHome 的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`，以只读方式核对。
-- [阶段会话副本](transcripts/phase_02.jsonl)来自该会话的第 588–1061 行及首行的基本会话标识。副本为 UTF-8 JSONL，159 条记录，共 291,988 字节，SHA-256 为 `b2f5978ecdcf60649a8971ed00867168268f11c6d033d5132d6b663d7983ab7d`，逐行解析和回读核验通过。
+- 当时的阶段会话副本 `phase_02.jsonl` 来自该会话的第 588–1061 行及首行的基本会话标识。副本为 UTF-8 JSONL，159 条记录，共 291,988 字节，SHA-256 为 `b2f5978ecdcf60649a8971ed00867168268f11c6d033d5132d6b663d7983ab7d`，逐行解析和回读核验通过。
 - **删减范围**。仅保留本阶段开发轮次的用户指令、可见回复、工具调用和结果，以及会话和轮次所需标识。移除账户及客户端内部元数据、内部推理记录、执行事件和用量记录。原有阶段一和收尾归档轮次留在原件中。
 - **敏感信息审查**。对保留内容及内嵌结构化文本扫描密码、API Key、访问令牌、私钥、授权头、含凭据 URL、Cookie、邮箱和个人目录等常见形式，未发现需替换的凭据或个人信息。工作区路径和已核验的会话 ID 为溯源所需，保留在副本中。
-- **状态**。2026-12-07 用户确认可以提交上述归档副本。历史收尾提交包含该副本及归档索引、开发日志和任务状态。当前阶段四分支的 `fc301ac` 已取消对该副本的跟踪，本地文件仍可查阅。
+- **状态**。2026-12-07 用户确认可以提交上述归档副本。历史收尾提交 `5b248fc` 包含该副本及归档索引、开发日志和任务状态。阶段四提交 `fc301ac` 取消跟踪。当前工作区缺失该独立副本，阶段二实际开发过程见[本地累计快照](#阶段-06-本地累计会话快照)。
 
 ## 解释器阶段 03
 
@@ -50,7 +50,7 @@
 ### 阶段 03 累计会话快照
 
 - [累计快照](transcripts/phase_03.jsonl)来自会话 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`，覆盖阶段 01 的 01-01 至 01-03、阶段 02 的 02-01 至 02-06、阶段 03 的 03-01 至 03-07。已在实际工具输出中核对共 16 张任务卡的提交事件。阶段一规则检查、前期收尾及阶段二归档交互也在范围内。
-- 时间边界为会话开始至阶段三开发轮次结束，附本次归档请求的用户消息。快照从原件第 1–1738 行及第 1742 行提取保留记录，源文件为 CodexHome 的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`。与[阶段二归档](transcripts/phase_02.jsonl)重叠的 159 条记录逐条一致，原件与此前归档均保持原样。
+- 时间边界为会话开始至阶段三开发轮次结束，附本次归档请求的用户消息。快照从原件第 1–1738 行及第 1742 行提取保留记录，源文件为 CodexHome 的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`。当时与[阶段二独立归档](#阶段-02-会话归档)重叠的 159 条记录逐条一致，原件与此前归档均保持原样。
 - 副本为 UTF-8 JSONL，573 条记录，共 1,192,184 字节，SHA-256 为 `fae8f6d4a3df01d436925a66131c3fc84a4e476ed854a6b3e19c26cd4ab76d1e`。保留用户消息、可见回复、工具调用和结果，以及基本会话和轮次标识。删去账户和客户端内部元数据、内部推理、重复执行事件及用量记录。
 - **敏感信息审查**。遮蔽一处早期工具输出中的个人目录名。对保留内容及内嵌结构化文本复查，常见密码、API Key、访问令牌、授权头、私钥、含凭据 URL、邮箱及个人目录模式均未命中。会话 ID、项目路径和工具版本等溯源信息保留。逐行回读并比对了原件快照范围。
 - **状态**。阶段三生成的累计副本保存在本地，当前阶段四分支由 `.gitignore` 忽略该文件。
@@ -101,15 +101,26 @@
 
 | 卡 | 协作摘要 | 测试证据 | 已核对提交 | 原始会话 |
 |---|---|---|---|---|
-| 06-01 | [协作摘要](interpreter/phase_06/task_06-01.md) | [专项](interpreter/phase_06/evidence/06-01_attempt01_matrix.txt)、[回归](interpreter/phase_06/evidence/06-01_attempt01_regression.txt) | `8a22f53` | 待用户核对 |
-| 06-02 | [协作摘要](interpreter/phase_06/task_06-02.md) | [专项](interpreter/phase_06/evidence/06-02_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-02_attempt01_regression.txt) | `b338222` | 待用户核对 |
-| 06-03 | [协作摘要](interpreter/phase_06/task_06-03.md) | [专项](interpreter/phase_06/evidence/06-03_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-03_attempt01_regression.txt) | `3d1ddbd` | 待用户核对 |
-| 06-04 | [协作摘要](interpreter/phase_06/task_06-04.md) | [专项](interpreter/phase_06/evidence/06-04_attempt02_cli.txt)、[回归](interpreter/phase_06/evidence/06-04_attempt02_regression.txt) | `0cdf122` | 待用户核对 |
-| 06-05 | [协作摘要](interpreter/phase_06/task_06-05.md) | [专项](interpreter/phase_06/evidence/06-05_attempt01_review.txt)、[回归](interpreter/phase_06/evidence/06-05_attempt01_regression.txt) | `5930ca5` | 待用户核对 |
-| 06-06 | [协作摘要](interpreter/phase_06/task_06-06.md) | [专项](interpreter/phase_06/evidence/06-06_attempt01_clean_checkout.txt)、[回归](interpreter/phase_06/evidence/06-06_attempt01_regression.txt) | 见该卡提交 | 待用户核对 |
+| 06-01 | [协作摘要](interpreter/phase_06/task_06-01.md) | [专项](interpreter/phase_06/evidence/06-01_attempt01_matrix.txt)、[回归](interpreter/phase_06/evidence/06-01_attempt01_regression.txt) | `8a22f53` | [本地累计快照](#阶段-06-本地累计会话快照) |
+| 06-02 | [协作摘要](interpreter/phase_06/task_06-02.md) | [专项](interpreter/phase_06/evidence/06-02_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-02_attempt01_regression.txt) | `b338222` | [本地累计快照](#阶段-06-本地累计会话快照) |
+| 06-03 | [协作摘要](interpreter/phase_06/task_06-03.md) | [专项](interpreter/phase_06/evidence/06-03_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-03_attempt01_regression.txt) | `3d1ddbd` | [本地累计快照](#阶段-06-本地累计会话快照) |
+| 06-04 | [协作摘要](interpreter/phase_06/task_06-04.md) | [专项](interpreter/phase_06/evidence/06-04_attempt02_cli.txt)、[回归](interpreter/phase_06/evidence/06-04_attempt02_regression.txt) | `0cdf122` | [本地累计快照](#阶段-06-本地累计会话快照) |
+| 06-05 | [协作摘要](interpreter/phase_06/task_06-05.md) | [专项](interpreter/phase_06/evidence/06-05_attempt01_review.txt)、[回归](interpreter/phase_06/evidence/06-05_attempt01_regression.txt) | `5930ca5` | [本地累计快照](#阶段-06-本地累计会话快照) |
+| 06-06 | [协作摘要](interpreter/phase_06/task_06-06.md) | [专项](interpreter/phase_06/evidence/06-06_attempt01_clean_checkout.txt)、[回归](interpreter/phase_06/evidence/06-06_attempt01_regression.txt) | `fbb7866` | [本地累计快照](#阶段-06-本地累计会话快照) |
 
-### 阶段 06 验收及原始会话
+### 阶段 06 本地累计会话快照
 
-- 本阶段 Codex 会话 ID 为 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`，原件位于 CodexHome 下的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`。已核对阶段五快照与原件前缀一致，并确认本阶段授权和逐卡开发事件。累计会话覆盖阶段 01 至 06，阶段六待用户核对及本地归档。
-- 本机保有阶段 03、04、05 的本地副本。阶段 02 的单独副本按历史记录曾获批提交，目前本机在原归档路径未找到该独立文件。阶段 03 起的累计记录包含此前阶段内容。协作摘要与测试输出保存在各卡目录。
-- `transcripts/` 继续由 Git 忽略。 [最终验收](../docs/CONFORMANCE.md#最终验收) · [阶段六测试证据](interpreter/phase_06/evidence/)
+- 2026-12-08 用户确认“WYJ 解释器六个开发阶段已通过初步人工验收”，授权最终收尾。收尾基线为 `dev/phase-06-integration` 的 `fbb7866`。[最终工程验收](../docs/CONFORMANCE.md#最终验收) · [阶段六测试证据](interpreter/phase_06/evidence/)
+- 会话 ID 为 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`。CodexHome 原件路径为 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`。以只读方式获取截至 2026-12-08 00:35:38（UTC+08:00）的快照。原件与此前归档未改动。
+- [本地累计快照](transcripts/phase_06.jsonl)含 3,708 条完整 JSONL 记录、12,287,961 字节，SHA-256 为 `bd94060f74ec0e5964b0e997d95832144182bea33f9343c17fbed41d029972d2`。逐行解析并回读与原件逐字节核对，前 9,501,230 字节与阶段五累计快照一致。快照包含第 3675 行的本次初步人工验收及收尾授权。
+- 逐卡将 Git 中引入协作摘要和检查或测试证据的实际提交，与会话中的工具输出和提交事件核对。覆盖阶段一至六的全部 36 张任务卡。下表是归档中的提交事件行号，各卡的协作摘要及证据见上方分阶段索引。
+- 本机缺失阶段二单独副本 `phase_02.jsonl`，累计快照保留阶段二六张卡的实际开发过程。当前快照仅本地保存，按用户要求未作敏感信息审查及脱敏。使用 `git check-ignore -v`、`git ls-files` 及 `git ls-tree` 核对，`transcripts/` 由 `.gitignore` 忽略，当前 Git 索引与提交树均无归档文件。
+
+| 阶段 | 任务卡 | 已核对数 | JSONL 提交事件行号 |
+|---|---|---:|---|
+| 01 | 01-01 至 01-03 | 3 | 230、311、484 |
+| 02 | 02-01 至 02-06 | 6 | 690、744、798、852、913、1046 |
+| 03 | 03-01 至 03-07 | 7 | 1324、1383、1434、1489、1536、1585、1722 |
+| 04 | 04-01 至 04-07 | 7 | 1991、2021、2047、2073、2099、2128、2277 |
+| 05 | 05-01 至 05-07 | 7 | 2496、2550、2617、2665、2750、2815、2912 |
+| 06 | 06-01 至 06-06 | 6 | 3169、3247、3314、3412、3504、3656 |
