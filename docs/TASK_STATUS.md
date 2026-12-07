@@ -33,7 +33,7 @@
 | 05-04 | 函数返回、递归与调用边界 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-04.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_regression.txt) | 阶段一及阶段四延期的用户函数副作用已完成 |
 | 05-05 | 数组及字符串内置函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-05.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_regression.txt) | 输入与数值相关内置留 05-06 |
 | 05-06 | 数值转换、舍入和输入输出函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-06.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | 完整 CLI 集成与移除阶段占位留 05-07 |
-| 05-07 | 完整解释器功能集成与回归测试 | TODO | — | — |
+| 05-07 | 完整解释器功能集成与回归测试 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-07.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_regression.txt) | 工程前置条件具备，等待用户人工验收 |
 | 06-01 | 规范一致性逐项审查 | TODO | — | — |
 | 06-02 | 正常程序与边界行为验证 | TODO | — | — |
 | 06-03 | 异常程序及错误诊断验证 | TODO | — | — |
@@ -53,6 +53,8 @@
 2026-12-07 用户确认阶段 03 初步人工验收通过。已核对 03-01 至 03-07 及此前阶段的会话覆盖，完成累计副本的隐私审查及脱敏，等待用户确认后独立提交。阶段 04 待另行授权。[累计会话副本](../agent_logs/transcripts/phase_03.jsonl) · [归档说明](../agent_logs/README.md#阶段-03-累计会话快照)
 
 2026-12-07 用户确认阶段 04 初步人工验收通过。04-01 至 04-07 的原始会话累计快照已归档至本地 `agent_logs/transcripts/phase_04.jsonl`，未经敏感信息审查及脱敏。归档目录由 Git 忽略。阶段 05 待另行授权。[归档索引](../agent_logs/README.md#阶段-04-本地累计会话快照)
+
+2026-12-07 用户确认阶段 04 正式人工验收通过并已合并 main（本地核对为 `0d05276`），授权连续执行阶段 05。阶段 05 七张卡的专项、完整回归和集成已通过，等待人工验收及原始会话的本地归档。[阶段五验收报告](FUNCTIONS_ACCEPTANCE.md)
 
 - [ ] 阶段 01：规范审查与工程初始化（卡证据及阶段必测项已核对）
 - [ ] 阶段 02：Lexer 词法分析器（卡证据及阶段必测项已核对）

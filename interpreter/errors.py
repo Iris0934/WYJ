@@ -26,7 +26,6 @@ class ErrorCode(StrEnum):
     INPUT = "E_INPUT"
     OUTPUT = "E_OUTPUT"
     RESOURCE = "E_RESOURCE"
-    UNSUPPORTED = "E_UNSUPPORTED"
 
 
 _CATEGORIES = {
@@ -45,7 +44,6 @@ _CATEGORIES = {
     ErrorCode.INPUT: "RuntimeError",
     ErrorCode.OUTPUT: "RuntimeError",
     ErrorCode.RESOURCE: "ResourceError",
-    ErrorCode.UNSUPPORTED: "RuntimeError",
 }
 
 

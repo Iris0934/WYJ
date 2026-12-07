@@ -1,4 +1,4 @@
-"""沿已检查的 AST 执行基础 WYJ 脚本，遵循 LANGUAGE.md §4–11。
+"""沿已检查的 AST 执行 WYJ 脚本，遵循 LANGUAGE.md §4–11。
 
 变量通过 Environment 查找，内置调用通过共享签名和处理表分派。
 """
@@ -360,17 +360,10 @@ class Interpreter:
                 f"{name!r} expects {arity} argument(s), got {len(arguments)}",
                 span,
             )
-        if function is not None:
-            args = [self._evaluate(argument, env) for argument in arguments]
-            return self._call_user(function, args, context.global_env)
-
-        handler = BUILTIN_FUNCTIONS.get(name)
-        if handler is None:
-            raise WyjError(
-                ErrorCode.UNSUPPORTED, f"builtin {name!r} is not supported in phase 04", span
-            )
         args = [self._evaluate(argument, env) for argument in arguments]
-        return handler(args, self._stdin, self._stdout, span)
+        if function is not None:
+            return self._call_user(function, args, context.global_env)
+        return BUILTIN_FUNCTIONS[name](args, self._stdin, self._stdout, span)
 
     def _call_user(
         self, function: ast.FunctionDef, args: Sequence[Value], global_env: Environment

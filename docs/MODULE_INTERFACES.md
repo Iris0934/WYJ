@@ -41,15 +41,15 @@ AST 的 `span` 为关键字参数。Program 与 Block 保留源码顺序的顶�
 | 归属 | 计划签名或数据 | 契约 |
 |---|---|---|
 | `environment.py`（04-02） | `Environment(parent: Environment \| None = None)`、`define(name: str, value: Value) -> None`、`lookup(name: str, span: SourceSpan) -> Value`、`resolve(name: str, span: SourceSpan) -> Environment` | define 只绑定当前环境，resolve 返回已有绑定所属环境，lookup 读取该环境的值。未绑定名称报 `E_NAME`。函数局部父环境直接指向全局，对复合值保留对象引用。 |
-| `interpreter.py`（04、05） | `Interpreter(*, stdin: TextIO, stdout: TextIO)`、`run(program: Program) -> None` | 输入为已通过静态检查的 Program；每次 run 建立独立全局环境和函数表，阶段 05 在顺序执行顶层语句前注册全部用户函数。运行错误向 CLI 传播。 |
+| `interpreter.py`（04、05） | `Interpreter(*, stdin: TextIO, stdout: TextIO)`、`run(program: Program) -> None` | 输入为已通过静态检查的 Program；每次 run 建立独立全局环境和函数表，在顺序执行顶层语句前注册全部用户函数。运行错误向 CLI 传播。 |
 | `interpreter.py`（04、05） | `_evaluate(expr: Expr, env: Environment) -> Value`、`_execute(stmt: Stmt, env: Environment) -> None`、`_capture_target(target: AssignmentTarget, env: Environment) -> CapturedTarget` | 捕获变量所在环境和名称，或容器对象与索引/字段。完成目标检查后才求 RHS，写回已保存目标，数组索引再检查；避免重复求值或因 rebind 写到新对象。循环和函数只消费属于自己的控制转移。 |
 | `interpreter.py`（04、05） | `_call(name: str, arguments: Sequence[Expr], env: Environment, span: SourceSpan) -> Value` | 统一内置及用户函数的查名和元数检查，在调用者环境从左到右求实参。用户函数建立以全局为父的新局部环境；内置函数在收到值后检查类型。 |
-| `builtin_signatures.py`（03-07）、`builtin_functions.py`（04、05） | `BUILTIN_ARITIES: Mapping[str, int]`、`BuiltinFunction = Callable[[Sequence[Value], TextIO, TextIO, SourceSpan], Value]` | 内置名称与元数仅定义在签名模块；StaticChecker 读取成员资格，运行时从该表检查元数并分派处理函数。处理函数接收已求值参数、输入流、输出流和调用位置。04-07 启用 print、str、len、append、remove_at，05 核对十二个处理函数与签名一致。 |
+| `builtin_signatures.py`（03-07）、`builtin_functions.py`（04、05） | `BUILTIN_ARITIES: Mapping[str, int]`、`BuiltinFunction = Callable[[Sequence[Value], TextIO, TextIO, SourceSpan], Value]` | 内置名称与元数仅定义在签名模块；StaticChecker 读取成员资格，运行时从该表检查元数并分派处理函数。处理函数接收已求值参数、输入流、输出流和调用位置。十二个内置处理函数与共享签名一致。 |
 | `main.py`（04-07、05-07） | `main(argv: Sequence[str] \| None = None, *, stdin: TextIO \| None = None, stdout: TextIO \| None = None, stderr: TextIO \| None = None) -> int` | 接收一个路径，直接读取文件内容，扩展名不参与校验。依次执行 Lexer、Parser、静态检查和运行，默认使用进程标准流。阶段 04 验证基础子集，阶段 05 提供完整入口。正常退出 0，用户错误输出诊断并非零退出。静态错误路径不上送运行层。[扩展名决定](SPEC_REVIEW.md) |
 
 `Value` 作为运行层的类型定义与判断集中在 `values.py`。它覆盖规范的七类值，标量以宿主同类值表示，数组和记录分别以 list、dict 承载可变共享对象。类型判断显式区分 Boolean 与 Integer，复合值按身份比较。`CapturedTarget` 由运行层内部定义，不存入 AST。CLI 与运行时的 I/O 契约按 §11.2 保护保留空格、输出 LF 和输入提示先刷新的行为。测试可用独立文本流或调用 CLI 子进程。
 
-阶段 04 已接通上述接口的基础部分。`CapturedTarget` 是保存已检查位置的写入函数。数组的重查、读取和 `remove_at` 共用 `check_array_index`。内置处理函数由 `BUILTIN_FUNCTIONS` 提供，名称元数来自 `BUILTIN_ARITIES`。阶段 04 在静态检查后、实际执行前报告脚本中的用户函数定义，执行到控制流或未接通的内置函数时报 `E_UNSUPPORTED`。基础 `print` 写输出流失败时报 `E_OUTPUT`。Python 的整数十进制文本转换上限保留，输出转换超限报 `E_RESOURCE`。输入提示及读取语义由 05-06 接通。
+数组的重查、读取和 `remove_at` 共用 `check_array_index`。普通块沿用当前环境，循环迭代处理 `break` 和 `continue`，调用边界处理 `return`。每次函数调用直接获得全局父环境，局部环境作为执行参数传递。`print` 和 `input` 的输出失败使用 `E_OUTPUT`，`input` 的读取失败或 EOF 使用 `E_INPUT`。Python 的整数十进制文本转换上限保留，输入或输出转换超限使用 `E_RESOURCE`。
 
 ## 依赖方向
 

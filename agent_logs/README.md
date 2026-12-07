@@ -85,4 +85,9 @@
 | 05-03 | [协作摘要](interpreter/phase_05/task_05-03.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_regression.txt) | `b8260d8` | 待阶段开发结束后由用户核对 |
 | 05-04 | [协作摘要](interpreter/phase_05/task_05-04.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_regression.txt) | `8a5ba55` | 待阶段开发结束后由用户核对 |
 | 05-05 | [协作摘要](interpreter/phase_05/task_05-05.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_regression.txt) | `e9d8ae7` | 待阶段开发结束后由用户核对 |
-| 05-06 | [协作摘要](interpreter/phase_05/task_05-06.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | 本卡提交后核对 | 待阶段开发结束后由用户核对 |
+| 05-06 | [协作摘要](interpreter/phase_05/task_05-06.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | `c31fd69` | 待阶段开发结束后由用户核对 |
+| 05-07 | [协作摘要](interpreter/phase_05/task_05-07.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_regression.txt) | 本卡提交后核对 | 待阶段开发结束后由用户核对 |
+
+[阶段五验收报告](../docs/FUNCTIONS_ACCEPTANCE.md) · [完整回归](interpreter/phase_05/evidence/05-07_attempt01_regression.txt) · [交付核对](interpreter/phase_05/evidence/05-07_attempt01_delivery.txt)
+
+已在 CodexHome 的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl` 定位会话 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`。该累计会话包含阶段 01–04 及阶段 05 的授权、任务执行和最终回归。阶段五原始会话由用户核对后仅在本地归档。`transcripts/` 由 Git 忽略。上表为协作摘要及测试输出。最后一卡提交哈希在独立提交完成后从分支历史核对。

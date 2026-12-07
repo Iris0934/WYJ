@@ -37,3 +37,4 @@
 - 05-04 实现独立 return 信号，由当前调用捕获。验证 120、相互递归、循环内返回、裸 return、局部参数重绑定和复合共享、超深递归 E_RESOURCE。用用户函数关闭 V07、O10、O15、A01、R01、F04、F06 的延期副作用验证；右侧重绑定仍写原容器，缩短后 E_INDEX 并保留输出。 WSL2 专项 7 项、完整回归 186 项通过。[05-04 协作摘要](../agent_logs/interpreter/phase_05/task_05-04.md)
 - 05-05 补齐 contains 并复用既有 len、append、remove_at、str。专项覆盖空子串、大小写、Unicode 码点、标量格式、错误元数与类型、数组别名、删除左移、严格下标及循环引用。 WSL2 专项 4 项、完整回归 190 项通过。[05-05 协作摘要](../agent_logs/interpreter/phase_05/task_05-05.md)
 - 05-06 完成 input、int、float、is_int、is_float、round，复核 print。验证十二个签名与处理表一致，转换按 Unicode strip 与 ASCII 规则，舍入保留类型，输入提示先刷新，空行、CRLF、无末尾 LF、EOF 及流异常均有实测。 WSL2 专项 9 项、完整回归 198 项通过。[05-06 协作摘要](../agent_logs/interpreter/phase_05/task_05-06.md)
+- 05-07 完成全语言 CLI 集成，移除开发期能力诊断。运行 §14 和递归复合示例，核对全链路、静态错误无输出、动态错误保留输出、独立运行和 70 个规范编号。 WSL2 专项 6 项、完整回归 204 项通过。[05-07 协作摘要](../agent_logs/interpreter/phase_05/task_05-07.md)

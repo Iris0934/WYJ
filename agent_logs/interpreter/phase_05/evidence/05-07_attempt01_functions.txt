@@ -1,0 +1,11 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B main.py examples/phase_05_functions.wyj
+WYJ runtime
+2
+0
+7
+120
+false
+2.0
+
+exit_code: 0

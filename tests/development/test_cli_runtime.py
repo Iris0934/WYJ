@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CliRuntimeTests(unittest.TestCase):
-    """按原始字节检查输出、诊断、退出状态和阶段四执行边界。"""
+    """按原始字节检查完整解释执行的输出、诊断和退出状态。"""
 
     def invoke(self, *args, stdin_data=None):
         return subprocess.run(
@@ -612,6 +612,50 @@ print(round(1.25, 999999999999999999999))"""
         self.assert_error(result, "E_INPUT", "Name: ", ":1:1:")
         self.assertTrue(result.stderr.endswith(b":1:1: RuntimeError [E_INPUT]: end of input\n"))
 
+    def test_phase_05_07_language_student_example(self):
+        example = ROOT / "examples" / "phase_05_students.wyj"
+        result = self.invoke(str(example), stdin_data=b"Alice\n")
+        self.assert_success(
+            result,
+            "请输入学生姓名：学生姓名：Alice\n平均成绩：90.0\n成绩评价：优秀\n"
+            + "----------------\n" * 3,
+        )
+
+    def test_phase_05_07_composite_and_recursive_example(self):
+        example = ROOT / "examples" / "phase_05_functions.wyj"
+        self.assert_success(self.invoke(str(example)), "WYJ runtime\n2\n0\n7\n120\nfalse\n2.0\n")
+
+    def test_phase_05_07_lex_parse_and_static_checks_finish_before_io(self):
+        beginning = 'let response := input("prompt: ")\nprint(response)\n'
+        for tail, code in (
+            ("let invalid := 1;", "E_LEX"),
+            ("while true do\n", "E_SYNTAX"),
+            ("fn unused() do\n    when false do\n        continue\n    end\nend", "E_STATIC"),
+            ("fn reserved(print) do\nend", "E_STATIC"),
+            ("fn twice() do\nend\nfn twice() do\nend", "E_STATIC"),
+            ("let r := record {a: 1, a: 2}", "E_STATIC"),
+        ):
+            with self.subTest(tail=tail):
+                self.assert_error(self.run_script(beginning + tail, stdin_data=b"hello\n"), code)
+
+    def test_phase_05_07_runtime_error_keeps_input_prompt_and_prior_output(self):
+        script = """fn fail() do
+    return 1 / 0
+end
+print(input("Name: "))
+fail()
+print("unreachable")"""
+        result = self.run_script(script, stdin_data=b"Alice\n")
+        self.assert_error(result, "E_ZERO", "Name: Alice\n", ":2:14:")
+        self.assertTrue(result.stderr.endswith(b":2:14: RuntimeError [E_ZERO]: division by zero\n"))
+
+    def test_phase_05_07_repeat_accepts_large_integer_until_break(self):
+        script = """repeat 9999999999999999999999999999999 times do
+    print(1)
+    break
+end"""
+        self.assert_success(self.run_script(script), "1\n")
+
     def test_processes_start_without_previous_bindings(self):
         self.assert_success(self.run_script("let a := [1]\nprint(a[0])"), "1\n")
         self.assert_error(self.run_script("print(a[0])"), "E_NAME")
@@ -649,6 +693,16 @@ class RuntimeEntryTests(unittest.TestCase):
             with self.subTest(source=source), self.assertRaises(WyjError) as ctx:
                 runtime.run(self.parse(source))
             self.assertIs(ctx.exception.code, ErrorCode.NAME)
+
+    def test_phase_05_07_completed_run_does_not_leak_function_table(self):
+        stdout = StringIO()
+        runtime = Interpreter(stdin=StringIO(), stdout=stdout)
+        runtime.run(self.parse("print(f())\nfn f() do\n    return 1\nend"))
+        runtime.run(self.parse("print(f())\nfn f() do\n    return 2\nend"))
+        with self.assertRaises(WyjError) as ctx:
+            runtime.run(self.parse("f()"))
+        self.assertIs(ctx.exception.code, ErrorCode.NAME)
+        self.assertEqual(stdout.getvalue(), "1\n2\n")
 
     def test_failed_write_maps_to_wyj_output_error(self):
         class BrokenStream(StringIO):

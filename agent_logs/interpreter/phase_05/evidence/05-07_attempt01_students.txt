@@ -1,0 +1,10 @@
+cwd: /mnt/d/GitHub/WYJ
+command: bash -o pipefail -c printf\ \"Alice\\n\"\ \|\ python3\ -B\ main.py\ examples/phase_05_students.wyj
+请输入学生姓名：学生姓名：Alice
+平均成绩：90.0
+成绩评价：优秀
+----------------
+----------------
+----------------
+
+exit_code: 0
