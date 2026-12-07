@@ -1,0 +1,46 @@
+print(fact(5))
+fn fact(n) do
+    when n==0 do
+        return 1
+    end
+    let saved := n
+    let partial := fact(n-1)
+    return saved*partial
+end
+fn even(n) do
+    when n==0 do
+        return true
+    end
+    return odd(n-1)
+end
+fn odd(n) do
+    when n==0 do
+        return false
+    end
+    return even(n-1)
+end
+fn update(r,a,x) do
+    r.item := a
+    a[0] := 9
+    a := [100]
+    x := 8
+    repeat 1 times do
+        return a
+    end
+    print(missing)
+end
+fn bare() do
+    return
+end
+fn implicit() do
+end
+let r := record {item:null}
+let a := [1]
+let x := 3
+print(even(4))
+print(update(r,a,x)[0])
+print(r.item==a)
+print(a[0])
+print(x)
+print(bare())
+print(implicit())

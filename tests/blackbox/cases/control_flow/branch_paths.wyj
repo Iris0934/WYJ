@@ -1,0 +1,18 @@
+when true do
+    print("first")
+otherwise when missing do
+    print("wrong")
+end
+when false do
+    let hidden := missing
+otherwise when true do
+    let selected := "second"
+otherwise
+    print("wrong")
+end
+print(selected)
+when false do
+otherwise when false do
+otherwise
+    print("fallback")
+end

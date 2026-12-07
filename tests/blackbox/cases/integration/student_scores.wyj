@@ -1,0 +1,15 @@
+fn average(a) do
+    let total := 0
+    let i := 0
+    while i < len(a) do
+        total := total+a[i]
+        i := i+1
+    end
+    return total/len(a)
+end
+let student := record {name:input("姓名："),scores:[80,90]}
+let text := input("成绩：")
+when is_int(text) do
+    append(student.scores,int(text))
+    print(student.name+"："+str(average(student.scores)))
+end

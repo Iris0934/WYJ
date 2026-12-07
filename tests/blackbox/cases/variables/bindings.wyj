@@ -1,0 +1,24 @@
+let x := 1
+let x := x+1
+when true do
+    let visible := x
+end
+fn update() do
+    x := x+1
+end
+fn caller() do
+    let x := x+10
+    update()
+    print(x)
+end
+fn value() do
+    return 7
+end
+let value := 3
+caller()
+print(x)
+print(visible)
+print(value)
+print(value())
+x := "新类型"
+print(x)

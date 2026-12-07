@@ -1,0 +1,15 @@
+fn mark(x) do
+    print(x)
+    return x
+end
+fn sum(a,b) do
+    return a+b
+end
+print(mark(1)+mark(2)*mark(3))
+print(sum(mark(4),mark(5)))
+let a := [mark(6),mark(7),]
+let r := record {x:mark(8),y:mark(9),}
+print(false and missing)
+print(true or missing)
+print(false and mark(99)==99)
+print(true or 3)

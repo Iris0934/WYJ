@@ -1,0 +1,6 @@
+print(len("中é😊"))
+print(contains("WYJ",""))
+print(contains("",""))
+print(contains("WYJ","YJ"))
+print(contains("WYJ","yj"))
+print(contains("WYJ","WJ"))

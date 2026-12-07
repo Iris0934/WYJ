@@ -1,0 +1,8 @@
+fn read() do
+    print(local)
+end
+fn caller() do
+    let local := 1
+    read()
+end
+caller()

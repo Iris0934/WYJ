@@ -1,0 +1,6 @@
+# 保留必须按原始字节执行的词法边界夹具。
+logical_lf.wyj text eol=lf
+logical_crlf.wyj -text -diff
+invalid_utf8.wyj -text -diff
+source_nul.wyj -text -diff
+isolated_cr.wyj -text -diff

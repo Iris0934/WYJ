@@ -1,0 +1,3 @@
+print("before")
+let v := 1 +
+2

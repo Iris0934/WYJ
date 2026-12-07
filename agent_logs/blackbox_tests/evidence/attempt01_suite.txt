@@ -1,0 +1,164 @@
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+6.18.40.1-microsoft-standard-WSL2
+Python 3.12.3
+1854412e1798e5a0060d7e6c1175347e974daafd
+$ python3 tests/blackbox/run_tests.py
+PASS empty 空文件
+PASS comment_only 纯注释
+PASS logical_lf 逻辑行与词法组合
+PASS logical_crlf 逻辑行与词法组合
+PASS string_escapes 井号及五种转义
+PASS numeric_rules 算术与逻辑优先级
+PASS eval_order 求值与短路顺序
+PASS bindings 绑定与作用域
+PASS shared_objects 共享、同一性及嵌套写入
+PASS capture_target 右侧重绑后写入原数组
+PASS branch_paths 分支首次命中与回退
+PASS loop_transfers 嵌套循环及最近循环跳转
+PASS call_frames 前向调用、递归及共享传参
+PASS scalar_format 标量格式
+PASS input_lines 输入行边界
+PASS unicode_text Unicode 计数和子串
+PASS convert_round 转换及中点取偶
+PASS recognition 数值文本识别边界
+PASS student_scores 交互式记录更新
+PASS exponent_missing 指数缺数字
+PASS exponent_sign 指数符号后缺数字
+PASS literal_infinite 非有限浮点字面量
+PASS number_suffix 数字后缀非法
+PASS number_separator 数字分隔符非法
+PASS unfinished_string 字符串缺少结束引号
+PASS bad_escape 不支持的字符串转义
+PASS semicolon 分号触发执行前词法错误
+PASS outside_newline 括号外的换行截断算式
+PASS leading_dot 禁止省略小数点前数字
+PASS trailing_dot 禁止省略小数点后数字
+PASS bad_brackets 括号配对失败
+PASS missing_end 缺少 end 的 EOF
+PASS chain_comparison 拒绝链式比较
+PASS call_target 调用不能作为赋值目标
+PASS group_target 括号不能作为赋值起点
+PASS literal_target 字面量不能作为赋值起点
+PASS arithmetic_target 算式不能作为赋值目标
+PASS chained_assignment 赋值不是表达式
+PASS argument_comma 实参不允许尾逗号
+PASS parameter_comma 形参不允许尾逗号
+PASS empty_array_element 数组不允许空元素
+PASS duplicate_fields 静态拒绝重名字段
+PASS keyword_field 关键字不能作为记录字段
+PASS string_field 字符串不能作为记录字段
+PASS undefined_read 读取未声明变量
+PASS undefined_write 赋值不隐式声明变量
+PASS caller_local 被调用函数不能读调用者的局部变量
+PASS unselected_binding 未执行分支不创建绑定
+PASS floor_float 浮点不能整除
+PASS mod_float 浮点不能取模
+PASS div_int_zero 整数零作普通除法除数
+PASS div_positive_zero 浮点正零作普通除法除数
+PASS div_negative_zero 浮点负零作普通除法除数
+PASS floor_zero 整除除数为零
+PASS mod_zero 取模除数为零
+PASS or_rhs_type 被执行的 or 右侧须为 Boolean
+PASS and_rhs_type 被执行的 and 右侧须为 Boolean
+PASS not_integer not 拒绝 Integer
+PASS bool_add Boolean 拒绝算术
+PASS string_order 字符串拒绝有序比较
+PASS string_number 字符串拒绝隐式数值拼接
+PASS float_overflow 运算结果不可为无穷大
+PASS left_error_skips_right 左侧求值失败跳过右侧
+PASS right_before_type 普通二元先求右侧再检查类型
+PASS negative_index 非法数组下标 -1
+PASS end_index 非法数组下标 1
+PASS float_index 非法数组下标 0.0
+PASS bool_index 非法数组下标 false
+PASS string_index 字符串不允许下标
+PASS no_array_growth 赋值不能增长数组且目标错误先于 RHS
+PASS shrink_target 右侧缩短原数组后重查下标
+PASS unknown_field_read 读取不存在的字段
+PASS unknown_field_write 赋值不能新增字段
+PASS repeat_negative 非法 repeat 次数 -1
+PASS repeat_float 非法 repeat 次数 0.0
+PASS repeat_bool 非法 repeat 次数 false
+PASS when_nonbool when 条件不接受整数
+PASS while_nonbool while 条件不接受字符串
+PASS dead_break 死分支中的 break 仍执行静态检查
+PASS isolated_continue 调用者的循环不许可函数内任意 continue
+PASS top_return 顶层 return 静态错误
+PASS duplicate_functions 顶层函数不能重名
+PASS duplicate_params 同一函数形参不能重名
+PASS nested_function 拒绝嵌套函数
+PASS bad_call_name 未知函数先于实参副作用报错
+PASS arity_too_few 用户函数实参数量不符
+PASS arity_too_many 用户函数实参数量不符
+PASS argument_failure 实参出错后不求后续实参
+PASS reserved_let 内置名称不能用于声明
+PASS reserved_parameter 内置名称不能用作形参
+PASS reserved_assign 内置名称不能直接赋值
+PASS reserved_function 内置名称不能用作用户函数名
+PASS input_eof EOF 保留已经刷新的提示
+PASS print_array 拒绝 print([])
+PASS print_record 拒绝 print(record {})
+PASS str_array 拒绝 str([])
+PASS str_record 拒绝 str(record {})
+PASS len_record 拒绝 len(record {})
+PASS append_scalar 拒绝 append(1,2)
+PASS remove_type 拒绝 remove_at([0],true)
+PASS remove_index 拒绝 remove_at([0],-1)
+PASS input_type 拒绝 input(0)
+PASS contains_type 拒绝 contains("x",0)
+PASS int_bool 拒绝 int(true)
+PASS int_fraction 拒绝 int("1.0")
+PASS int_unicode 拒绝 int("１２")
+PASS float_bool 拒绝 float(false)
+PASS float_bad 拒绝 float(".5")
+PASS float_infinite 拒绝 float("1e9999")
+PASS float_nan 拒绝 float("nan")
+PASS is_int_type 拒绝 is_int(7)
+PASS is_float_type 拒绝 is_float(7.0)
+PASS round_negative 拒绝 round(1.5,-1)
+PASS round_float 拒绝 round(1.5,0.0)
+PASS round_bool_digits 拒绝 round(1.5,false)
+PASS round_bool_value 拒绝 round(true,0)
+PASS print_arity_short print 固定元数，传入 0 项
+PASS print_arity_long print 固定元数，传入 2 项
+PASS input_arity_short input 固定元数，传入 0 项
+PASS input_arity_long input 固定元数，传入 2 项
+PASS len_arity_short len 固定元数，传入 0 项
+PASS len_arity_long len 固定元数，传入 2 项
+PASS append_arity_short append 固定元数，传入 1 项
+PASS append_arity_long append 固定元数，传入 3 项
+PASS remove_at_arity_short remove_at 固定元数，传入 1 项
+PASS remove_at_arity_long remove_at 固定元数，传入 3 项
+PASS int_arity_short int 固定元数，传入 0 项
+PASS int_arity_long int 固定元数，传入 2 项
+PASS float_arity_short float 固定元数，传入 0 项
+PASS float_arity_long float 固定元数，传入 2 项
+PASS str_arity_short str 固定元数，传入 0 项
+PASS str_arity_long str 固定元数，传入 2 项
+PASS is_int_arity_short is_int 固定元数，传入 0 项
+PASS is_int_arity_long is_int 固定元数，传入 2 项
+PASS is_float_arity_short is_float 固定元数，传入 0 项
+PASS is_float_arity_long is_float 固定元数，传入 2 项
+PASS round_arity_short round 固定元数，传入 1 项
+PASS round_arity_long round 固定元数，传入 3 项
+PASS contains_arity_short contains 固定元数，传入 1 项
+PASS contains_arity_long contains 固定元数，传入 3 项
+PASS recursion_limit 受控的递归资源耗尽
+PASS invalid_utf8 非法 UTF-8 在执行前拒绝
+PASS source_nul NUL 在注释内也被拒绝
+PASS isolated_cr 孤立 CR 在注释内也被拒绝
+总数 144，通过 144，失败 0
+
+exit_code=0
