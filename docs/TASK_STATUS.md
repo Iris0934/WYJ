@@ -5,7 +5,7 @@
 | 卡编号 | 任务 | 状态 | 证据/测试日志路径 | 阻塞或延期 |
 |---|---|---|---|---|
 | 01-01 | 语言规范审查与歧义记录 | DONE | [协作摘要](../agent_logs/interpreter/phase_01/task_01-01.md)、[专项](../agent_logs/interpreter/phase_01/evidence/01-01_attempt01_spec.txt) | 回归入口由 01-03 建立 |
-| 01-02 | 建立项目目录与模块接口 | TODO | — | — |
+| 01-02 | 建立项目目录与模块接口 | DONE | [协作摘要](../agent_logs/interpreter/phase_01/task_01-02.md)、[WSL2 导入](../agent_logs/interpreter/phase_01/evidence/01-02_attempt01_wsl_import.txt) | 回归入口由 01-03 建立 |
 | 01-03 | 建立规范实现矩阵与开发测试框架 | TODO | — | — |
 | 02-01 | Token 类型、源码位置与扫描基础 | TODO | — | — |
 | 02-02 | 标识符、关键字及运算符识别 | TODO | — | — |
