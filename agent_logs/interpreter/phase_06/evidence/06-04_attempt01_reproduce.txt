@@ -1,0 +1,17 @@
+python3 -B -m unittest discover -s tests/development -p test_cli_runtime.py -k buffered_stdout_failure -v
+test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic (test_cli_runtime.CliRuntimeTests.test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic) ... FAIL
+
+======================================================================
+FAIL: test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic (test_cli_runtime.CliRuntimeTests.test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/GitHub/WYJ/tests/development/test_cli_runtime.py", line 885, in test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic
+    self.assertEqual(result.returncode, 1, result.stderr)
+AssertionError: 120 != 1 : b"/tmp/tmpvl5ks7t2/source with spaces.wyj:2:7: RuntimeError [E_NAME]: undefined variable 'missing'\nException ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>\nOSError: [Errno 28] No space left on device\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.203s
+
+FAILED (failures=1)
+
+exit_code=1

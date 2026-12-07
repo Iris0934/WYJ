@@ -1,4 +1,4 @@
-"""用独立 WYJ 文件及 CLI 进程验证 LANGUAGE.md §2.3、§4–8、§11、§13。"""
+"""用独立 WYJ 文件及 CLI 进程验证 LANGUAGE.md §2–14 的执行与诊断契约。"""
 
 from io import StringIO
 from pathlib import Path
@@ -54,6 +54,15 @@ class CliRuntimeTests(unittest.TestCase):
         self.assertNotIn("Traceback", stderr)
         if location is not None:
             self.assertIn(location, stderr)
+
+    def assert_diagnostic(self, result, line, column, diagnostic, stdout=""):
+        """逐项验证一条诊断及流边界，路径前缀由临时源文件产生。"""
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(result.stdout, stdout.encode("utf-8"))
+        prefix, marker, actual = result.stderr.decode("utf-8").partition("source with spaces.wyj:")
+        self.assertEqual(marker, "source with spaces.wyj:")
+        self.assertTrue(Path(prefix).is_absolute(), prefix)
+        self.assertEqual(actual, f"{line}:{column}: {diagnostic}\n")
 
     def test_real_example_runs_full_pipeline(self):
         result = self.invoke(str(ROOT / "examples" / "phase_04_basics.wyj"))
@@ -666,6 +675,218 @@ end"""
         for call in ("print(n*n*n*n*n)", "str(n*n*n*n*n)"):
             with self.subTest(call=call):
                 self.assert_error(self.run_script(f"let n := {literal}\n{call}"), "E_RESOURCE")
+
+
+    def test_phase_06_02_source_bytes_and_logical_lines(self):
+        # 三种括号共享跨行规则，BOM 和 CRLF 不改变 Token 或程序结果。
+        source = """let letter := record {
+    print: [
+        (007 + 2 *
+          3),
+        2.5E-4,
+    ],
+}
+let Letter := 1e3
+let _x1 := "汉#\\t\\"\\\\"
+print(letter.print[0])
+print(letter.print[1])
+print(Letter)
+print(_x1)"""
+        for data in (source.encode("utf-8"), b"\xef\xbb\xbf" + source.replace("\n", "\r\n").encode("utf-8")):
+            with self.subTest(bom=data.startswith(b"\xef\xbb\xbf")):
+                self.assert_success(self.run_script(data), '13\n0.00025\n1000.0\n汉#\t"\\\n')
+
+    def test_phase_06_02_numeric_types_and_explicit_tolerance(self):
+        script = """let wide := 100000000000000000000
+print(wide * wide)
+print(9007199254740993 > 9007199254740992.0)
+print(9007199254740993 == 9007199254740992.0)
+print(true == 1)
+print(true == 1.0)
+print(-0.0 == 0)
+print(1e-300 * 1e-300)
+let error := 0.1 + 0.2 - 0.3
+print(error > -0.000001 and error < 0.000001)
+print((1 + 2) * 3)
+print(24 // 4 // 2)
+print(7 % -3)
+print(4 / 2)
+print(not not true or false and false)"""
+        self.assert_success(
+            self.run_script(script),
+            "10000000000000000000000000000000000000000\n"
+            "true\nfalse\nfalse\nfalse\ntrue\n0.0\ntrue\n9\n3\n-2\n2.0\ntrue\n",
+        )
+
+    def test_phase_06_02_compound_evaluation_and_assignment_order(self):
+        # RHS 调用重绑定 a 后，原数组仍应收到写入。各输出记录真实求值顺序。
+        script = """let a := [10, 20]
+let alias := a
+fn mark(n) do
+    print(n)
+    return n
+end
+fn replace(left, right) do
+    a := [left + right]
+    return record {value: a[0]}
+end
+a[mark(0)] := replace(mark(2), mark(3)).value + mark(4)
+print(alias[0])
+print(a[0])
+print(false and mark(99) == 99)
+print(true or missing())
+let r := record {tail: [mark(5), mark(6),], x: mark(7),}
+print(r.tail[1] + r.x)"""
+        self.assert_success(self.run_script(script), "0\n2\n3\n4\n9\n5\nfalse\ntrue\n5\n6\n7\n13\n")
+
+    def test_phase_06_02_recursive_control_flow_with_shared_record(self):
+        # 局部递归层分别保存 n，所有层共享记录及其中的数组。
+        script = """print(countdown(record {print: []}, 3))
+fn countdown(state, n) do
+    repeat 2 times do
+        when n == 0 do
+            return len(state.print)
+        otherwise when n > 0 do
+            append(state.print, n)
+            let total := countdown(state, n - 1)
+            return total + remove_at(state.print, 0)
+        otherwise
+            break
+        end
+    end
+end
+let box := record {value: null}
+let alias := box
+box.value := alias
+print(box.value == box)
+print(box == record {value: alias})"""
+        self.assert_success(self.run_script(script), "9\ntrue\nfalse\n")
+
+    def test_phase_06_02_builtin_pipeline_preserves_input_and_types(self):
+        script = """let raw := input("Value: ")
+let values := []
+when is_float(raw) and not is_int(raw) do
+    print(append(values, round(float(raw), 0)))
+end
+print("[" + raw + "]")
+print(contains(raw, "."))
+print(str(remove_at(values, 0)))
+print(int(-3.99))
+print(len(values))
+print(len("é😊"))"""
+        self.assert_success(
+            self.run_script(script, stdin_data=b"  +3.5  "),
+            "Value: null\n[  +3.5  ]\ntrue\n4.0\n-3\n0\n3\n",
+        )
+
+
+    def test_phase_06_03_source_errors_precede_execution(self):
+        for tail, column, message in (
+            (b"\xff", 1, "invalid UTF-8 encoding"),
+            (b"# \x00", 3, "NUL is not allowed"),
+            (b"# \rbroken", 3, "isolated CR is not allowed"),
+        ):
+            with self.subTest(tail=tail):
+                result = self.run_script(b'print("start")\r\n' + tail)
+                self.assert_diagnostic(result, 2, column, f"SourceError [E_SOURCE]: {message}")
+
+    def test_phase_06_03_lexical_and_grammar_errors_precede_execution(self):
+        # 前置 print 让每个独立脚本同时验证前端错误的无输出契约。
+        for tail, line, column, diagnostic in (
+            ("let x := 1e+", 2, 10, "LexError [E_LEX]: exponent requires a digit"),
+            ("let x := 1e9999", 2, 10, "LexError [E_LEX]: non-finite float literal"),
+            ('print("汉\\q")', 2, 9, "LexError [E_LEX]: unknown string escape: 'q'"),
+            ("print(1);", 2, 9, "LexError [E_LEX]: unexpected character ';'"),
+            ("while false do\n", 3, 1, "SyntaxError [E_SYNTAX]: expected 'end', found end of input"),
+            ("print([)]", 2, 8, """SyntaxError [E_SYNTAX]: expected ']', got ')'"""),
+            ("let x := 1 +\n2", 2, 13, "SyntaxError [E_SYNTAX]: expected an expression, found end of line"),
+            (".5", 2, 1, "SyntaxError [E_SYNTAX]: expected a statement, found '.'"),
+            ("5.", 2, 1, "SyntaxError [E_SYNTAX]: expected a statement, found '5'"),
+        ):
+            with self.subTest(tail=tail):
+                self.assert_diagnostic(self.run_script('print("start")\n' + tail), line, column, diagnostic)
+
+    def test_phase_06_03_static_errors_in_unexecuted_code(self):
+        for tail, line, column, message in (
+            ("when false do\n    break\nend", 3, 5, "break outside a loop"),
+            ("fn unused() do\n    continue\nend", 3, 5, "continue outside a loop"),
+            ("repeat 0 times do\n    return\nend", 3, 5, "return outside a function"),
+            ("fn f(print) do\nend", 2, 6, "reserved builtin name 'print'"),
+            ("fn f(a, a) do\nend", 2, 9, "duplicate parameter 'a'"),
+            ("let r := record {a: 1, a: 2}", 2, 24, "duplicate record field 'a'"),
+            ("let print := 1", 2, 5, "reserved builtin name 'print'"),
+        ):
+            with self.subTest(tail=tail):
+                result = self.run_script('print("start")\n' + tail)
+                self.assert_diagnostic(result, line, column, f"StaticError [E_STATIC]: {message}")
+
+    def test_phase_06_03_runtime_diagnostics_preserve_prior_output(self):
+        for tail, line, column, diagnostic in (
+            ("print(missing)", 2, 7, "E_NAME]: undefined variable 'missing'"),
+            ("unknown(print(9))", 2, 1, "E_NAME]: undefined function 'unknown'"),
+            ("print(print(9), 0)", 2, 1, "E_ARITY]: 'print' expects 1 argument(s), got 2"),
+            ("print(true+1)", 2, 11, "E_TYPE]: operator '+' does not accept Boolean and Integer"),
+            ("let a := []\nprint(a[0])", 3, 8, "E_INDEX]: array index out of bounds"),
+            ("let r := record {}\nprint(r.y)", 3, 9, "E_FIELD]: unknown record field 'y'"),
+            ("print(1/0.0)", 2, 8, "E_ZERO]: division by zero"),
+            ('print(int("2.0"))', 2, 7, "E_CONVERT]: invalid integer text"),
+            ("print(1e308 * 10.0)", 2, 13, "E_RANGE]: non-finite float value"),
+            ('input("Name: ")', 2, 1, "E_INPUT]: end of input"),
+        ):
+            with self.subTest(tail=tail):
+                result = self.run_script('print("start")\n' + tail + '\nprint("unreachable")')
+                stdout = "start\nName: " if tail.startswith("input") else "start\n"
+                self.assert_diagnostic(result, line, column, f"RuntimeError [{diagnostic}", stdout)
+
+    def test_phase_06_03_dynamic_errors_in_dead_branches_are_not_reported(self):
+        script = """print("start")
+when false do
+    missing()
+    print(1 / 0)
+    print()
+    print(input("never: "))
+end
+fn unused() do
+    let a := []
+    print(a[10])
+end
+print("done")"""
+        self.assert_success(self.run_script(script), "start\ndone\n")
+
+    def test_phase_06_03_bounded_host_resource_failures(self):
+        recursion = 'print("start")\nfn deep() do\n    return deep()\nend\ndeep()'
+        self.assert_diagnostic(
+            self.run_script(recursion),
+            3, 12, "ResourceError [E_RESOURCE]: expression exceeds host resources", "start\n",
+        )
+        # 只构造 2048 层括号，验证宿主栈诊断并避免进程内无限递归。
+        nesting = 'print("start")\nprint(' + "(" * 2048 + "1" + ")" * 2048 + ")"
+        result = self.run_script(nesting)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, b"")
+        self.assertRegex(
+            result.stderr,
+            rb"\A[^\n]*/source with spaces\.wyj:2:[1-9]\d*: "
+            rb"ResourceError \[E_RESOURCE\]: parser nesting exceeds host recursion limit\n\Z",
+        )
+
+    def test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic(self):
+        # /dev/full 不消耗磁盘空间，每次写入都返回 ENOSPC。
+        device = Path("/dev/full")
+        if not device.is_char_device():
+            self.skipTest("当前系统没有用于受控输出失败的 /dev/full")
+        with TemporaryDirectory() as temp, device.open("wb") as output:
+            script = Path(temp) / "source with spaces.wyj"
+            script.write_text('print("start")\nprint(missing)\n', encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, "-B", str(ROOT / "main.py"), str(script)],
+                cwd=ROOT, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.PIPE, timeout=5,
+            )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(
+            result.stderr.decode("utf-8"),
+            f"{script}:1:1: RuntimeError [E_OUTPUT]: cannot write to stdout\n",
+        )
 
 
 class RuntimeEntryTests(unittest.TestCase):

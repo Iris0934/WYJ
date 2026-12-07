@@ -102,5 +102,5 @@ class StaticChecker:
                     children = ()
                 case _:
                     raise TypeError(f"unsupported AST node: {type(node).__name__}")
-            # 后进先出，逆序压入可使静态诊断按源码顺序出现。
+            # 后进先出，逆序压入以按源码顺序访问同一节点的子项。
             pending.extend((child, in_function, loop_depth) for child in reversed(children))

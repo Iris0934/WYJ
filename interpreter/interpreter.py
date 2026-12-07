@@ -80,7 +80,7 @@ def _equal(left: Value, right: Value) -> bool:
 
 
 def _compare(operator: Token, left: Value, right: Value) -> bool:
-    """有序比较只接受数值，保留混合比较中的整数精度。"""
+    """等值比较沿用值与身份规则，有序比较要求数值并保留整数精度。"""
     kind = operator.kind
     if kind is TokenKind.EQ:
         return _equal(left, right)
@@ -217,7 +217,7 @@ class Interpreter:
         except _BreakLoop:
             return False
         except _ContinueLoop:
-            # continue 后 while 重算条件，repeat 则继续消耗下一轮。
+            # continue 后 while 重算条件，repeat 的当前轮已计入固定次数。
             pass
         return True
 

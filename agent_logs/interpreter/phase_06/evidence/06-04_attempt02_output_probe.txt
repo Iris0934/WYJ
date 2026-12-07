@@ -1,0 +1,9 @@
+python3 -B - (以子进程向 /dev/full 重定向真实示例)
+/usr/bin/python3 -B main.py examples/phase_04_basics.wyj > /dev/full
+stderr = 'examples/phase_04_basics.wyj:10:1: RuntimeError [E_OUTPUT]: cannot write to stdout\n'
+exit = 1
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+AssertionError
+
+exit_code=1

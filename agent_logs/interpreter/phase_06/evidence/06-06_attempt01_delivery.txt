@@ -1,0 +1,133 @@
+python3 -B - (验证 README 命令、交付文档引用和 36 卡 Git 证据)
+01-01 3198628
+01-02 e59eee1
+01-03 b75ee1b
+02-01 c4448d5
+02-02 b68586a
+02-03 a75707a
+02-04 e6451a6
+02-05 9a4b5e5
+02-06 dcaeff6
+03-01 79b0b9e
+03-02 ef3d5e7
+03-03 15e6e05
+03-04 58a3b81
+03-05 72702c0
+03-06 03daf4a
+03-07 9e7198f
+04-01 e63f756
+04-02 3a4e2f6
+04-03 57346cf
+04-04 3997c58
+04-05 ae28893
+04-06 1cb945e
+04-07 5e42f2b
+05-01 4489961
+05-02 7918609
+05-03 b8260d8
+05-04 8a5ba55
+05-05 e9d8ae7
+05-06 c31fd69
+05-07 e9f818a
+06-01 8a22f53
+06-02 b338222
+06-03 3d1ddbd
+06-04 0cdf122
+06-05 5930ca5
+06-06 本卡验收中，提交后复核
+前 35 张卡的摘要和引入提交已核对，当前卡验收中
+规范编号 70 个，LANGUAGE.md SHA-256 与阶段起点一致
+06-06_attempt01_clean_checkout.txt 216 通过 / 0 失败 / 0 跳过
+06-06_attempt01_regression.txt 216 通过 / 0 失败 / 0 跳过
+README、实现说明、规范报告和实现矩阵的本地文件引用可解析
+warning: in the working copy of 'LANGUAGE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'examples/hello.wyj', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'interpreter/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'interpreter/ast_nodes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'interpreter/interpreter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'interpreter/static_checker.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'main.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/development/test_cli_runtime.py', LF will be replaced by CRLF the next time Git touches it
+.gitignore:5:transcripts/	agent_logs/transcripts/phase_06.jsonl
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'agent_logs/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/CONFORMANCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/IMPLEMENTATION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/IMPLEMENTATION_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TASK_STATUS.md', LF will be replaced by CRLF the next time Git touches it
+git diff --check: 通过
+$ python3 main.py examples/hello.wyj
+stdout = 'Hello, WYJ!\n'
+stderr = '' exit = 0
+$ python3 main.py examples/phase_04_basics.wyj
+stdout = '7\n小王 的平均分：90.0\n90\nfalse\n'
+stderr = '' exit = 0
+$ python3 main.py examples/phase_05_functions.wyj
+stdout = 'WYJ runtime\n2\n0\n7\n120\nfalse\n2.0\n'
+stderr = '' exit = 0
+$ printf 'Alice\n' | python3 main.py examples/phase_05_students.wyj
+stdout = '请输入学生姓名：学生姓名：Alice\n平均成绩：90.0\n成绩评价：优秀\n----------------\n----------------\n----------------\n'
+stderr = '' exit = 0
+$ git log --oneline --graph --all
+* 5930ca5 docs: review Chinese code comments and readability
+* 0cdf122 fix: diagnose CLI stdout write failures
+* 3d1ddbd test: verify CLI error diagnostics
+* b338222 test: exercise valid programs and boundaries
+* 8a22f53 docs: audit interpreter conformance
+*   2b31177 Merge branch 'dev/phase-05-functions'
+|\
+| * ba5091a docs: record phase 05 local Codex archive
+| * e9f818a test(runtime): integrate complete WYJ execution
+| * c31fd69 feat(builtins): implement conversion rounding and input
+| * e9d8ae7 feat(builtins): complete array and string operations
+| * 8a5ba55 feat(runtime): implement return and recursive calls
+| * b8260d8 feat(runtime): register functions and bind call environments
+| * 7918609 feat(runtime): execute loops and loop transfers
+| * 4489961 feat(runtime): execute conditional branches
+|/
+*   0d05276 Merge branch 'dev/phase-04-runtime'
+|\
+| * fad364c docs: record phase 04 local Codex archive
+| * fc301ac chore: keep raw Codex transcripts local
+| * 5e42f2b feat(cli): integrate basic runtime and builtins
+| * 1cb945e feat(runtime): capture and update assignment targets
+| * ae28893 feat(runtime): evaluate array and record access
+| * 3997c58 feat(runtime): implement comparison and short circuit
+| * 57346cf feat(runtime): evaluate arithmetic expressions
+| * 3a4e2f6 feat(runtime): implement variable environments
+| * e63f756 feat(runtime): define value model and type checks
+|/
+*   6c4f74e Merge branch 'dev/phase-03-parser'
+|\
+| * e4b016f 修改文档
+| * 9e7198f feat(parser): validate static language constraints
+| * 03daf4a feat(parser): parse functions and control transfer
+| * 72702c0 feat(parser): parse branches and loops
+| * 58a3b81 feat(parser): parse declarations and assignments
+| * 15e6e05 feat(parser): parse composite and call expressions
+| * ef3d5e7 feat(parser): parse expression precedence
+| * 79b0b9e feat(parser): define AST and token cursor
+|/
+*   28dc922 Merge branch 'dev/phase-02-lexer'
+|\
+| * 526331d 修改gitignore文件
+| * 5b248fc docs: archive phase 02 Codex session
+| * dcaeff6 test(lexer): verify lexical conformance
+| * 9a4b5e5 feat(lexer): implement logical lines and EOF
+| * e6451a6 feat(lexer): handle string literals and escapes
+| * a75707a feat(lexer): scan numeric literals
+| * b68586a feat(lexer): scan identifiers and operators
+| * c4448d5 feat(lexer): establish token and source infrastructure
+|/
+*   6a67304 Merge branch 'dev/phase-01-init'
+|\
+| * b9bc9b8 docs: close phase 01 review and CLI decision
+| * b75ee1b test: establish development test plan
+| * e59eee1 chore: initialize WYJ interpreter structure
+| * 3198628 docs: review WYJ language reference
+|/
+* d7eab49 docs: establish Codex development and collaboration rules
+* 1fbe179 chore: configure gitignore
+* e8869b8 docs: 完成 WYJ 语言规范
+
+exit_code=0

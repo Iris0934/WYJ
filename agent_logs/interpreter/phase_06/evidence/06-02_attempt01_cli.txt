@@ -1,0 +1,13 @@
+python3 -B -m unittest discover -s tests/development -p test_cli_runtime.py -k phase_06_02 -v
+test_phase_06_02_builtin_pipeline_preserves_input_and_types (test_cli_runtime.CliRuntimeTests.test_phase_06_02_builtin_pipeline_preserves_input_and_types) ... ok
+test_phase_06_02_compound_evaluation_and_assignment_order (test_cli_runtime.CliRuntimeTests.test_phase_06_02_compound_evaluation_and_assignment_order) ... ok
+test_phase_06_02_numeric_types_and_explicit_tolerance (test_cli_runtime.CliRuntimeTests.test_phase_06_02_numeric_types_and_explicit_tolerance) ... ok
+test_phase_06_02_recursive_control_flow_with_shared_record (test_cli_runtime.CliRuntimeTests.test_phase_06_02_recursive_control_flow_with_shared_record) ... ok
+test_phase_06_02_source_bytes_and_logical_lines (test_cli_runtime.CliRuntimeTests.test_phase_06_02_source_bytes_and_logical_lines) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.000s
+
+OK
+
+exit_code=0

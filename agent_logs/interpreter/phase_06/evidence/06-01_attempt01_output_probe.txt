@@ -1,0 +1,5 @@
+python3 -B main.py examples/phase_04_basics.wyj > /dev/full
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+OSError: [Errno 28] No space left on device
+
+exit_code=120

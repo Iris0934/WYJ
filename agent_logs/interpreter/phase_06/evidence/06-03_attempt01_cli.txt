@@ -1,0 +1,23 @@
+python3 -B -m unittest discover -s tests/development -p test_cli_runtime.py -k phase_06_03 -v
+test_phase_06_03_bounded_host_resource_failures (test_cli_runtime.CliRuntimeTests.test_phase_06_03_bounded_host_resource_failures) ... ok
+test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic (test_cli_runtime.CliRuntimeTests.test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic) ... FAIL
+test_phase_06_03_dynamic_errors_in_dead_branches_are_not_reported (test_cli_runtime.CliRuntimeTests.test_phase_06_03_dynamic_errors_in_dead_branches_are_not_reported) ... ok
+test_phase_06_03_lexical_and_grammar_errors_precede_execution (test_cli_runtime.CliRuntimeTests.test_phase_06_03_lexical_and_grammar_errors_precede_execution) ... ok
+test_phase_06_03_runtime_diagnostics_preserve_prior_output (test_cli_runtime.CliRuntimeTests.test_phase_06_03_runtime_diagnostics_preserve_prior_output) ... ok
+test_phase_06_03_source_errors_precede_execution (test_cli_runtime.CliRuntimeTests.test_phase_06_03_source_errors_precede_execution) ... ok
+test_phase_06_03_static_errors_in_unexecuted_code (test_cli_runtime.CliRuntimeTests.test_phase_06_03_static_errors_in_unexecuted_code) ... ok
+
+======================================================================
+FAIL: test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic (test_cli_runtime.CliRuntimeTests.test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/GitHub/WYJ/tests/development/test_cli_runtime.py", line 885, in test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic
+    self.assertEqual(result.returncode, 1, result.stderr)
+AssertionError: 120 != 1 : b"/tmp/tmpi7ovaz2s/source with spaces.wyj:2:7: RuntimeError [E_NAME]: undefined variable 'missing'\nException ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>\nOSError: [Errno 28] No space left on device\n"
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.071s
+
+FAILED (failures=1)
+
+exit_code=1
