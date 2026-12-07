@@ -37,4 +37,5 @@
 
 | 卡 | 协作摘要 | 测试证据 | 已核对提交 | 原始会话 |
 |---|---|---|---|---|
-| 03-01 | [协作摘要](interpreter/phase_03/task_03-01.md) | [专项](interpreter/phase_03/evidence/03-01_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-01_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_03/task_03-01.md` | 待用户核对归档 |
+| 03-01 | [协作摘要](interpreter/phase_03/task_03-01.md) | [专项](interpreter/phase_03/evidence/03-01_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-01_attempt01_regression.txt) | `79b0b9e` | 待用户核对归档 |
+| 03-02 | [协作摘要](interpreter/phase_03/task_03-02.md) | [专项](interpreter/phase_03/evidence/03-02_attempt01_unit.txt)、[回归](interpreter/phase_03/evidence/03-02_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_03/task_03-02.md` | 待用户核对归档 |

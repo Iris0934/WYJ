@@ -1,0 +1,19 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_parser_expressions.py -v
+test_and_binds_more_tightly_than_or (test_parser_expressions.ExpressionTests.test_and_binds_more_tightly_than_or) ... ok
+test_expression_entry_rejects_trailing_input_and_accepts_blank_lines (test_parser_expressions.ExpressionTests.test_expression_entry_rejects_trailing_input_and_accepts_blank_lines) ... ok
+test_group_overrides_precedence_and_retains_parenthesis_range (test_parser_expressions.ExpressionTests.test_group_overrides_precedence_and_retains_parenthesis_range) ... ok
+test_multiplication_binds_more_tightly_than_addition (test_parser_expressions.ExpressionTests.test_multiplication_binds_more_tightly_than_addition) ... ok
+test_not_binds_outside_comparison_and_can_recur (test_parser_expressions.ExpressionTests.test_not_binds_outside_comparison_and_can_recur) ... ok
+test_rejects_unsupported_prefix_chain_and_missing_operands (test_parser_expressions.ExpressionTests.test_rejects_unsupported_prefix_chain_and_missing_operands) ... ok
+test_same_level_binary_operators_associate_left (test_parser_expressions.ExpressionTests.test_same_level_binary_operators_associate_left) ... ok
+test_scalar_types_and_name_are_preserved (test_parser_expressions.ExpressionTests.test_scalar_types_and_name_are_preserved) ... ok
+test_unary_minus_recurses_and_precedes_multiplication (test_parser_expressions.ExpressionTests.test_unary_minus_recurses_and_precedes_multiplication) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

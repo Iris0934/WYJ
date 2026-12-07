@@ -3,12 +3,18 @@
 语法错误在意外 Token 上用源区间报告；静态上下文由独立检查器处理。
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
-from .ast_nodes import Program
+from . import ast_nodes as ast
 from .errors import ErrorCode, WyjError
 from .source_positions import SourceSpan
 from .tokens import Token, TokenKind
+
+
+_COMPARISONS = (
+    TokenKind.EQ, TokenKind.NE, TokenKind.LT, TokenKind.LE, TokenKind.GT, TokenKind.GE,
+)
+_KEYWORD_VALUES = {TokenKind.TRUE: True, TokenKind.FALSE: False, TokenKind.NULL: None}
 
 
 def _cover(first: SourceSpan, last: SourceSpan) -> SourceSpan:
@@ -33,14 +39,98 @@ class Parser:
             end = SourceSpan(last.filename, last.end, last.end) if last is not None else None
             raise WyjError(ErrorCode.SYNTAX, "token stream is missing EOF", end)
 
-    def parse(self) -> Program:
+    def parse(self) -> ast.Program:
         """从头解析空程序与空行，普通语句由后续任务卡接入。"""
         self._index = 0
         start = self._peek().span
+        self._skip_newlines()
+        end = self._expect(TokenKind.EOF).span
+        return ast.Program([], span=_cover(start, end))
+
+    def parse_expression(self) -> ast.Expr:
+        """为开发检查解析单个逻辑行表达式，含两侧空行并完整消费 EOF。"""
+        self._index = 0
+        self._skip_newlines()
+        expression = self._expression()
+        self._expect(TokenKind.NEWLINE, "end of the expression line")
+        self._skip_newlines()
+        self._expect(TokenKind.EOF)
+        return expression
+
+    def _skip_newlines(self) -> None:
+        """在产生式允许空行的边界消费连续 NEWLINE。"""
         while self._match(TokenKind.NEWLINE) is not None:
             pass
-        end = self._expect(TokenKind.EOF).span
-        return Program([], span=_cover(start, end))
+
+    def _expression(self) -> ast.Expr:
+        """从 §12 优先级最低的 or 层进入，紧绑定的运算先在内层构树。"""
+        return self._left_associative(self._and_expr, TokenKind.OR)
+
+    def _and_expr(self) -> ast.Expr:
+        return self._left_associative(self._not_expr, TokenKind.AND)
+
+    def _not_expr(self) -> ast.Expr:
+        """递归接收多个 not，比较作为更紧绑定的操作数。"""
+        operator = self._match(TokenKind.NOT)
+        if operator is None:
+            return self._comparison()
+        operand = self._not_expr()
+        return ast.Unary(operator, operand, span=_cover(operator.span, operand.span))
+
+    def _comparison(self) -> ast.Expr:
+        """比较层只匹配一个比较符，指向非法链式比较的下一个运算符。"""
+        left = self._additive()
+        operator = self._match(*_COMPARISONS)
+        if operator is None:
+            return left
+        right = self._additive()
+        if self._peek().kind in _COMPARISONS:
+            raise self._expected("a single comparison")
+        return ast.Binary(left, operator, right, span=_cover(left.span, right.span))
+
+    def _additive(self) -> ast.Expr:
+        return self._left_associative(self._multiplicative, TokenKind.PLUS, TokenKind.MINUS)
+
+    def _multiplicative(self) -> ast.Expr:
+        return self._left_associative(
+            self._unary, TokenKind.STAR, TokenKind.SLASH, TokenKind.FLOOR_DIV, TokenKind.PERCENT
+        )
+
+    def _left_associative(
+        self, operand: Callable[[], ast.Expr], *operators: TokenKind
+    ) -> ast.Expr:
+        """用已构造的树作为下一次左操作数，使同层运算从左往右结合。"""
+        result = operand()
+        while (operator := self._match(*operators)) is not None:
+            right = operand()
+            result = ast.Binary(result, operator, right, span=_cover(result.span, right.span))
+        return result
+
+    def _unary(self) -> ast.Expr:
+        """一元负号从右侧继续读一元表达式，未出现负号时读基础值。"""
+        operator = self._match(TokenKind.MINUS)
+        if operator is None:
+            return self._primary()
+        operand = self._unary()
+        return ast.Unary(operator, operand, span=_cover(operator.span, operand.span))
+
+    def _primary(self) -> ast.Expr:
+        """区分已经转换的标量、名称与重新进入表达式层的括号。"""
+        token = self._peek()
+        if token.kind in _KEYWORD_VALUES:
+            self._advance()
+            return ast.Literal(_KEYWORD_VALUES[token.kind], span=token.span)
+        if token.kind in (TokenKind.INTEGER, TokenKind.FLOAT, TokenKind.STRING):
+            self._advance()
+            return ast.Literal(token.value, span=token.span)
+        if token.kind is TokenKind.IDENT:
+            self._advance()
+            return ast.Name(token.lexeme, span=token.span)
+        if self._match(TokenKind.LPAREN) is not None:
+            expression = self._expression()
+            close = self._expect(TokenKind.RPAREN, "')'")
+            return ast.Group(expression, span=_cover(token.span, close.span))
+        raise self._expected("an expression")
 
     def _peek(self, ahead: int = 0) -> Token:
         """查看当前位置或后续 Token，越过已消费的 EOF 时仍返回末尾哨兵。"""
