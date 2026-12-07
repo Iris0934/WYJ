@@ -170,9 +170,9 @@
 
 | 标识 | 状态 | 影响、实际证据与责任卡 |
 |---|---|---|
-| D-06-01 | 失败，待修复 | §11.2、§13.2。WSL2 运行 `python3 -B main.py examples/phase_04_basics.wyj > /dev/full`，脚本输出在 Python 最终刷新时失败，stderr 为宿主异常，退出 120。预期在 WYJ 调用位置给出项目既有 `E_OUTPUT` 并停止。06-03 建立稳定复现断言，06-04 修复。 |
+| D-06-01 | 基线失败，06-04 已修复 | §11.2、§13.2。WSL2 运行 `python3 -B main.py examples/phase_04_basics.wyj > /dev/full`，脚本输出在 Python 最终刷新时失败，stderr 为宿主异常，退出 120。预期在 WYJ 调用位置给出项目既有 `E_OUTPUT` 并停止。06-03 建立稳定复现断言，06-04 修复。 |
 | G-06-01 | 已验证，06-02 | 补实际 `examples/hello.wyj`，复跑基础算术、共享、控制流、递归、学生示例，并独立检查数值、内置和副作用的组合。 |
-| G-06-02 | 已采证，输出缺陷待 06-04 | 以精确诊断逐个复验源、词法、语法、静态及运行类别，覆盖 EOF、浮点正零、动态死分支、受控宿主资源边界及输出设备失败。 |
+| G-06-02 | 已验证，输出缺陷经 06-04 修复 | 以精确诊断逐个复验源、词法、语法、静态及运行类别，覆盖 EOF、浮点正零、动态死分支、受控宿主资源边界及输出设备失败。 |
 | G-06-03 | 未验证，待 06-06 | 无先前缓存的本地干净 Git 检出复验。 |
 
 [输出失败基线实测](../agent_logs/interpreter/phase_06/evidence/06-01_attempt01_output_probe.txt) · [06-01 摘要及结构核对](../agent_logs/interpreter/phase_06/task_06-01.md)
@@ -202,3 +202,9 @@
 | D-06-01 | 让真实 CLI 的 stdout 指向 WSL2 /dev/full，第一条 print 后故意安排第二条动态错误 | 基线退出 120，先错误执行第二条语句并报告 E_NAME，退出刷新再泄露宿主 OSError。应于首条 print 报 E_OUTPUT 并停止。移交 06-04。 |
 
 [异常专项实测](../agent_logs/interpreter/phase_06/evidence/06-03_attempt01_cli.txt) · [含已登记失败的完整回归](../agent_logs/interpreter/phase_06/evidence/06-03_attempt01_regression.txt)
+
+## 修复及跨模块复验
+
+D-06-01 由 `main.py` 的真实进程入口启用 stdout 行缓冲，`print` 的 LF 在当前调用内刷新，读前提示继续显式刷新。原有输出错误映射在调用处产生 `E_OUTPUT`。终止脚本后丢弃失败进程 stdout 的待刷新缓冲，避免 Python 关闭时再次报宿主异常。
+
+同一测试在基线退出 120，修复后仅报告首条调用的 `E_OUTPUT` 并退出 1。原有基础示例重定向至 /dev/full 时，实测 `examples/phase_04_basics.wyj:10:1: RuntimeError [E_OUTPUT]: cannot write to stdout`。四个正例全部通过，正例及错误专项 12 项、完整回归 216 项均通过，0 失败、0 跳过。[修复前复现](../agent_logs/interpreter/phase_06/evidence/06-04_attempt01_reproduce.txt) · [专项复测](../agent_logs/interpreter/phase_06/evidence/06-04_attempt02_cli.txt) · [实际输出错误复测](../agent_logs/interpreter/phase_06/evidence/06-04_attempt03_output_probe.txt) · [完整回归](../agent_logs/interpreter/phase_06/evidence/06-04_attempt02_regression.txt)

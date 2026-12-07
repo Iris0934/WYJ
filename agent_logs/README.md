@@ -103,4 +103,5 @@
 |---|---|---|---|---|
 | 06-01 | [协作摘要](interpreter/phase_06/task_06-01.md) | [专项](interpreter/phase_06/evidence/06-01_attempt01_matrix.txt)、[回归](interpreter/phase_06/evidence/06-01_attempt01_regression.txt) | `8a22f53` | 待用户核对 |
 | 06-02 | [协作摘要](interpreter/phase_06/task_06-02.md) | [专项](interpreter/phase_06/evidence/06-02_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-02_attempt01_regression.txt) | `b338222` | 待用户核对 |
-| 06-03 | [协作摘要](interpreter/phase_06/task_06-03.md) | [专项](interpreter/phase_06/evidence/06-03_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-03_attempt01_regression.txt) | 见该卡提交 | 待用户核对 |
+| 06-03 | [协作摘要](interpreter/phase_06/task_06-03.md) | [专项](interpreter/phase_06/evidence/06-03_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-03_attempt01_regression.txt) | `3d1ddbd` | 待用户核对 |
+| 06-04 | [协作摘要](interpreter/phase_06/task_06-04.md) | [专项](interpreter/phase_06/evidence/06-04_attempt02_cli.txt)、[回归](interpreter/phase_06/evidence/06-04_attempt02_regression.txt) | 见该卡提交 | 待用户核对 |

@@ -1,0 +1,19 @@
+以源码标出首条 print，再以子进程向 /dev/full 重定向真实示例
+     1	# 展示变量声明、运算、复合值共享与标量输出。
+     2	let subtotal := 1 + 2 * 3
+     3	let student := record {name: "小王", scores: [80, 90]}
+     4	let alias := student.scores
+     5	alias[0] := 85
+     6	append(alias, 95)
+     7	let removed := remove_at(alias, 1)
+     8	let average := (student.scores[0] + student.scores[1]) / len(alias)
+     9
+    10	print(subtotal)
+    11	print(student.name + " 的平均分：" + str(average))
+    12	print(removed)
+    13	print(false and missing)
+/usr/bin/python3 -B main.py examples/phase_04_basics.wyj > /dev/full
+stderr = 'examples/phase_04_basics.wyj:10:1: RuntimeError [E_OUTPUT]: cannot write to stdout\n'
+exit = 1
+
+exit_code=0

@@ -1,6 +1,7 @@
 """按 LANGUAGE.md §2.3、§13 接通单文件 CLI 和诊断流。"""
 
 from collections.abc import Sequence
+import os
 from pathlib import Path
 import sys
 from typing import TextIO
@@ -21,6 +22,7 @@ def main(
     stderr: TextIO | None = None,
 ) -> int:
     """接收一个文件路径并运行脚本；普通用户错误写入 stderr 并返回 1。"""
+    process_stdout = __name__ == "__main__" and stdout is None
     args = sys.argv[1:] if argv is None else argv
     stdin = sys.stdin if stdin is None else stdin
     stdout = sys.stdout if stdout is None else stdout
@@ -36,6 +38,11 @@ def main(
         Interpreter(stdin=stdin, stdout=stdout).run(program)
     except WyjError as error:
         print(format_diagnostic(error), file=stderr)
+        if process_stdout and error.code is ErrorCode.OUTPUT:
+            # 写入失败后，Python 退出时还会重试刷新原缓冲。当前脚本已停止，
+            # 将失败的进程输出改送空设备，以保留 WYJ 诊断和退出码。
+            with open(os.devnull, "wb") as sink:
+                os.dup2(sink.fileno(), stdout.fileno())
         return 1
     except MemoryError:
         print(format_diagnostic(WyjError(ErrorCode.RESOURCE, "host memory exhausted")), file=stderr)
@@ -44,4 +51,7 @@ def main(
 
 
 if __name__ == "__main__":
+    # print 自带 LF，重定向时也在当前 WYJ 调用内刷新并定位写入失败。
+    # input 仍显式刷新不带 LF 的提示，注入的流由调用方管理。
+    sys.stdout.reconfigure(line_buffering=True)
     raise SystemExit(main())
