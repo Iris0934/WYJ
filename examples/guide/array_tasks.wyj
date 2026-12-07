@@ -1,0 +1,23 @@
+# 使用记录数组管理内存中的任务
+fn count_pending(tasks) do
+    let i := 0
+    let count := 0
+    while i < len(tasks) do
+        when not tasks[i].done do
+            count := count + 1
+        end
+        i := i + 1
+    end
+    return count
+end
+let tasks := []
+append(tasks, record {title: "阅读", done: false})
+append(tasks, record {title: "复习", done: false})
+print(count_pending(tasks))
+let first := tasks[0]
+first.done := true
+print(count_pending(tasks))
+let removed := remove_at(tasks, 1)
+print(removed.title)
+print(len(tasks))
+print(tasks[0].done)
