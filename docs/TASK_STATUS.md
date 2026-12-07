@@ -15,7 +15,7 @@
 | 02-06 | 词法错误处理与完整回归测试 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-06.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-06_attempt03_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-06_attempt03_regression.txt) | 语法拒绝留阶段 03 |
 | 03-01 | AST 节点定义与 Parser 基础设施 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-01.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-01_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-01_attempt01_regression.txt) | 表达式和非空语句由后续责任卡处理 |
 | 03-02 | 基础表达式与运算符优先级 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-02.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-02_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-02_attempt01_regression.txt) | 复合表达式由 03-03 接入 |
-| 03-03 | 数组、记录、下标、成员访问及调用表达式 | TODO | — | — |
+| 03-03 | 数组、记录、下标、成员访问及调用表达式 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-03.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-03_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-03_attempt01_regression.txt) | 重复字段静态拒绝留 03-07 |
 | 03-04 | 变量声明、赋值与调用语句 | TODO | — | — |
 | 03-05 | 分支与循环语句解析 | TODO | — | — |
 | 03-06 | 函数定义与控制转移语句解析 | TODO | — | — |

@@ -107,15 +107,36 @@ class Parser:
         return result
 
     def _unary(self) -> ast.Expr:
-        """一元负号从右侧继续读一元表达式，未出现负号时读基础值。"""
+        """一元负号向右递归。访问后缀在其操作数内，比负号结合更紧。"""
         operator = self._match(TokenKind.MINUS)
         if operator is None:
-            return self._primary()
+            return self._postfix()
         operand = self._unary()
         return ast.Unary(operator, operand, span=_cover(operator.span, operand.span))
 
+    def _postfix(self) -> ast.Expr:
+        """保留基础值，以及附加于它的有序下标和字段访问。"""
+        base = self._primary()
+        suffixes = self._access_suffixes()
+        if not suffixes:
+            return base
+        return ast.Access(base, suffixes, span=_cover(base.span, suffixes[-1].span))
+
+    def _access_suffixes(self) -> list[ast.IndexAccess | ast.FieldAccess]:
+        """按 §12 消费访问序列，供表达式与后续赋值目标共用。"""
+        suffixes: list[ast.IndexAccess | ast.FieldAccess] = []
+        while (prefix := self._match(TokenKind.LBRACKET, TokenKind.DOT)) is not None:
+            if prefix.kind is TokenKind.LBRACKET:
+                index = self._expression()
+                close = self._expect(TokenKind.RBRACKET, "']'")
+                suffixes.append(ast.IndexAccess(index, span=_cover(prefix.span, close.span)))
+            else:
+                name = self._read_name("a field name")
+                suffixes.append(ast.FieldAccess(name, span=_cover(prefix.span, name.span)))
+        return suffixes
+
     def _primary(self) -> ast.Expr:
-        """区分已经转换的标量、名称与重新进入表达式层的括号。"""
+        """解析标量、括号、容器字面量和仅由名称发起的调用。"""
         token = self._peek()
         if token.kind in _KEYWORD_VALUES:
             self._advance()
@@ -124,13 +145,58 @@ class Parser:
             self._advance()
             return ast.Literal(token.value, span=token.span)
         if token.kind is TokenKind.IDENT:
-            self._advance()
-            return ast.Name(token.lexeme, span=token.span)
+            name = self._read_name()
+            if self._peek().kind is TokenKind.LPAREN:
+                return self._call(name)
+            return name
         if self._match(TokenKind.LPAREN) is not None:
             expression = self._expression()
             close = self._expect(TokenKind.RPAREN, "')'")
             return ast.Group(expression, span=_cover(token.span, close.span))
+        if self._match(TokenKind.LBRACKET) is not None:
+            elements, close = self._comma_list(self._expression, TokenKind.RBRACKET, allow_trailing=True)
+            return ast.ArrayLiteral(elements, span=_cover(token.span, close.span))
+        if self._match(TokenKind.RECORD) is not None:
+            self._expect(TokenKind.LBRACE, "'{' after record")
+            fields, close = self._comma_list(self._record_field, TokenKind.RBRACE, allow_trailing=True)
+            return ast.RecordLiteral(fields, span=_cover(token.span, close.span))
         raise self._expected("an expression")
+
+    def _read_name(self, description: str = "a name") -> ast.Name:
+        """保存 IDENT 的文本及区间，保留内置名称给静态检查决定。"""
+        token = self._expect(TokenKind.IDENT, description)
+        return ast.Name(token.lexeme, span=token.span)
+
+    def _record_field(self) -> ast.RecordField:
+        """解析单个字段，保留重复字段供后续检查，避免覆盖前一项。"""
+        name = self._read_name("a record field name")
+        self._expect(TokenKind.COLON, "':' after record field name")
+        value = self._expression()
+        return ast.RecordField(name, value, span=_cover(name.span, value.span))
+
+    def _call(self, name: ast.Name) -> ast.Call:
+        """仅接受名称作为调用起点，调用的括号不属于通用访问后缀。"""
+        self._expect(TokenKind.LPAREN, "'('")
+        arguments, close = self._comma_list(self._expression, TokenKind.RPAREN)
+        return ast.Call(name, arguments, span=_cover(name.span, close.span))
+
+    def _comma_list[T](
+        self, read_item: Callable[[], T], closing: TokenKind, *, allow_trailing: bool = False
+    ) -> tuple[list[T], Token]:
+        """读取可为空的逗号列表并消费闭合符。
+
+        按 §12，只有数组和记录可在逗号后立即结束；函数实参及形参都要再消费一项。
+        """
+        items: list[T] = []
+        if (close := self._match(closing)) is not None:
+            return items, close
+        while True:
+            items.append(read_item())
+            if (close := self._match(closing)) is not None:
+                return items, close
+            self._expect(TokenKind.COMMA, f"a comma or {closing.name}")
+            if allow_trailing and (close := self._match(closing)) is not None:
+                return items, close
 
     def _peek(self, ahead: int = 0) -> Token:
         """查看当前位置或后续 Token，越过已消费的 EOF 时仍返回末尾哨兵。"""
