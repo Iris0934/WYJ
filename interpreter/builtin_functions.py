@@ -1,4 +1,4 @@
-"""实现 LANGUAGE.md §11 的五个基础内置函数。
+"""实现 LANGUAGE.md §11 的内置函数。
 
 处理函数接收已求值的参数、标准流和调用位置。参数数量由运行层
 使用 builtin_signatures 检查，模块内只检查值及执行契约。
@@ -69,6 +69,27 @@ def _remove_at(args: Sequence[Value], _stdin: TextIO, _stdout: TextIO, span: Sou
     return array.pop(check_array_index(array, args[1], span))
 
 
+def _require_string(value: Value, span: SourceSpan, context: str) -> str:
+    """按 §11.1 要求真正的 String，不触发宿主隐式转换。"""
+    if type(value) is not str:
+        raise WyjError(ErrorCode.TYPE, f"{context} requires String, got {type_name(value)}", span)
+    return value
+
+
+def _contains(args: Sequence[Value], _stdin: TextIO, _stdout: TextIO, span: SourceSpan) -> bool:
+    """按 §11.4 匹配精确连续子串，空子串总是匹配。"""
+    text = _require_string(args[0], span, "contains text")
+    part = _require_string(args[1], span, "contains part")
+    return part in text
+
+
 BUILTIN_FUNCTIONS: Mapping[str, BuiltinFunction] = MappingProxyType(
-    {"print": _print, "str": _str, "len": _len, "append": _append, "remove_at": _remove_at}
+    {
+        "print": _print,
+        "str": _str,
+        "len": _len,
+        "append": _append,
+        "remove_at": _remove_at,
+        "contains": _contains,
+    }
 )

@@ -477,10 +477,54 @@ items[index()] := shrink()"""
         bad = 'fn fail() do\n    return 1 / 0\nend\nprint("start")\nrepeat 1 times do\n    fail()\nend'
         self.assert_error(self.run_script(bad), "E_ZERO", "start\n", ":2:14:")
 
+    def test_phase_05_05_contains_is_literal_case_sensitive_and_accepts_empty(self):
+        script = """print(contains("ABC", "BC"))
+print(contains("ABC", "bc"))
+print(contains("ABC", "[A]"))
+print(contains("文字😊", "字😊"))
+print(contains("ABC", ""))
+print(contains("", ""))
+print(contains("", "x"))"""
+        self.assert_success(self.run_script(script), "true\nfalse\nfalse\ntrue\ntrue\ntrue\nfalse\n")
+
+    def test_phase_05_05_array_and_scalar_builtins_use_existing_contracts(self):
+        script = """let values := [10, 20]
+let alias := values
+print(append(alias, values))
+print(values[2] == values)
+print(remove_at(alias, 0))
+print(values[0])
+print(len(values))
+print(len("é😊"))
+print(str(true) + "|" + str(null) + "|" + str(2.0))"""
+        self.assert_success(self.run_script(script), "null\ntrue\n10\n20\n2\n3\ntrue|null|2.0\n")
+
+    def test_phase_05_05_fixed_arities_fail_before_arguments_run(self):
+        for builtin, args in (
+            ("len", ["[]"]), ("append", ["[]", "null"]), ("remove_at", ["[0]", "0"]),
+            ("contains", ['"abc"', '"a"']), ("str", ["null"]),
+        ):
+            for actual in (args[:-1], [*args, 'print("skip")']):
+                with self.subTest(builtin=builtin, actual=actual):
+                    self.assert_error(
+                        self.run_script(f"{builtin}({', '.join(actual)})"), "E_ARITY"
+                    )
+
+    def test_phase_05_05_invalid_types_and_indices(self):
+        for script, code in (
+            ("len(null)", "E_TYPE"), ("append(null, 0)", "E_TYPE"),
+            ("remove_at(null, 0)", "E_TYPE"), ("remove_at([0], true)", "E_TYPE"),
+            ("remove_at([0], 0.0)", "E_TYPE"), ("remove_at([0], -1)", "E_INDEX"),
+            ("remove_at([0], 1)", "E_INDEX"), ('contains([], "")', "E_TYPE"),
+            ('contains("", null)', "E_TYPE"), ("str([])", "E_TYPE"), ("str(record {})", "E_TYPE"),
+        ):
+            with self.subTest(script=script):
+                self.assert_error(self.run_script(script), code)
+
     def test_phase_five_features_are_explicitly_unavailable(self):
         for script in (
             'input("prompt")', 'int("1")', 'float("1")',
-            'is_int("1")', 'is_float("1")', 'contains("", "")', "round(2.5, 0)",
+            'is_int("1")', 'is_float("1")', "round(2.5, 0)",
         ):
             with self.subTest(script=script):
                 self.assert_error(self.run_script(script), "E_UNSUPPORTED")

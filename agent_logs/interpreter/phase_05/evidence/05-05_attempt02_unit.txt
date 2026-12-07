@@ -1,0 +1,13 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_\*.py -k phase_05_05 -v
+test_phase_05_05_array_and_scalar_builtins_use_existing_contracts (test_cli_runtime.CliRuntimeTests.test_phase_05_05_array_and_scalar_builtins_use_existing_contracts) ... ok
+test_phase_05_05_contains_is_literal_case_sensitive_and_accepts_empty (test_cli_runtime.CliRuntimeTests.test_phase_05_05_contains_is_literal_case_sensitive_and_accepts_empty) ... ok
+test_phase_05_05_fixed_arities_fail_before_arguments_run (test_cli_runtime.CliRuntimeTests.test_phase_05_05_fixed_arities_fail_before_arguments_run) ... ok
+test_phase_05_05_invalid_types_and_indices (test_cli_runtime.CliRuntimeTests.test_phase_05_05_invalid_types_and_indices) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.631s
+
+OK
+
+exit_code: 0
