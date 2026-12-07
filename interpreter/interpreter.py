@@ -3,13 +3,13 @@
 名称通过 Environment 查找，Token 提供运算符类别和诊断位置。
 """
 
-from operator import add, floordiv, mod, mul, sub, truediv
+from operator import add, floordiv, ge, gt, le, lt, mod, mul, sub, truediv
 
 from . import ast_nodes as ast
 from .environment import Environment
 from .errors import ErrorCode, WyjError
 from .tokens import Token, TokenKind
-from .values import Value, is_number, type_name, validate_value
+from .values import Value, is_number, require_boolean, type_name, validate_value
 
 
 _ARITHMETIC = {
@@ -22,6 +22,7 @@ _ARITHMETIC = {
 }
 _INTEGER_ONLY = (TokenKind.FLOOR_DIV, TokenKind.PERCENT)
 _DIVISION = (TokenKind.SLASH, *_INTEGER_ONLY)
+_ORDERING = {TokenKind.LT: lt, TokenKind.LE: le, TokenKind.GT: gt, TokenKind.GE: ge}
 
 
 def _arithmetic(operator: Token, left: Value, right: Value) -> Value:
@@ -49,6 +50,33 @@ def _arithmetic(operator: Token, left: Value, right: Value) -> Value:
     return validate_value(result, operator.span)
 
 
+def _equal(left: Value, right: Value) -> bool:
+    """按 §4.1 和 §6 判断相等，复合对象只比较身份，允许有环引用。"""
+    if is_number(left) and is_number(right):
+        return left == right
+    if type(left) is not type(right):
+        return False
+    if type(left) in (list, dict):
+        return left is right
+    return left == right
+
+
+def _compare(operator: Token, left: Value, right: Value) -> bool:
+    """有序比较只接受数值，保留混合比较中的整数精度。"""
+    kind = operator.kind
+    if kind is TokenKind.EQ:
+        return _equal(left, right)
+    if kind is TokenKind.NE:
+        return not _equal(left, right)
+    if not (is_number(left) and is_number(right)):
+        raise WyjError(
+            ErrorCode.TYPE,
+            f"operator {operator.lexeme!r} requires numeric operands",
+            operator.span,
+        )
+    return _ORDERING[kind](left, right)
+
+
 class Interpreter:
     """通过 AST 求值，在运行边界把宿主资源异常映射为 WYJ 诊断。"""
 
@@ -70,8 +98,10 @@ class Interpreter:
                 return env.lookup(name, expr.span)
             case ast.Group(expression=inner):
                 return self._evaluate(inner, env)
-            case ast.Unary(operator=operator, operand=operand) if operator.kind is TokenKind.MINUS:
+            case ast.Unary(operator=operator, operand=operand):
                 value = self._evaluate(operand, env)
+                if operator.kind is TokenKind.NOT:
+                    return not require_boolean(value, operator.span, "'not'")
                 if not is_number(value):
                     raise WyjError(
                         ErrorCode.TYPE, f"unary '-' does not accept {type_name(value)}", operator.span
@@ -95,6 +125,18 @@ class Interpreter:
         return left
 
     def _evaluate_infix(self, expr: ast.Binary, left: Value, env: Environment) -> Value:
-        """左侧已求值，普通二元运算在右侧求值成功后才检查类型。"""
+        """左侧已求值；逻辑运算决定是否需要右侧，普通二元总是求右侧。"""
+        operator = expr.operator
+        kind = operator.kind
+        if kind in (TokenKind.AND, TokenKind.OR):
+            context = repr(operator.lexeme)
+            left_bool = require_boolean(left, operator.span, context)
+            # §6 的逻辑运算在短路时跳过右侧的求值和类型检查。
+            if (kind is TokenKind.AND and not left_bool) or (kind is TokenKind.OR and left_bool):
+                return left_bool
+            right = self._evaluate(expr.right, env)
+            return require_boolean(right, operator.span, context)
         right = self._evaluate(expr.right, env)
-        return _arithmetic(expr.operator, left, right)
+        if kind in (TokenKind.EQ, TokenKind.NE) or kind in _ORDERING:
+            return _compare(operator, left, right)
+        return _arithmetic(operator, left, right)

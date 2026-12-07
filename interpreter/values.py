@@ -37,6 +37,13 @@ def is_number(value: Value) -> TypeGuard[int | float]:
     return type(value) in (int, float)
 
 
+def require_boolean(value: Value, span: SourceSpan, context: str) -> bool:
+    """返回严格的 Boolean；调用者只传入实际求值的操作数。"""
+    if type(value) is not bool:
+        raise WyjError(ErrorCode.TYPE, f"{context} requires Boolean, got {type_name(value)}", span)
+    return value
+
+
 def validate_value(value: Value, span: SourceSpan | None = None) -> Value:
     """验证运行时值及 Float 有限性，返回原值供后续传递。"""
     type_name(value)

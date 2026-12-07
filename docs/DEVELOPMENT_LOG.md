@@ -26,3 +26,4 @@
 - 04-01 建立值模型及运行时诊断分类。 WSL2 专项 6 项、完整回归 112 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-01.md)
 - 04-02 完成变量环境、遮蔽及已有绑定查找。 WSL2 专项 6 项、完整回归 118 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-02.md)
 - 04-03 实现算术 AST 求值、数值边界和位置诊断。 WSL2 专项 10 项、完整回归 128 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-03.md)
+- 04-04 实现比较、严格布尔及短路求值。 WSL2 专项 8 项、完整回归 136 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-04.md)

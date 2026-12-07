@@ -1,0 +1,17 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p 'test_runtime_logic.py' -v
+streams: stdout and stderr merged
+test_array_and_record_equality_uses_identity_even_for_cycles (test_runtime_logic.LogicTests.test_array_and_record_equality_uses_identity_even_for_cycles) ... ok
+test_executed_right_side_propagates_dynamic_error (test_runtime_logic.LogicTests.test_executed_right_side_propagates_dynamic_error) ... ok
+test_explicit_float_tolerance (test_runtime_logic.LogicTests.test_explicit_float_tolerance) ... ok
+test_large_integer_comparison_does_not_round_integer (test_runtime_logic.LogicTests.test_large_integer_comparison_does_not_round_integer) ... ok
+test_require_boolean_on_executed_operands_and_numeric_ordering (test_runtime_logic.LogicTests.test_require_boolean_on_executed_operands_and_numeric_ordering) ... ok
+test_scalar_equality_has_no_implicit_conversion (test_runtime_logic.LogicTests.test_scalar_equality_has_no_implicit_conversion) ... ok
+test_short_circuit_skips_value_and_type_checks (test_runtime_logic.LogicTests.test_short_circuit_skips_value_and_type_checks) ... ok
+test_six_comparisons_return_boolean (test_runtime_logic.LogicTests.test_six_comparisons_return_boolean) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
+exit_code: 0

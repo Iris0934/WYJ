@@ -158,3 +158,4 @@
 | 04-01 | §4、§6.2、§13.2 的七类型、Boolean 分离、有限 Float、循环对象和诊断分类。D01 运算由 04-03 验证。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-01_attempt03_unit.txt) |
 | 04-02 | V01–V03 的环境模块行为。验证当前声明、Null、动态重绑定、已有绑定定位、父环境与局部隔离。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-02_attempt01_unit.txt) |
 | 04-03 | D01、O01–O07、O11、O13–O15。覆盖大整数、值/类型、求值顺序、除零、非有限结果、下溢与带位置的资源诊断。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-03_attempt01_unit.txt) |
+| 04-04 | D03–D04、O08–O11、O13。六种比较、精确大整数/Float 比较、标量规则、循环对象身份、短路及实际求值侧的类型。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-04_attempt01_unit.txt) |
