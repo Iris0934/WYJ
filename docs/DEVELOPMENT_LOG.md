@@ -9,3 +9,4 @@
 - 收尾核对基线之外的 22 个交付文件（含 9 个证据文件）、文档相对链接及三张任务卡的提交。PowerShell 管道首次传入内联核查脚本时，中文状态断言因编码失败。改用 UTF-8 传入后，交付核查、规范原件比较和 `git diff --check` 均通过。Windows 中运行 `python -X utf8 -B -m unittest discover -s tests/development -p 'test_*.py' -v`，退出 0，2 项矩阵测试通过。
 - 02-01 完成源文件规范化、Token 和 Unicode 位置基础。目标 WSL2 基线 2 项、专项 8 项、完整回归 10 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-01.md)
 - 02-02 实现 ASCII 名称、保留字及最长符号匹配。WSL2 专项 5 项、完整回归 15 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-02.md)
+- 02-03 实现十进制数字、指数、点号及资源异常处理。WSL2 专项 6 项、完整回归 21 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-03.md)

@@ -9,7 +9,7 @@
 | 01-03 | 建立规范实现矩阵与开发测试框架 | DONE | [协作摘要](../agent_logs/interpreter/phase_01/task_01-03.md)、[WSL2 回归](../agent_logs/interpreter/phase_01/evidence/01-03_attempt04_wsl_regression.txt) | 语义用例随责任卡实现 |
 | 02-01 | Token 类型、源码位置与扫描基础 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-01.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-01_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-01_attempt01_regression.txt) | 完整逻辑行及 EOF 留 02-05 |
 | 02-02 | 标识符、关键字及运算符识别 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-02.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-02_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-02_attempt01_regression.txt) | — |
-| 02-03 | 整数、浮点数和科学计数法识别 | TODO | — | — |
+| 02-03 | 整数、浮点数和科学计数法识别 | DONE | [协作摘要](../agent_logs/interpreter/phase_02/task_02-03.md)、[专项](../agent_logs/interpreter/phase_02/evidence/02-03_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_02/evidence/02-03_attempt01_regression.txt) | 独立 .5、5. 的语法拒绝留阶段 03 |
 | 02-04 | 字符串及转义字符处理 | TODO | — | — |
 | 02-05 | 注释、括号、逻辑行和 EOF 处理 | TODO | — | — |
 | 02-06 | 词法错误处理与完整回归测试 | TODO | — | — |

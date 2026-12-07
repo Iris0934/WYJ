@@ -14,12 +14,14 @@ class ErrorCode(StrEnum):
     SOURCE = "E_SOURCE"
     LEX = "E_LEX"
     SYNTAX = "E_SYNTAX"
+    RESOURCE = "E_RESOURCE"
 
 
 _CATEGORIES = {
     ErrorCode.SOURCE: "SourceError",
     ErrorCode.LEX: "LexError",
     ErrorCode.SYNTAX: "SyntaxError",
+    ErrorCode.RESOURCE: "ResourceError",
 }
 
 

@@ -3,6 +3,8 @@
 此处维护物理行列和字符游标。源文件 I/O 由 source 模块处理。
 """
 
+from math import isfinite
+
 from .errors import ErrorCode, WyjError
 from .source import SourceText
 from .source_positions import SourcePosition, SourceSpan
@@ -78,7 +80,7 @@ class Lexer:
         self._reset()
 
     def tokenize(self) -> list[Token]:
-        """扫描空白、名称与符号，后续卡将增加字面量和逻辑行。"""
+        """扫描空白、名称、数字与符号，字符串和逻辑行留后续卡。"""
         self._reset()
         tokens = []
         while (char := self._peek()):
@@ -87,6 +89,8 @@ class Lexer:
                 self._advance()
             elif _is_name_start(char):
                 tokens.append(self._scan_name(start))
+            elif _is_digit(char):
+                tokens.append(self._scan_number(start))
             else:
                 tokens.append(self._scan_symbol(start))
         tokens.append(self._token(TokenKind.EOF, self._position()))
@@ -100,6 +104,52 @@ class Lexer:
         name = self._source.text[start.offset:self._offset]
         kind = _KEYWORDS.get(name, TokenKind.IDENT)
         return self._token(kind, start, name if kind is TokenKind.IDENT else None)
+
+    def _scan_number(self, start: SourcePosition) -> Token:
+        """按 §3.2–3.3 消费十进制数字，再按 §4.2 检查转换结果。"""
+        self._scan_digits()
+        floating = False
+        # 只有点后紧跟 ASCII 数字时才消费小数点，确保字段访问保留点号。
+        if self._peek() == "." and _is_digit(self._peek(1)):
+            floating = True
+            self._advance()
+            self._scan_digits()
+        if self._peek() in ("e", "E"):
+            floating = True
+            self._advance()
+            if self._peek() in ("+", "-"):
+                self._advance()
+            if not _is_digit(self._peek()):
+                raise WyjError(
+                    ErrorCode.LEX, "exponent requires a digit", self._span(start)
+                )
+            self._scan_digits()
+        if _is_name_start(self._peek()):
+            self._advance()
+            raise WyjError(ErrorCode.LEX, "invalid numeric suffix", self._span(start))
+
+        lexeme = self._source.text[start.offset:self._offset]
+        if floating:
+            value = float(lexeme)
+            if not isfinite(value):
+                raise WyjError(
+                    ErrorCode.LEX, "non-finite float literal", self._span(start)
+                )
+            return self._token(TokenKind.FLOAT, start, value)
+
+        try:
+            integer = int(lexeme, 10)
+        except ValueError as error:
+            # 拼写已按 ASCII 数字确认，ValueError 表示宿主十进制转换限制。
+            raise WyjError(
+                ErrorCode.RESOURCE, "integer literal exceeds conversion limit", self._span(start)
+            ) from error
+        return self._token(TokenKind.INTEGER, start, integer)
+
+    def _scan_digits(self) -> None:
+        """消费连续的 ASCII 十进制数字。"""
+        while _is_digit(self._peek()):
+            self._advance()
 
     def _scan_symbol(self, start: SourcePosition) -> Token:
         """按 §3.2 先尝试双字符拼写，非法字符以其范围报错。"""
