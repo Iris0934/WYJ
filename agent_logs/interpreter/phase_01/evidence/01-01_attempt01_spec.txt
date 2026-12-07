@@ -1,0 +1,8 @@
+﻿Working directory: D:\GitHub\WYJ
+Command: python - (inline standard-library check of chapters, ID sets, builtin arities, and review entries; stdout/stderr combined)
+Chapters: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
+Matrix IDs: 70 {'L': 10, 'D': 4, 'V': 7, 'O': 15, 'A': 5, 'R': 4, 'C': 7, 'F': 6, 'B': 9, 'E': 3}
+Builtin names and arities: {'print': 1, 'input': 1, 'len': 1, 'append': 2, 'remove_at': 2, 'int': 1, 'float': 1, 'str': 1, 'is_int': 1, 'is_float': 1, 'round': 2, 'contains': 2}
+Recorded design counterexamples: R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11
+Existing development suite: absent; execution deferred to 01-03.
+Exit code: 0

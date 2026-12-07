@@ -1,0 +1,33 @@
+﻿Working directory: D:\GitHub\WYJ; PowerShell; stdout/stderr combined.
+> Get-Location
+D:\GitHub\WYJ
+> python --version
+Python 3.12.7
+Exit code: 0
+> git --version
+git version 2.52.0.windows.1
+Exit code: 0
+> git status --short --branch
+## dev/phase-01-init
+ M docs/IMPLEMENTATION_PLAN.md
+ M docs/TASK_STATUS.md
+?? README.md
+?? agent_logs/interpreter/phase_01/evidence/01-02_attempt01_wsl_import.txt
+?? agent_logs/interpreter/phase_01/task_01-02.md
+?? docs/MODULE_INTERFACES.md
+?? interpreter/
+Exit code: 0
+> git diff --check
+warning: in the working copy of 'docs/IMPLEMENTATION_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TASK_STATUS.md', LF will be replaced by CRLF the next time Git touches it
+Exit code: 0
+> git check-ignore --no-index -v -- prompts/00_总体开发任务.md transcripts/local.md interpreter/__pycache__/sample.cpython-312.pyc .venv/pyvenv.cfg
+.gitignore:4:/prompts/	prompts/00_总体开发任务.md
+.gitignore:5:/transcripts/	transcripts/local.md
+.gitignore:10:__pycache__/	interpreter/__pycache__/sample.cpython-312.pyc
+.gitignore:18:/.venv/	.venv/pyvenv.cfg
+Exit code: 0
+> git check-ignore --no-index -v -- AGENTS.md docs/AGENT_RECORDS.md docs/DEVELOPMENT_LOG.md docs/TASK_STATUS.md README.md interpreter/__init__.py agent_logs/README.md agent_logs/interpreter/phase_01/task_01-02.md agent_logs/interpreter/phase_01/evidence/01-02_attempt01_wsl_import.txt
+Exit code: 1 (1 means no path was ignored)
+Existing development suite: absent; discovery deferred to 01-03.
+Failed checks: 0
