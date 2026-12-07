@@ -1,0 +1,31 @@
+while false do
+    print(missing)
+end
+repeat 0 times do
+    print(missing)
+end
+let n := 2
+fn count() do
+    print("count")
+    return n
+end
+repeat count() times do
+    n := 0
+    let i := 0
+    while i < 5 do
+        i := i+1
+        when i==1 do
+            continue
+        end
+        print(i)
+        break
+    end
+    let seen := i
+end
+print(seen)
+repeat 3 times do
+    n := n+1
+    continue
+    print(missing)
+end
+print(n)

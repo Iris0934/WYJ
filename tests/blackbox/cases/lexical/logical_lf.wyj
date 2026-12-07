@@ -1,0 +1,15 @@
+# 行尾注释
+let letter := record {
+ a: [007,
+ (1 +
+ 2*3),],
+ b: 2.5E-4,
+}
+	let _x1 := 1e3
+let Letter := letter.a[1]
+print(letter.a[0])
+print(Letter)
+print(_x1)
+print(letter.b)
+print(7//3)
+print(7/2)

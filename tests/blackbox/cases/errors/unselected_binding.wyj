@@ -1,0 +1,4 @@
+when false do
+ let hidden := 1
+end
+print(hidden)

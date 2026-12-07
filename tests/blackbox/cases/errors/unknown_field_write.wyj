@@ -1,0 +1,2 @@
+let r := record {}
+r.x := print("skip")

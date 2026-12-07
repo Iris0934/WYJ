@@ -1,0 +1,19 @@
+let empty := record {}
+let a := []
+let alias := a
+print(len(a))
+print(append(a,a))
+print(a[0]==alias)
+print(a==[])
+let r := record {print:[[1,null,],],s:"中",}
+let copy := r
+copy.print[0][1] := true
+print(r.print[0][1])
+print(remove_at(r.print[0],0))
+print(r.print[0][0])
+print(copy==r)
+print(empty==record {})
+copy.s := 2
+print(r.s)
+alias := []
+print(len(a))

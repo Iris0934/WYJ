@@ -1,0 +1,6 @@
+repeat 1 times do
+    f()
+end
+fn f() do
+    continue
+end

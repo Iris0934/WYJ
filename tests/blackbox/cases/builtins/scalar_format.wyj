@@ -1,0 +1,7 @@
+print(print(7))
+print(2.0)
+print(-0.0)
+print(true)
+print(false)
+print("")
+print(str(-7)+"|"+str(2.0)+"|"+str(true)+"|"+str(false)+"|"+str(null)+"|"+str("中"))

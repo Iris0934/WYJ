@@ -1,0 +1,4 @@
+fn f() do
+    fn g() do
+    end
+end

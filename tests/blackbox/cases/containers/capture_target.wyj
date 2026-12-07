@@ -1,0 +1,17 @@
+let a := [10,20]
+let old := a
+let n := 0
+fn index() do
+    n := n+1
+    print("index")
+    return 0
+end
+fn rhs() do
+    a := [42]
+    print("rhs")
+    return 99
+end
+a[index()] := rhs()
+print(n)
+print(old[0])
+print(a[0])
