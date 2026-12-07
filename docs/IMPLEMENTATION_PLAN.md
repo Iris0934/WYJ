@@ -156,3 +156,4 @@
 | 任务卡 | 已实测行为及矩阵编号 | 证据 |
 |---|---|---|
 | 04-01 | §4、§6.2、§13.2 的七类型、Boolean 分离、有限 Float、循环对象和诊断分类。D01 运算由 04-03 验证。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-01_attempt03_unit.txt) |
+| 04-02 | V01–V03 的环境模块行为。验证当前声明、Null、动态重绑定、已有绑定定位、父环境与局部隔离。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-02_attempt01_unit.txt) |

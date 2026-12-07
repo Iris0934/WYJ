@@ -21,7 +21,7 @@
 | 03-06 | 函数定义与控制转移语句解析 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-06.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-06_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-06_attempt01_regression.txt) | 跳转位置及重复形参留 03-07 |
 | 03-07 | 静态检查与 Parser 回归测试 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-07.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-07_attempt02_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-07_attempt03_regression.txt) | 动态行为与 CLI 证据由后续责任卡验证 |
 | 04-01 | 运行时数据表示、类型检查与错误机制 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-01.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-01_attempt03_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-01_attempt03_regression.txt) | 实际运算和脚本执行见 04-03 至 04-07 |
-| 04-02 | 变量环境及名称查找 | TODO | — | — |
+| 04-02 | 变量环境及名称查找 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-02.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-02_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-02_attempt01_regression.txt) | 实际 let 与赋值为 04-06，用户函数作用域为 05-03 |
 | 04-03 | 算术运算与混合数值运算 | TODO | — | — |
 | 04-04 | 比较、逻辑运算及短路求值 | TODO | — | — |
 | 04-05 | 数组与记录结构的创建、读取和共享 | TODO | — | — |

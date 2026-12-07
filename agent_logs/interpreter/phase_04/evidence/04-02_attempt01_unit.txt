@@ -1,0 +1,15 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p 'test_environment.py' -v
+streams: stdout and stderr merged
+test_binding_retains_shared_array (test_environment.EnvironmentTests.test_binding_retains_shared_array) ... ok
+test_defines_null_and_rebinds_with_dynamic_type (test_environment.EnvironmentTests.test_defines_null_and_rebinds_with_dynamic_type) ... ok
+test_reads_global_before_local_binding_and_shadows_it (test_environment.EnvironmentTests.test_reads_global_before_local_binding_and_shadows_it) ... ok
+test_resolves_existing_binding_for_update (test_environment.EnvironmentTests.test_resolves_existing_binding_for_update) ... ok
+test_sibling_and_other_global_are_invisible (test_environment.EnvironmentTests.test_sibling_and_other_global_are_invisible) ... ok
+test_unknown_read_and_resolution_report_name_location (test_environment.EnvironmentTests.test_unknown_read_and_resolution_report_name_location) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+exit_code: 0
