@@ -94,6 +94,14 @@ def _compare(operator: Token, left: Value, right: Value) -> bool:
     return _ORDERING[kind](left, right)
 
 
+class _BreakLoop(Exception):
+    """表示退出最近循环的内部跳转，不是用户诊断。"""
+
+
+class _ContinueLoop(Exception):
+    """表示跳过最近循环当前轮剩余语句的内部跳转。"""
+
+
 class Interpreter:
     """持有调用者提供的 I/O，每次 run 创建独立全局环境。"""
 
@@ -131,10 +139,14 @@ class Interpreter:
                 self._evaluate(call, env)
             case ast.When():
                 self._execute_when(stmt, env)
-            case ast.While() | ast.Repeat():
-                raise WyjError(
-                    ErrorCode.UNSUPPORTED, "control flow is not supported in phase 04", stmt.span
-                )
+            case ast.While():
+                self._execute_while(stmt, env)
+            case ast.Repeat():
+                self._execute_repeat(stmt, env)
+            case ast.Break():
+                raise _BreakLoop()
+            case ast.Continue():
+                raise _ContinueLoop()
             case _:
                 raise TypeError(f"unsupported statement node: {type(stmt).__name__}")
 
@@ -152,6 +164,35 @@ class Interpreter:
                 return
         if stmt.otherwise is not None:
             self._execute_block(stmt.otherwise, env)
+
+    def _execute_while(self, stmt: ast.While, env: Environment) -> None:
+        """每轮之前重新求值和检查 Boolean 条件（§9.2、§9.5）。"""
+        condition = stmt.condition
+        while require_boolean(self._evaluate(condition, env), condition.span, "while condition"):
+            if not self._execute_iteration(stmt.body, env):
+                break
+
+    def _execute_repeat(self, stmt: ast.Repeat, env: Environment) -> None:
+        """进入时固定非负 Integer 次数，循环体沿用当前环境（§9.3）。"""
+        count = self._evaluate(stmt.count, env)
+        if type(count) is not int:
+            raise WyjError(ErrorCode.TYPE, "repeat count requires Integer", stmt.count.span)
+        if count < 0:
+            raise WyjError(ErrorCode.RANGE, "repeat count cannot be negative", stmt.count.span)
+        for _ in range(count):
+            if not self._execute_iteration(stmt.body, env):
+                break
+
+    def _execute_iteration(self, body: ast.Block, env: Environment) -> bool:
+        """只接住本轮循环跳转；True 表示继续循环的下一轮检查。"""
+        try:
+            self._execute_block(body, env)
+        except _BreakLoop:
+            return False
+        except _ContinueLoop:
+            # continue 后 while 重算条件，repeat 则继续消耗下一轮。
+            pass
+        return True
 
     def _capture_target(self, target: ast.AssignmentTarget, env: Environment) -> CapturedTarget:
         """按 §5.4 检查并捕获左值，返回只对该位置写入的函数。"""

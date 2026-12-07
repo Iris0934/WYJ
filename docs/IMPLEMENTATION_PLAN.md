@@ -166,3 +166,4 @@
 ## 阶段 05 的实测证据
 
 - 05-01 按 §9.1 首个匹配后结束分支选择，顺序块沿用环境。CLI 验证嵌套、空块、未执行分支、条件类型及静态错误无输出。 [05-01 协作摘要](../agent_logs/interpreter/phase_05/task_05-01.md)。
+- 05-02 实现 while 条件复查、repeat 进入时固定非负 Integer 次数与最近循环跳转。CLI 验证零次、多次、嵌套、continue 消耗轮次、作用域、非法条件和静态边界。 [05-02 协作摘要](../agent_logs/interpreter/phase_05/task_05-02.md)。

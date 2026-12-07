@@ -199,10 +199,83 @@ end"""
             "E_STATIC",
         )
 
+    def test_phase_05_02_while_rechecks_after_continue_in_current_scope(self):
+        script = """while false do
+    print(missing)
+end
+let i := 0
+while i < 3 do
+    i := i + 1
+    let last := i
+    when i == 2 do
+        continue
+    end
+    print(i)
+end
+print(last)"""
+        self.assert_success(self.run_script(script), "1\n3\n3\n")
+        script = 'let go := true\nwhile go do\n    go := 0\n    continue\nend'
+        self.assert_error(self.run_script(script), "E_TYPE", location=":2:7:")
+
+    def test_phase_05_02_repeat_fixes_count_and_continue_consumes_iteration(self):
+        script = """repeat 0 times do
+    print(missing)
+end
+let n := [3]
+let iterations := 0
+repeat remove_at(n, 0) times do
+    iterations := iterations + 1
+    append(n, 42)
+    let retained := len(n)
+    continue
+    print(missing)
+end
+print(iterations)
+print(retained)"""
+        self.assert_success(self.run_script(script), "3\n3\n")
+        script = "let n := 2\nrepeat n times do\n    n := 0\n    print(7)\nend"
+        self.assert_success(self.run_script(script), "7\n7\n")
+
+    def test_phase_05_02_nested_transfers_reach_only_the_nearest_loop(self):
+        script = """let outer := 0
+while outer < 2 do
+    outer := outer + 1
+    let inner := 0
+    repeat 4 times do
+        inner := inner + 1
+        when inner == 1 do
+            continue
+        end
+        print(outer * 10 + inner)
+        break
+    end
+    let done := false
+    while not done do
+        done := true
+        break
+    end
+    print(done)
+end
+repeat 2 times do
+    while true do
+        break
+    end
+    print("outer")
+end"""
+        self.assert_success(self.run_script(script), "12\ntrue\n22\ntrue\nouter\nouter\n")
+
+    def test_phase_05_02_invalid_count_and_dead_jump_fail_at_correct_stage(self):
+        for value, code in (("-1", "E_RANGE"), ("2.0", "E_TYPE"), ("true", "E_TYPE")):
+            with self.subTest(value=value):
+                self.assert_error(self.run_script(f"repeat {value} times do\nend"), code, location=":1:8:")
+        self.assert_error(
+            self.run_script('print("start")\nwhen false do\n    continue\nend'),
+            "E_STATIC",
+        )
+
     def test_phase_five_features_are_explicitly_unavailable(self):
         for script in (
-            "later()\nfn later() do\nend", "while false do\nend",
-            "repeat 0 times do\nend", 'input("prompt")', 'int("1")', 'float("1")',
+            "later()\nfn later() do\nend", 'input("prompt")', 'int("1")', 'float("1")',
             'is_int("1")', 'is_float("1")', 'contains("", "")', "round(2.5, 0)",
         ):
             with self.subTest(script=script):

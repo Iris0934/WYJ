@@ -28,7 +28,7 @@
 | 04-06 | 赋值目标定位及复合对象修改 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-06.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_regression.txt) | 基础内置源码副作用留 04-07；真实用户函数副作用留 05-04 |
 | 04-07 | 基础输出、CLI 入口与集成验证 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-07.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-07_attempt02_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-07_attempt02_regression.txt) | 用户函数、控制流、剩余内置及完整 CLI 留阶段 05 |
 | 05-01 | 条件分支解释执行 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-01.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-01_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-01_attempt01_regression.txt) | 循环留 05-02，函数留 05-03 和 05-04 |
-| 05-02 | while、repeat 及循环控制 | TODO | — | — |
+| 05-02 | while、repeat 及循环控制 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-02.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-02_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-02_attempt01_regression.txt) | return 跨循环留 05-04 |
 | 05-03 | 函数注册、参数绑定与局部环境 | TODO | — | — |
 | 05-04 | 函数返回、递归与调用边界 | TODO | — | — |
 | 05-05 | 数组及字符串内置函数 | TODO | — | — |
