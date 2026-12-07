@@ -1,0 +1,75 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B - <<'PY'
+import ast
+from hashlib import sha256
+from pathlib import Path
+import re
+from subprocess import check_output
+
+root = Path.cwd()
+directory = Path("agent_logs/interpreter/phase_04")
+stage = Path("docs/RUNTIME_ACCEPTANCE.md")
+matrix = Path("docs/IMPLEMENTATION_PLAN.md").read_text()
+status = Path("docs/TASK_STATUS.md").read_text()
+index = Path("agent_logs/README.md").read_text().split("## 解释器阶段 04", 1)[1]
+
+def git(*args):
+    return check_output(["git", "--no-optional-locks", *args], text=True).strip()
+
+assert git("branch", "--show-current") == "dev/phase-04-runtime"
+assert git("rev-parse", "main") == "6c4f74e62b957d927b2b63633ec4d8ea650d6a35"
+assert len(git("log", "--format=%h", "main..HEAD").splitlines()) == 6
+assert not git("diff", "main", "--", "LANGUAGE.md", "interpreter/lexer.py", "interpreter/parser.py",
+               "interpreter/static_checker.py", "interpreter/ast_nodes.py", "interpreter/source.py")
+assert sha256(Path("LANGUAGE.md").read_bytes()).hexdigest() == "1c4131c58bfd884b69c24594fe48e2109325d2ab4449c8c17538e7b0d656191e"
+print("main, prior phase sources and normative checksum verified")
+
+for card, attempt, unit, total in [
+    ("04-01", "03", 6, 112), ("04-02", "01", 6, 118), ("04-03", "01", 10, 128),
+    ("04-04", "01", 8, 136), ("04-05", "01", 6, 142), ("04-06", "01", 6, 148),
+    ("04-07", "02", 20, 168)
+]:
+    assert (directory / f"task_{card}.md").is_file()
+    assert re.search(rf"^\| {card} \| [^|]+ \| DONE \|", status, re.M), card
+    assert f"| {card} |" in index
+    assert f"| {card} |" in matrix
+    for group, count in (("unit", unit), ("regression", total)):
+        log = (directory / "evidence" / f"{card}_attempt{attempt}_{group}.txt").read_text()
+        assert re.search(rf"^Ran {count} tests", log, re.M), (card, group)
+        assert "\nOK\nexit_code: 0\n" in log, (card, group)
+    print(f"{card}: verified summary, status, specification link, unit={unit}, regression={total}")
+
+language = Path("LANGUAGE.md").read_text(encoding="utf-8")
+source_matrix = language.split("### 16.2 ", 1)[1].split("### 16.3 ", 1)[0]
+identifiers = r"^\| ([A-Z]\d{2}) \|"
+assert re.findall(identifiers, source_matrix, re.M) == re.findall(identifiers, matrix, re.M)
+print("all 70 normative matrix identifiers verified")
+
+for path in (stage, *directory.glob("task_*.md")):
+    for destination in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+        if "://" not in destination:
+            resource = destination.split("#", 1)[0]
+            if resource:
+                assert (path.parent / resource).exists(), (path, resource)
+print("runtime acceptance and task summary links verified")
+
+paths = (Path("main.py"), Path("interpreter/environment.py"), Path("interpreter/errors.py"),
+         Path("interpreter/values.py"), Path("interpreter/interpreter.py"),
+         Path("interpreter/builtin_functions.py"))
+for path in paths:
+    tree = ast.parse(path.read_text(), filename=str(path))
+    assert ast.get_docstring(tree)
+    assert not any(
+        isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+        and node.func.id in {"compile", "eval", "exec"}
+        for node in ast.walk(tree)
+    ), path
+assert (root / "examples/phase_04_basics.wyj").is_file()
+assert not git("diff", "main", "--", "agent_logs/transcripts")
+print("runtime sources and example present; no host code execution or archived-session changes")
+PY
+streams: stdout and stderr merged
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+AssertionError
+exit_code: 1

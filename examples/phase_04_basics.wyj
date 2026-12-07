@@ -1,0 +1,13 @@
+# 展示变量声明、运算、复合值共享与标量输出。
+let subtotal := 1 + 2 * 3
+let student := record {name: "小王", scores: [80, 90]}
+let alias := student.scores
+alias[0] := 85
+append(alias, 95)
+let removed := remove_at(alias, 1)
+let average := (student.scores[0] + student.scores[1]) / len(alias)
+
+print(subtotal)
+print(student.name + " 的平均分：" + str(average))
+print(removed)
+print(false and missing)

@@ -15,7 +15,18 @@ class ErrorCode(StrEnum):
     LEX = "E_LEX"
     SYNTAX = "E_SYNTAX"
     STATIC = "E_STATIC"
+    NAME = "E_NAME"
+    ARITY = "E_ARITY"
+    TYPE = "E_TYPE"
+    INDEX = "E_INDEX"
+    FIELD = "E_FIELD"
+    ZERO = "E_ZERO"
+    CONVERT = "E_CONVERT"
+    RANGE = "E_RANGE"
+    INPUT = "E_INPUT"
+    OUTPUT = "E_OUTPUT"
     RESOURCE = "E_RESOURCE"
+    UNSUPPORTED = "E_UNSUPPORTED"
 
 
 _CATEGORIES = {
@@ -23,7 +34,18 @@ _CATEGORIES = {
     ErrorCode.LEX: "LexError",
     ErrorCode.SYNTAX: "SyntaxError",
     ErrorCode.STATIC: "StaticError",
+    ErrorCode.NAME: "RuntimeError",
+    ErrorCode.ARITY: "RuntimeError",
+    ErrorCode.TYPE: "RuntimeError",
+    ErrorCode.INDEX: "RuntimeError",
+    ErrorCode.FIELD: "RuntimeError",
+    ErrorCode.ZERO: "RuntimeError",
+    ErrorCode.CONVERT: "RuntimeError",
+    ErrorCode.RANGE: "RuntimeError",
+    ErrorCode.INPUT: "RuntimeError",
+    ErrorCode.OUTPUT: "RuntimeError",
     ErrorCode.RESOURCE: "ResourceError",
+    ErrorCode.UNSUPPORTED: "RuntimeError",
 }
 
 

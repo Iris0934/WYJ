@@ -1,0 +1,15 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p 'test_runtime_values.py' -v
+streams: stdout and stderr merged
+test_boolean_is_not_numeric (test_runtime_values.RuntimeValueTests.test_boolean_is_not_numeric) ... ok
+test_cycle_preserves_identity (test_runtime_values.RuntimeValueTests.test_cycle_preserves_identity) ... ok
+test_function_is_not_a_value (test_runtime_values.RuntimeValueTests.test_function_is_not_a_value) ... ok
+test_non_finite_value_has_range_diagnostic (test_runtime_values.RuntimeValueTests.test_non_finite_value_has_range_diagnostic) ... ok
+test_preserves_error_categories (test_runtime_values.RuntimeValueTests.test_preserves_error_categories) ... ok
+test_seven_exact_types (test_runtime_values.RuntimeValueTests.test_seven_exact_types) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+exit_code: 0
