@@ -69,6 +69,8 @@ _STRING_ESCAPES = {
     "\\": "\\",
 }
 
+_BRACKET_PAIRS = {"(": ")", "[": "]", "{": "}"}
+
 
 def _is_name_start(char: str) -> bool:
     """按 §3.1 限制名称首字符，避免宿主 Unicode 字母规则扩大文法。"""
@@ -88,23 +90,71 @@ class Lexer:
         self._reset()
 
     def tokenize(self) -> list[Token]:
-        """扫描空白、字面量、名称及符号，逻辑行留后续卡。"""
+        """生成完整 Token 流，以 EOF 结束，词法或括号错误抛出 WyjError。"""
         self._reset()
-        tokens = []
+        tokens: list[Token] = []
+        brackets: list[Token] = []
         while (char := self._peek()):
-            start = self._position()
             if char in " \t":
                 self._advance()
-            elif char == '"':
-                tokens.append(self._scan_string(start))
+                continue
+            if char == "\n":
+                start = self._position()
+                self._advance()
+                # 按 §2.2 和 §3.3 保留物理位置，只有栈空时产生逻辑边界。
+                if not brackets:
+                    tokens.append(self._token(TokenKind.NEWLINE, start))
+                continue
+            if char == "#":
+                self._skip_comment()
+                continue
+
+            start = self._position()
+            if char == '"':
+                token = self._scan_string(start)
             elif _is_name_start(char):
-                tokens.append(self._scan_name(start))
+                token = self._scan_name(start)
             elif _is_digit(char):
-                tokens.append(self._scan_number(start))
+                token = self._scan_number(start)
             else:
-                tokens.append(self._scan_symbol(start))
-        tokens.append(self._token(TokenKind.EOF, self._position()))
+                token = self._scan_symbol(start)
+                self._track_brackets(token, brackets)
+            tokens.append(token)
+
+        if brackets:
+            opening = brackets[-1]
+            expected = _BRACKET_PAIRS[opening.lexeme]
+            raise WyjError(
+                ErrorCode.SYNTAX,
+                f"unclosed bracket {opening.lexeme!r}; expected {expected!r}",
+                opening.span,
+            )
+        end = self._position()
+        # 非空逻辑行缺少末尾 LF 时才补边界，补出的 Token 不移动源码位置。
+        if tokens and tokens[-1].kind is not TokenKind.NEWLINE:
+            tokens.append(self._token(TokenKind.NEWLINE, end))
+        tokens.append(self._token(TokenKind.EOF, end))
         return tokens
+
+    def _skip_comment(self) -> None:
+        """跳过行注释，保留 LF 供主扫描循环决定是否生成 NEWLINE。"""
+        while self._peek() not in ("", "\n"):
+            self._advance()
+
+    def _track_brackets(self, token: Token, brackets: list[Token]) -> None:
+        """记录开括号并检查类型配对，§3.3 的配对失败归语法错误。"""
+        char = token.lexeme
+        if char in _BRACKET_PAIRS:
+            brackets.append(token)
+        elif char in _BRACKET_PAIRS.values():
+            if not brackets:
+                raise WyjError(ErrorCode.SYNTAX, f"unexpected bracket {char!r}", token.span)
+            expected = _BRACKET_PAIRS[brackets[-1].lexeme]
+            if char != expected:
+                raise WyjError(
+                    ErrorCode.SYNTAX, f"expected {expected!r}, got {char!r}", token.span
+                )
+            brackets.pop()
 
     def _scan_string(self, start: SourcePosition) -> Token:
         """按 §3.2–3.4 保留词素并解码值，双引号内字符独立于外层扫描。"""
