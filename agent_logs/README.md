@@ -11,3 +11,9 @@
 | 01-03 | [矩阵和阶段验收摘要](interpreter/phase_01/task_01-03.md) | [专项复测](interpreter/phase_01/evidence/01-03_attempt03_matrix.txt)、[WSL2 回归](interpreter/phase_01/evidence/01-03_attempt04_wsl_regression.txt)、[阶段验收](interpreter/phase_01/evidence/01-03_attempt05_acceptance.txt) | `b75ee1b` | 已定位，待用户审查归档 |
 
 阶段 01 覆盖 01-01 至 01-03，用户已确认初步人工验收通过。阶段收尾时只核对了当前 Codex 原始会话的本地路径与会话 ID。原件在仓库外，待用户审查归档。可提交副本和脱敏说明在审查完成后登记。
+
+## 解释器阶段 02
+
+| 卡 | 协作摘要 | 测试证据 | 已核对提交 | 原始会话 |
+|---|---|---|---|---|
+| 02-01 | [协作摘要](interpreter/phase_02/task_02-01.md) | [专项](interpreter/phase_02/evidence/02-01_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-01_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_02/task_02-01.md` | 待用户核对归档 |

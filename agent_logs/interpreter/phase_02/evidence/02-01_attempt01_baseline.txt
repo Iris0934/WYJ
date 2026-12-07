@@ -1,0 +1,14 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p 'test_*.py' -v
+test_plan_contains_every_spec_id_once (test_spec_matrix.SpecMatrixTests.test_plan_contains_every_spec_id_once)
+规范和计划中的行必须一一对应，防止遗漏或重复。 ... ok
+test_responsible_tasks_exist_and_match_the_listed_phases (test_spec_matrix.SpecMatrixTests.test_responsible_tasks_exist_and_match_the_listed_phases)
+责任卡须来自任务状态表，并覆盖该行所列阶段。 ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.014s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

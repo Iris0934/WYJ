@@ -7,3 +7,4 @@
 - 01-03 将 70 个编号及复合规则分配到任务卡，建立 [unittest 发现入口与证据约定](../tests/development/README.md)。首次发现 0 项、退出非零。加入矩阵实查后定位并修复 D02 的责任阶段漏记，专项复测及 WSL2 回归均为 2 项通过。按 04-07 校正基础内置范围，05-04 负责实际用户函数副作用验证。[协作摘要](../agent_logs/interpreter/phase_01/task_01-03.md)保留全部尝试。
 - 阶段 01 收尾。用户反馈“阶段一初步人工验收通过”，并确认 `.wyj` 为标准扩展名，现行规范无强制扩展名要求时，CLI 按文件内容分析和执行。复核 §2、§2.3、§13.2，确认决定与现行条款无冲突，更新[规范审查](SPEC_REVIEW.md)、[CLI 接口](MODULE_INTERFACES.md)和[任务状态](TASK_STATUS.md)。收尾基于 `dev/phase-01-init` 的 `b75ee1b`，范围为交付核对和文档记录。通过当前会话 ID 定位 Codex 本地原件，仅核对会话元数据，归档待用户审查。
 - 收尾核对基线之外的 22 个交付文件（含 9 个证据文件）、文档相对链接及三张任务卡的提交。PowerShell 管道首次传入内联核查脚本时，中文状态断言因编码失败。改用 UTF-8 传入后，交付核查、规范原件比较和 `git diff --check` 均通过。Windows 中运行 `python -X utf8 -B -m unittest discover -s tests/development -p 'test_*.py' -v`，退出 0，2 项矩阵测试通过。
+- 02-01 完成源文件规范化、Token 和 Unicode 位置基础。目标 WSL2 基线 2 项、专项 8 项、完整回归 10 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-01.md)
