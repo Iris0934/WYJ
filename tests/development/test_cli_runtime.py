@@ -55,6 +55,15 @@ class CliRuntimeTests(unittest.TestCase):
         if location is not None:
             self.assertIn(location, stderr)
 
+    def assert_diagnostic(self, result, line, column, diagnostic, stdout=""):
+        """逐项验证一条诊断及流边界，路径前缀由临时源文件产生。"""
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(result.stdout, stdout.encode("utf-8"))
+        prefix, marker, actual = result.stderr.decode("utf-8").partition("source with spaces.wyj:")
+        self.assertEqual(marker, "source with spaces.wyj:")
+        self.assertTrue(Path(prefix).is_absolute(), prefix)
+        self.assertEqual(actual, f"{line}:{column}: {diagnostic}\n")
+
     def test_real_example_runs_full_pipeline(self):
         result = self.invoke(str(ROOT / "examples" / "phase_04_basics.wyj"))
         self.assert_success(result, "7\n小王 的平均分：90.0\n90\nfalse\n")
@@ -768,6 +777,115 @@ print(len("é😊"))"""
         self.assert_success(
             self.run_script(script, stdin_data=b"  +3.5  "),
             "Value: null\n[  +3.5  ]\ntrue\n4.0\n-3\n0\n3\n",
+        )
+
+
+    def test_phase_06_03_source_errors_precede_execution(self):
+        for tail, column, message in (
+            (b"\xff", 1, "invalid UTF-8 encoding"),
+            (b"# \x00", 3, "NUL is not allowed"),
+            (b"# \rbroken", 3, "isolated CR is not allowed"),
+        ):
+            with self.subTest(tail=tail):
+                result = self.run_script(b'print("start")\r\n' + tail)
+                self.assert_diagnostic(result, 2, column, f"SourceError [E_SOURCE]: {message}")
+
+    def test_phase_06_03_lexical_and_grammar_errors_precede_execution(self):
+        # 前置 print 让每个独立脚本同时验证前端错误的无输出契约。
+        for tail, line, column, diagnostic in (
+            ("let x := 1e+", 2, 10, "LexError [E_LEX]: exponent requires a digit"),
+            ("let x := 1e9999", 2, 10, "LexError [E_LEX]: non-finite float literal"),
+            ('print("汉\\q")', 2, 9, "LexError [E_LEX]: unknown string escape: 'q'"),
+            ("print(1);", 2, 9, "LexError [E_LEX]: unexpected character ';'"),
+            ("while false do\n", 3, 1, "SyntaxError [E_SYNTAX]: expected 'end', found end of input"),
+            ("print([)]", 2, 8, """SyntaxError [E_SYNTAX]: expected ']', got ')'"""),
+            ("let x := 1 +\n2", 2, 13, "SyntaxError [E_SYNTAX]: expected an expression, found end of line"),
+            (".5", 2, 1, "SyntaxError [E_SYNTAX]: expected a statement, found '.'"),
+            ("5.", 2, 1, "SyntaxError [E_SYNTAX]: expected a statement, found '5'"),
+        ):
+            with self.subTest(tail=tail):
+                self.assert_diagnostic(self.run_script('print("start")\n' + tail), line, column, diagnostic)
+
+    def test_phase_06_03_static_errors_in_unexecuted_code(self):
+        for tail, line, column, message in (
+            ("when false do\n    break\nend", 3, 5, "break outside a loop"),
+            ("fn unused() do\n    continue\nend", 3, 5, "continue outside a loop"),
+            ("repeat 0 times do\n    return\nend", 3, 5, "return outside a function"),
+            ("fn f(print) do\nend", 2, 6, "reserved builtin name 'print'"),
+            ("fn f(a, a) do\nend", 2, 9, "duplicate parameter 'a'"),
+            ("let r := record {a: 1, a: 2}", 2, 24, "duplicate record field 'a'"),
+            ("let print := 1", 2, 5, "reserved builtin name 'print'"),
+        ):
+            with self.subTest(tail=tail):
+                result = self.run_script('print("start")\n' + tail)
+                self.assert_diagnostic(result, line, column, f"StaticError [E_STATIC]: {message}")
+
+    def test_phase_06_03_runtime_diagnostics_preserve_prior_output(self):
+        for tail, line, column, diagnostic in (
+            ("print(missing)", 2, 7, "E_NAME]: undefined variable 'missing'"),
+            ("unknown(print(9))", 2, 1, "E_NAME]: undefined function 'unknown'"),
+            ("print(print(9), 0)", 2, 1, "E_ARITY]: 'print' expects 1 argument(s), got 2"),
+            ("print(true+1)", 2, 11, "E_TYPE]: operator '+' does not accept Boolean and Integer"),
+            ("let a := []\nprint(a[0])", 3, 8, "E_INDEX]: array index out of bounds"),
+            ("let r := record {}\nprint(r.y)", 3, 9, "E_FIELD]: unknown record field 'y'"),
+            ("print(1/0.0)", 2, 8, "E_ZERO]: division by zero"),
+            ('print(int("2.0"))', 2, 7, "E_CONVERT]: invalid integer text"),
+            ("print(1e308 * 10.0)", 2, 13, "E_RANGE]: non-finite float value"),
+            ('input("Name: ")', 2, 1, "E_INPUT]: end of input"),
+        ):
+            with self.subTest(tail=tail):
+                result = self.run_script('print("start")\n' + tail + '\nprint("unreachable")')
+                stdout = "start\nName: " if tail.startswith("input") else "start\n"
+                self.assert_diagnostic(result, line, column, f"RuntimeError [{diagnostic}", stdout)
+
+    def test_phase_06_03_dynamic_errors_in_dead_branches_are_not_reported(self):
+        script = """print("start")
+when false do
+    missing()
+    print(1 / 0)
+    print()
+    print(input("never: "))
+end
+fn unused() do
+    let a := []
+    print(a[10])
+end
+print("done")"""
+        self.assert_success(self.run_script(script), "start\ndone\n")
+
+    def test_phase_06_03_bounded_host_resource_failures(self):
+        recursion = 'print("start")\nfn deep() do\n    return deep()\nend\ndeep()'
+        self.assert_diagnostic(
+            self.run_script(recursion),
+            3, 12, "ResourceError [E_RESOURCE]: expression exceeds host resources", "start\n",
+        )
+        # 只构造 2048 层括号，验证宿主栈诊断并避免进程内无限递归。
+        nesting = 'print("start")\nprint(' + "(" * 2048 + "1" + ")" * 2048 + ")"
+        result = self.run_script(nesting)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, b"")
+        self.assertRegex(
+            result.stderr,
+            rb"\A[^\n]*/source with spaces\.wyj:2:[1-9]\d*: "
+            rb"ResourceError \[E_RESOURCE\]: parser nesting exceeds host recursion limit\n\Z",
+        )
+
+    def test_phase_06_03_buffered_stdout_failure_is_a_wyj_diagnostic(self):
+        # /dev/full 不消耗磁盘空间，每次写入都返回 ENOSPC。
+        device = Path("/dev/full")
+        if not device.is_char_device():
+            self.skipTest("当前系统没有用于受控输出失败的 /dev/full")
+        with TemporaryDirectory() as temp, device.open("wb") as output:
+            script = Path(temp) / "source with spaces.wyj"
+            script.write_text('print("start")\nprint(missing)\n', encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, "-B", str(ROOT / "main.py"), str(script)],
+                cwd=ROOT, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.PIPE, timeout=5,
+            )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(
+            result.stderr.decode("utf-8"),
+            f"{script}:1:1: RuntimeError [E_OUTPUT]: cannot write to stdout\n",
         )
 
 

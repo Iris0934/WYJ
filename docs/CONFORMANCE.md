@@ -74,7 +74,7 @@
 | O04 | §6 5/2 为 2.5，4/2 为 Float 2.0。 | `interpreter._arithmetic` | [`test_division_types_floor_and_remainder_sign`](../tests/development/test_runtime_arithmetic.py) | 通过 |
 | O05 | §6.3 负整除向下取整，余数与除数同号。 | `interpreter._arithmetic` | [`test_division_types_floor_and_remainder_sign`](../tests/development/test_runtime_arithmetic.py) | 通过 |
 | O06 | §6.2 Float 参与 // 或 % 报 E_TYPE。 | `interpreter._arithmetic` | [`test_types_are_checked_before_operating`](../tests/development/test_runtime_arithmetic.py) | 通过 |
-| O07 | §6.4 三种除法/取模的非法零除数报 E_ZERO，普通除法包含浮点负零。 | `interpreter._arithmetic` | [`test_zero_and_overflow_report_operator`](../tests/development/test_runtime_arithmetic.py) | 所列通过，正浮点零待 06-03 |
+| O07 | §6.4 三种除法/取模的非法零除数报 E_ZERO，普通除法包含浮点负零。 | `interpreter._arithmetic` | [`test_zero_and_overflow_report_operator`](../tests/development/test_runtime_arithmetic.py) | 所列通过，正浮点零另见 06-03 |
 | O08 | §6.4 5 与 5.0 相等，大整数的混合等值及有序比较保持精度。 | `interpreter._compare`、`interpreter._equal` | [`test_six_comparisons_return_boolean`](../tests/development/test_runtime_logic.py)、[`test_large_integer_comparison_does_not_round_integer`](../tests/development/test_runtime_logic.py) | 通过 |
 | O09 | §6 六种比较返回 Boolean。比较比 not 紧，and 比 or 紧。 | `parser._comparison`、`parser._not_expr`、`parser._and_expr`、`interpreter._compare` | [`test_six_comparisons_return_boolean`](../tests/development/test_runtime_logic.py)、[`test_not_binds_outside_comparison_and_can_recur`](../tests/development/test_parser_expressions.py)、[`test_and_binds_more_tightly_than_or`](../tests/development/test_parser_expressions.py) | 通过 |
 | O10 | §6 false and 与 true or 各自跳过未定义名称及右侧类型检查。 | `interpreter._evaluate_infix` | [`test_short_circuit_skips_value_and_type_checks`](../tests/development/test_runtime_logic.py)、[`test_phase_05_04_user_function_effects_follow_evaluation_order`](../tests/development/test_cli_runtime.py) | 通过 |
@@ -172,7 +172,7 @@
 |---|---|---|
 | D-06-01 | 失败，待修复 | §11.2、§13.2。WSL2 运行 `python3 -B main.py examples/phase_04_basics.wyj > /dev/full`，脚本输出在 Python 最终刷新时失败，stderr 为宿主异常，退出 120。预期在 WYJ 调用位置给出项目既有 `E_OUTPUT` 并停止。06-03 建立稳定复现断言，06-04 修复。 |
 | G-06-01 | 已验证，06-02 | 补实际 `examples/hello.wyj`，复跑基础算术、共享、控制流、递归、学生示例，并独立检查数值、内置和副作用的组合。 |
-| G-06-02 | 未验证，待 06-03 | 以精确诊断逐个复验源、词法、语法、静态及运行类别，覆盖 EOF、浮点正零、动态死分支、受控宿主资源边界及输出设备失败。 |
+| G-06-02 | 已采证，输出缺陷待 06-04 | 以精确诊断逐个复验源、词法、语法、静态及运行类别，覆盖 EOF、浮点正零、动态死分支、受控宿主资源边界及输出设备失败。 |
 | G-06-03 | 未验证，待 06-06 | 无先前缓存的本地干净 Git 检出复验。 |
 
 [输出失败基线实测](../agent_logs/interpreter/phase_06/evidence/06-01_attempt01_output_probe.txt) · [06-01 摘要及结构核对](../agent_logs/interpreter/phase_06/task_06-01.md)
@@ -188,3 +188,17 @@
 | A04、B01、B02、B04–B09 | `test_phase_06_02_builtin_pipeline_preserves_input_and_types` | 十二个内置经一次真实程序组合调用，确认提示、末尾无 LF 输入、保留空格、转换、舍入、复合更新与标量输出。 |
 
 测试所用 stdout 为独立推导的精确字节。另逐个运行 hello、算术及复合数据示例、递归示例和 §14 学生示例，四个进程均退出 0，stderr 均为空。[专项输出](../agent_logs/interpreter/phase_06/evidence/06-02_attempt01_cli.txt) · [四个示例实际输出](../agent_logs/interpreter/phase_06/evidence/06-02_attempt01_examples.txt)
+
+## 异常程序与诊断复验
+
+| 规则 | 独立 CLI 检查 | 结果 |
+|---|---|---|
+| §2.1、E01 | 非法 UTF-8、NUL、孤立 CR | 退出 1，精确 E_SOURCE 文件及位置，前置 print 零输出。 |
+| L04、L07、L09、E01 | 缺指数数字、非有限字面量、非法转义、分号、括号错配、缺 end 的 EOF、独立 .5/5.、逻辑行截断 | 退出 1，按词法或语法类别在实际位置报错，stdout 为空。 |
+| C06、F05、R04、E03 | 死分支 break、未调用函数 continue、顶层 return、重复字段/参数、保留名 | 精确 E_STATIC，stdout 为空。 |
+| V02、F06、O07、O11、O14、A03、R03、B03、B05、E02 | 名称、元数、类型、越界、未知字段、正浮点零、转换、范围、输入 EOF | 退出 1，错误位置与原因吻合，stdout 精确保留已有输出和提示，后续语句未执行。 |
+| O10、§13.1 | 死分支或未调用函数里的动态错误 | 退出 0，stdout 只有 start 和 done，stderr 为空。 |
+| §10.2、§13.2 | 无限源码递归受宿主栈限制，以及 2,048 层括号的受控解析失败 | 退出 1，E_RESOURCE，诊断位置有效。解析失败先于输出，运行递归失败保留先前输出。 |
+| D-06-01 | 让真实 CLI 的 stdout 指向 WSL2 /dev/full，第一条 print 后故意安排第二条动态错误 | 基线退出 120，先错误执行第二条语句并报告 E_NAME，退出刷新再泄露宿主 OSError。应于首条 print 报 E_OUTPUT 并停止。移交 06-04。 |
+
+[异常专项实测](../agent_logs/interpreter/phase_06/evidence/06-03_attempt01_cli.txt) · [含已登记失败的完整回归](../agent_logs/interpreter/phase_06/evidence/06-03_attempt01_regression.txt)
