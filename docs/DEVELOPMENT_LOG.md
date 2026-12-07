@@ -30,3 +30,4 @@
 - 04-05 完成复合值构造、读取和共享。 WSL2 专项 6 项、完整回归 142 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-05.md)
 - 04-06 完成变量及复合赋值与捕获写入。 WSL2 专项 6 项、完整回归 148 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-06.md)
 - 04-07 接通基础执行、五个内置及 CLI，编写基础运行时验收报告。 WSL2 专项 20 项、完整回归 168 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-07.md)
+- 阶段 04 收尾。用户确认初步人工验收通过，本次基线为 `dev/phase-04-runtime` 的 `fc301ac`。按会话 ID 核对阶段 01–04 的 23 张任务卡提交及阶段四最终回归。原始会话的累计快照逐字节复制至 `agent_logs/transcripts/phase_04.jsonl`，共 2,312 条记录、7,182,615 字节，回读与原件快照范围一致。按用户要求仅本地保存，未经敏感信息审查及脱敏。逐文件检查首次遇到当前 PowerShell 缺少 `GetRelativePath`，改用 Python 枚举路径后，以 `git ls-files`、`git ls-tree` 和 `git check-ignore -v` 核对三个本地归档均已忽略且无跟踪。收尾提交仅包含索引、开发日志和任务状态。[归档索引](../agent_logs/README.md#阶段-04-本地累计会话快照)
