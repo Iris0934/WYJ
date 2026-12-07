@@ -1,0 +1,50 @@
+工作目录 D:\GitHub\WYJ。输入基线摘录；VS Code CLI 输出中的用户目录已脱敏。WSL 提示行在终端显示乱码，保留 Linux 命令正文与真实退出码。没有改动环境。
+
+git status --short --branch 与 git log -5 --oneline --decorate（退出 0）
+## dev/phase-01-init
+d7eab49 (HEAD -> dev/phase-01-init, origin/main, main) docs: establish Codex development and collaboration rules
+1fbe179 chore: configure gitignore
+e8869b8 docs: 完成 WYJ 语言规范
+git rev-parse HEAD（退出 0）
+d7eab49f69e1f56655a495c8c68f50d3c2d89ceb
+
+Get-FileHash -Algorithm SHA256（退出 0，路径相对化）
+LANGUAGE.md 1C4131C58BFD884B69C24594FE48E2109325D2AB4449C8C17538E7B0D656191E
+prompts/00_总体开发任务.md E0515BB0688B6041DE82532C3B28A0F9521D4219C90BA069526645656965CB8D
+prompts/01_规范审查与工程初始化.md D644E27DDE3933018847A714B45E3A6AF42B1A49A625F984BCB1EE8D73B9A036
+prompts/tasks/phase_01_tasks.md AD40630ACE42547A6BC1B85A1A7D59377747758423B3311A7CC5680C265CB872
+
+沙箱内 wsl.exe --list --verbose：Wsl/EnumerateDistros/Service/E_ACCESSDENIED，PowerShell LASTEXITCODE=-1。
+批准后 wsl.exe --list --verbose：退出 0；去除输出中的 UTF-16 NUL 字节后的显示如下。
+  NAME      STATE           VERSION
+* Ubuntu    Running         2
+首次批准后使用 wsl.exe --exec bash -c 批量查询：退出 1；终端可读错误 “Code: -c: line 2: syntax error: unexpected end of file”。
+改用逐项调用 wsl.exe --distribution Ubuntu --cd /mnt/d/GitHub/WYJ --exec：
+/mnt/d/GitHub/WYJ
+pwd exit=0
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+cat /etc/os-release exit=0
+6.18.40.1-microsoft-standard-WSL2
+uname -r exit=0
+Python 3.12.3
+python3 --version exit=0
+git version 2.43.0
+git --version exit=0
+[本机用户目录已脱敏]/Microsoft VS Code/bin/code
+which code exit=0
+
+Windows python --version、git --version（退出 0）
+Python 3.12.7
+git version 2.52.0.windows.1
