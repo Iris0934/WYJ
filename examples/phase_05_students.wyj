@@ -1,0 +1,29 @@
+# LANGUAGE.md §14 的学生成绩统计示例。
+fn calculate_average(scores) do
+    let total := 0
+    let i := 0
+    while i < len(scores) do
+        total := total + scores[i]
+        i := i + 1
+    end
+    return total / len(scores)
+end
+
+let name := input("请输入学生姓名：")
+let student := record {
+    name: name,
+    scores: [80, 90, 100]
+}
+let average := calculate_average(student.scores)
+print("学生姓名：" + student.name)
+print("平均成绩：" + str(average))
+when average >= 90 do
+    print("成绩评价：优秀")
+otherwise when average >= 60 do
+    print("成绩评价：及格")
+otherwise
+    print("成绩评价：不及格")
+end
+repeat 3 times do
+    print("----------------")
+end

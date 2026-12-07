@@ -1,0 +1,19 @@
+cwd: /mnt/d/GitHub/WYJ
+command: git branch --show-current; git rev-parse main; git diff --exit-code against phase baseline for the language and frontend files; git diff --check; git check-ignore -v agent_logs/transcripts/phase_05.jsonl; git ls-files; python3 -B (matrix, status, evidence and dispatch checks)
+dev/phase-05-functions
+0d05276518ee18983fe555dc60c2e8fada8c092e
+warning: in the working copy of 'LANGUAGE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'agent_logs/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DEVELOPMENT_LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/IMPLEMENTATION_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/MODULE_INTERFACES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TASK_STATUS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'interpreter/errors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'interpreter/interpreter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/development/test_cli_runtime.py', LF will be replaced by CRLF the next time Git touches it
+.gitignore:5:transcripts/	agent_logs/transcripts/phase_05.jsonl
+matrix_ids=70; builtin_names=12; card_gates=7; failure_evidence=present
+normative_source_and_frontend=unchanged; local_transcripts=ignored_untracked
+
+exit_code: 0

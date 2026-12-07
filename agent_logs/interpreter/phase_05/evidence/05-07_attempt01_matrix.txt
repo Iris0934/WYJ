@@ -1,0 +1,13 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_spec_matrix.py -v
+test_plan_contains_every_spec_id_once (test_spec_matrix.SpecMatrixTests.test_plan_contains_every_spec_id_once)
+规范和计划中的行必须一一对应，防止遗漏或重复。 ... ok
+test_responsible_tasks_exist_and_match_the_listed_phases (test_spec_matrix.SpecMatrixTests.test_responsible_tasks_exist_and_match_the_listed_phases)
+责任卡须来自任务状态表，并覆盖该行所列阶段。 ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.099s
+
+OK
+
+exit_code: 0

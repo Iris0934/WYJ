@@ -1,0 +1,13 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_\*.py -k phase_05_02 -v
+test_phase_05_02_invalid_count_and_dead_jump_fail_at_correct_stage (test_cli_runtime.CliRuntimeTests.test_phase_05_02_invalid_count_and_dead_jump_fail_at_correct_stage) ... ok
+test_phase_05_02_nested_transfers_reach_only_the_nearest_loop (test_cli_runtime.CliRuntimeTests.test_phase_05_02_nested_transfers_reach_only_the_nearest_loop) ... ok
+test_phase_05_02_repeat_fixes_count_and_continue_consumes_iteration (test_cli_runtime.CliRuntimeTests.test_phase_05_02_repeat_fixes_count_and_continue_consumes_iteration) ... ok
+test_phase_05_02_while_rechecks_after_continue_in_current_scope (test_cli_runtime.CliRuntimeTests.test_phase_05_02_while_rechecks_after_continue_in_current_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.349s
+
+OK
+
+exit_code: 0

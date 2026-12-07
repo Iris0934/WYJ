@@ -162,3 +162,30 @@
 | 04-05 | D04、A01–A03、R01、R03，§6.3 构造与链式求值顺序。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-05_attempt01_unit.txt) |
 | 04-06 | V01–V03、V07、D04、A02–A05、R02–R03。覆盖重复 let、失败不绑定、位置捕获、共享成员写入与重查数组范围。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_unit.txt) |
 | 04-07 | L01–L02、L04、D02、D04、V07、O10、O15、A04–A05、C06、F06、B01、B04、B09、E01–E03。覆盖基础内置、输出格式与流、错误分类、调用和赋值副作用。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-07_attempt02_unit.txt) |
+
+## 阶段 05 的实测证据
+
+- 05-01 按 §9.1 首个匹配后结束分支选择，顺序块沿用环境。CLI 验证嵌套、空块、未执行分支、条件类型及静态错误无输出。 [05-01 协作摘要](../agent_logs/interpreter/phase_05/task_05-01.md)。
+- 05-02 实现 while 条件复查、repeat 进入时固定非负 Integer 次数与最近循环跳转。CLI 验证零次、多次、嵌套、continue 消耗轮次、作用域、非法条件和静态边界。 [05-02 协作摘要](../agent_logs/interpreter/phase_05/task_05-02.md)。
+- 05-03 先注册全体顶层定义、再顺序执行全局语句。运行时分别解析变量和调用，先查名、验元数，再求实参；函数环境的父级直接指向全局。验证前向调用、自然结束、局部遮蔽、全局更新、调用者局部不可见、失败重用与实参顺序。 [05-03 协作摘要](../agent_logs/interpreter/phase_05/task_05-03.md)。
+- 05-04 实现独立 return 信号，由当前调用捕获。验证 120、相互递归、循环内返回、裸 return、局部参数重绑定和复合共享、超深递归 E_RESOURCE。用用户函数关闭 V07、O10、O15、A01、R01、F04、F06 的延期副作用验证；右侧重绑定仍写原容器，缩短后 E_INDEX 并保留输出。 [05-04 协作摘要](../agent_logs/interpreter/phase_05/task_05-04.md)。
+- 05-05 补齐 contains 并复用既有 len、append、remove_at、str。专项覆盖空子串、大小写、Unicode 码点、标量格式、错误元数与类型、数组别名、删除左移、严格下标及循环引用。 [05-05 协作摘要](../agent_logs/interpreter/phase_05/task_05-05.md)。
+- 05-06 完成 input、int、float、is_int、is_float、round，复核 print。验证十二个签名与处理表一致，转换按 Unicode strip 与 ASCII 规则，舍入保留类型，输入提示先刷新，空行、CRLF、无末尾 LF、EOF 及流异常均有实测。 [05-06 协作摘要](../agent_logs/interpreter/phase_05/task_05-06.md)。
+- 05-07 完成全语言 CLI 集成，移除开发期能力诊断。运行 §14 和递归复合示例，核对全链路、静态错误无输出、动态错误保留输出、独立运行和 70 个规范编号。 [05-07 协作摘要](../agent_logs/interpreter/phase_05/task_05-07.md)。
+
+§16.2 各组截至 05-07 的工程状态如下。现有测试随 [204 项完整回归](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_regression.txt)复跑，阶段六统一执行成品的规范一致性复验。
+
+| 编号 | 数量 | 实现与开发验证 |
+|---|---:|---|
+| L01–L10 | 10 | 已实现、通过。Lexer 与逻辑行测试，L04 和小数点边界另有 Parser/CLI 回归。 |
+| D01–D04 | 4 | 已实现、通过。任意精度、标量输出、类型相等规则、复合对象身份和共享。 |
+| V01–V07 | 7 | 已实现、通过。原有绑定与赋值回归，加上分支绑定、函数作用域和真实目标副作用。 |
+| O01–O15 | 15 | 已实现、通过。Parser 优先级、算术、比较及短路，包含用户函数求值顺序。 |
+| A01–A05 | 5 | 已实现、通过。数组构造及读写、严格索引、原地内置操作、不自动增长。 |
+| R01–R04 | 4 | 已实现、通过。记录构造及有序初始化、字段读写、缺失与重复字段诊断。 |
+| C01–C07 | 7 | 已实现、通过。分支选择、while 与 repeat、嵌套跳转、条件类型和静态拒绝。 |
+| F01–F06 | 6 | 已实现、通过。前向调用、递归与返回、复合参数、函数静态约束、动态名称和元数。 |
+| B01–B09 | 9 | 已实现、通过。输入输出、字符串、数值转换识别及舍入，覆盖全部 12 个固定签名。 |
+| E01–E03 | 3 | 已实现、通过。语法静态失败先于脚本 I/O，动态失败保留先前输出，保留名称诊断。 |
+
+[阶段五验收报告](FUNCTIONS_ACCEPTANCE.md) · [矩阵结构实查](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_matrix.txt)

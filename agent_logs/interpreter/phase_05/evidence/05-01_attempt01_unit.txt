@@ -1,0 +1,12 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_\*.py -k phase_05_01 -v
+test_phase_05_01_block_bindings_use_current_environment (test_cli_runtime.CliRuntimeTests.test_phase_05_01_block_bindings_use_current_environment) ... ok
+test_phase_05_01_checks_conditions_and_validates_whole_program (test_cli_runtime.CliRuntimeTests.test_phase_05_01_checks_conditions_and_validates_whole_program) ... ok
+test_phase_05_01_selects_first_match_with_nested_and_empty_blocks (test_cli_runtime.CliRuntimeTests.test_phase_05_01_selects_first_match_with_nested_and_empty_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.762s
+
+OK
+
+exit_code: 0

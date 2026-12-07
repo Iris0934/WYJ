@@ -1,0 +1,16 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_\*.py -k phase_05_04 -v
+test_phase_05_04_assignment_captures_target_before_rhs_rebinding (test_cli_runtime.CliRuntimeTests.test_phase_05_04_assignment_captures_target_before_rhs_rebinding) ... ok
+test_phase_05_04_forward_return_and_direct_and_mutual_recursion (test_cli_runtime.CliRuntimeTests.test_phase_05_04_forward_return_and_direct_and_mutual_recursion) ... ok
+test_phase_05_04_parameter_rebinding_and_object_sharing (test_cli_runtime.CliRuntimeTests.test_phase_05_04_parameter_rebinding_and_object_sharing) ... ok
+test_phase_05_04_recursion_limit_and_function_error_are_diagnostics (test_cli_runtime.CliRuntimeTests.test_phase_05_04_recursion_limit_and_function_error_are_diagnostics) ... ok
+test_phase_05_04_returns_cross_nested_loops_and_stop_one_invocation (test_cli_runtime.CliRuntimeTests.test_phase_05_04_returns_cross_nested_loops_and_stop_one_invocation) ... ok
+test_phase_05_04_shrinking_captured_array_keeps_effects_then_fails (test_cli_runtime.CliRuntimeTests.test_phase_05_04_shrinking_captured_array_keeps_effects_then_fails) ... ok
+test_phase_05_04_user_function_effects_follow_evaluation_order (test_cli_runtime.CliRuntimeTests.test_phase_05_04_user_function_effects_follow_evaluation_order) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.874s
+
+OK
+
+exit_code: 0

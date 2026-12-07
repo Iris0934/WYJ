@@ -1,0 +1,15 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_\*.py -k phase_05_07 -v
+test_phase_05_07_composite_and_recursive_example (test_cli_runtime.CliRuntimeTests.test_phase_05_07_composite_and_recursive_example) ... ok
+test_phase_05_07_language_student_example (test_cli_runtime.CliRuntimeTests.test_phase_05_07_language_student_example) ... ok
+test_phase_05_07_lex_parse_and_static_checks_finish_before_io (test_cli_runtime.CliRuntimeTests.test_phase_05_07_lex_parse_and_static_checks_finish_before_io) ... ok
+test_phase_05_07_repeat_accepts_large_integer_until_break (test_cli_runtime.CliRuntimeTests.test_phase_05_07_repeat_accepts_large_integer_until_break) ... ok
+test_phase_05_07_runtime_error_keeps_input_prompt_and_prior_output (test_cli_runtime.CliRuntimeTests.test_phase_05_07_runtime_error_keeps_input_prompt_and_prior_output) ... ok
+test_phase_05_07_completed_run_does_not_leak_function_table (test_cli_runtime.RuntimeEntryTests.test_phase_05_07_completed_run_does_not_leak_function_table) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.552s
+
+OK
+
+exit_code: 0

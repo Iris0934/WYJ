@@ -27,13 +27,13 @@
 | 04-05 | 数组与记录结构的创建、读取和共享 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-05.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-05_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-05_attempt01_regression.txt) | 复合写入为 04-06，用户函数初始化副作用留 05-04 |
 | 04-06 | 赋值目标定位及复合对象修改 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-06.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_regression.txt) | 基础内置源码副作用留 04-07；真实用户函数副作用留 05-04 |
 | 04-07 | 基础输出、CLI 入口与集成验证 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-07.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-07_attempt02_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-07_attempt02_regression.txt) | 用户函数、控制流、剩余内置及完整 CLI 留阶段 05 |
-| 05-01 | 条件分支解释执行 | TODO | — | — |
-| 05-02 | while、repeat 及循环控制 | TODO | — | — |
-| 05-03 | 函数注册、参数绑定与局部环境 | TODO | — | — |
-| 05-04 | 函数返回、递归与调用边界 | TODO | — | — |
-| 05-05 | 数组及字符串内置函数 | TODO | — | — |
-| 05-06 | 数值转换、舍入和输入输出函数 | TODO | — | — |
-| 05-07 | 完整解释器功能集成与回归测试 | TODO | — | — |
+| 05-01 | 条件分支解释执行 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-01.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-01_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-01_attempt01_regression.txt) | 循环留 05-02，函数留 05-03 和 05-04 |
+| 05-02 | while、repeat 及循环控制 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-02.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-02_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-02_attempt01_regression.txt) | return 跨循环留 05-04 |
+| 05-03 | 函数注册、参数绑定与局部环境 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-03.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_regression.txt) | 显式 return 与递归专项留 05-04 |
+| 05-04 | 函数返回、递归与调用边界 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-04.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_regression.txt) | 阶段一及阶段四延期的用户函数副作用已完成 |
+| 05-05 | 数组及字符串内置函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-05.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_regression.txt) | 输入与数值相关内置留 05-06 |
+| 05-06 | 数值转换、舍入和输入输出函数 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-06.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | 完整 CLI 集成与移除阶段占位留 05-07 |
+| 05-07 | 完整解释器功能集成与回归测试 | DONE | [协作摘要](../agent_logs/interpreter/phase_05/task_05-07.md)、[专项](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_regression.txt) | 工程前置条件具备，等待用户人工验收 |
 | 06-01 | 规范一致性逐项审查 | TODO | — | — |
 | 06-02 | 正常程序与边界行为验证 | TODO | — | — |
 | 06-03 | 异常程序及错误诊断验证 | TODO | — | — |
@@ -53,6 +53,10 @@
 2026-12-07 用户确认阶段 03 初步人工验收通过。已核对 03-01 至 03-07 及此前阶段的会话覆盖，完成累计副本的隐私审查及脱敏，等待用户确认后独立提交。阶段 04 待另行授权。[累计会话副本](../agent_logs/transcripts/phase_03.jsonl) · [归档说明](../agent_logs/README.md#阶段-03-累计会话快照)
 
 2026-12-07 用户确认阶段 04 初步人工验收通过。04-01 至 04-07 的原始会话累计快照已归档至本地 `agent_logs/transcripts/phase_04.jsonl`，未经敏感信息审查及脱敏。归档目录由 Git 忽略。阶段 05 待另行授权。[归档索引](../agent_logs/README.md#阶段-04-本地累计会话快照)
+
+2026-12-07 用户确认阶段 04 正式人工验收通过并已合并 main（本地核对为 `0d05276`），授权连续执行阶段 05。阶段 05 七张卡的专项、完整回归和集成已通过。[阶段五验收报告](FUNCTIONS_ACCEPTANCE.md)
+
+2026-12-07 用户确认阶段 05 初步人工验收通过。已核对 05-01 至 05-07 的会话覆盖，阶段一至五累计快照已归档至本地 `agent_logs/transcripts/phase_05.jsonl`，未经敏感信息审查及脱敏。归档目录由 Git 忽略。阶段 06 待另行授权。[归档索引](../agent_logs/README.md#阶段-05-本地累计会话快照)
 
 - [ ] 阶段 01：规范审查与工程初始化（卡证据及阶段必测项已核对）
 - [ ] 阶段 02：Lexer 词法分析器（卡证据及阶段必测项已核对）

@@ -1,0 +1,23 @@
+# 验证前向调用、递归、记录中的共享数组及字符串和数值内置函数。
+let report := record {title: "WYJ runtime", scores: [0, 1]}
+let text := " +007 "
+when is_int(text) and contains(report.title, "WYJ") do
+    append(report.scores, int(text))
+end
+let dropped := remove_at(report.scores, 0)
+let rounded := round(float("2.5"), 0)
+
+print(report.title)
+print(len(report.scores))
+print(dropped)
+print(report.scores[1])
+print(factorial(5))
+print(is_float("1e9999"))
+print(str(rounded))
+
+fn factorial(n) do
+    when n <= 1 do
+        return 1
+    end
+    return n * factorial(n - 1)
+end

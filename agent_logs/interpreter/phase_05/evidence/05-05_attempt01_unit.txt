@@ -1,0 +1,114 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_\*.py -k phase_05_05 -v
+test_cli_runtime (unittest.loader._FailedTest.test_cli_runtime) ... ERROR
+test_runtime_arithmetic (unittest.loader._FailedTest.test_runtime_arithmetic) ... ERROR
+test_runtime_assignment (unittest.loader._FailedTest.test_runtime_assignment) ... ERROR
+test_runtime_composites (unittest.loader._FailedTest.test_runtime_composites) ... ERROR
+test_runtime_logic (unittest.loader._FailedTest.test_runtime_logic) ... ERROR
+
+======================================================================
+ERROR: test_cli_runtime (unittest.loader._FailedTest.test_cli_runtime)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cli_runtime
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/d/GitHub/WYJ/tests/development/test_cli_runtime.py", line 11, in <module>
+    from interpreter.interpreter import Interpreter
+  File "/mnt/d/GitHub/WYJ/interpreter/interpreter.py", line 12, in <module>
+    from .builtin_functions import BUILTIN_FUNCTIONS
+  File "/mnt/d/GitHub/WYJ/interpreter/builtin_functions.py", line 86
+    BUILTIN_FUNCTIONS: Mapping[str, BuiltinFunction> = MappingProxyType(
+                                                     ^
+SyntaxError: invalid syntax
+
+
+======================================================================
+ERROR: test_runtime_arithmetic (unittest.loader._FailedTest.test_runtime_arithmetic)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_runtime_arithmetic
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/d/GitHub/WYJ/tests/development/test_runtime_arithmetic.py", line 10, in <module>
+    from interpreter.interpreter import Interpreter
+  File "/mnt/d/GitHub/WYJ/interpreter/interpreter.py", line 12, in <module>
+    from .builtin_functions import BUILTIN_FUNCTIONS
+  File "/mnt/d/GitHub/WYJ/interpreter/builtin_functions.py", line 86
+    BUILTIN_FUNCTIONS: Mapping[str, BuiltinFunction> = MappingProxyType(
+                                                     ^
+SyntaxError: invalid syntax
+
+
+======================================================================
+ERROR: test_runtime_assignment (unittest.loader._FailedTest.test_runtime_assignment)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_runtime_assignment
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/d/GitHub/WYJ/tests/development/test_runtime_assignment.py", line 10, in <module>
+    from interpreter.interpreter import Interpreter
+  File "/mnt/d/GitHub/WYJ/interpreter/interpreter.py", line 12, in <module>
+    from .builtin_functions import BUILTIN_FUNCTIONS
+  File "/mnt/d/GitHub/WYJ/interpreter/builtin_functions.py", line 86
+    BUILTIN_FUNCTIONS: Mapping[str, BuiltinFunction> = MappingProxyType(
+                                                     ^
+SyntaxError: invalid syntax
+
+
+======================================================================
+ERROR: test_runtime_composites (unittest.loader._FailedTest.test_runtime_composites)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_runtime_composites
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/d/GitHub/WYJ/tests/development/test_runtime_composites.py", line 8, in <module>
+    from interpreter.interpreter import Interpreter
+  File "/mnt/d/GitHub/WYJ/interpreter/interpreter.py", line 12, in <module>
+    from .builtin_functions import BUILTIN_FUNCTIONS
+  File "/mnt/d/GitHub/WYJ/interpreter/builtin_functions.py", line 86
+    BUILTIN_FUNCTIONS: Mapping[str, BuiltinFunction> = MappingProxyType(
+                                                     ^
+SyntaxError: invalid syntax
+
+
+======================================================================
+ERROR: test_runtime_logic (unittest.loader._FailedTest.test_runtime_logic)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_runtime_logic
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/d/GitHub/WYJ/tests/development/test_runtime_logic.py", line 8, in <module>
+    from interpreter.interpreter import Interpreter
+  File "/mnt/d/GitHub/WYJ/interpreter/interpreter.py", line 12, in <module>
+    from .builtin_functions import BUILTIN_FUNCTIONS
+  File "/mnt/d/GitHub/WYJ/interpreter/builtin_functions.py", line 86
+    BUILTIN_FUNCTIONS: Mapping[str, BuiltinFunction> = MappingProxyType(
+                                                     ^
+SyntaxError: invalid syntax
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+FAILED (errors=5)
+
+exit_code: 1
