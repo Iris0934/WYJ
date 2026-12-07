@@ -4,6 +4,7 @@
 """
 
 from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from operator import add, floordiv, ge, gt, le, lt, mod, mul, sub, truediv
 from typing import TextIO
 
@@ -102,28 +103,43 @@ class _ContinueLoop(Exception):
     """表示跳过最近循环当前轮剩余语句的内部跳转。"""
 
 
+@dataclass(slots=True)
+class _RunContext:
+    """保存一次脚本运行的全局环境与预注册的用户函数。"""
+
+    global_env: Environment
+    functions: dict[str, ast.FunctionDef]
+
+
 class Interpreter:
-    """持有调用者提供的 I/O，每次 run 创建独立全局环境。"""
+    """持有注入的 I/O，每次 run 创建独立的全局环境和函数表。"""
 
     def __init__(self, *, stdin: TextIO, stdout: TextIO) -> None:
         self._stdin = stdin
         self._stdout = stdout
+        self._context: _RunContext | None = None
 
     def run(self, program: ast.Program) -> None:
-        """顺序执行通过静态检查的基础程序；运行错误向 CLI 传播。"""
-        # 阶段五将在执行前注册函数。现阶段对任何顶层函数定义明确
-        # 报告能力边界，包括函数定义在首次调用之后的情况。
-        for item in program.items:
-            if isinstance(item, ast.FunctionDef):
-                raise WyjError(ErrorCode.UNSUPPORTED, "user functions are not supported in phase 04", item.span)
+        """注册已通过静态检查的顶层函数，再按源码顺序执行语句。"""
         env = Environment()
-        for item in program.items:
-            try:
-                self._execute(item, env)
-            except (MemoryError, RecursionError) as error:
-                raise WyjError(
-                    ErrorCode.RESOURCE, "statement exceeds host resources", item.span
-                ) from error
+        functions = {
+            item.name.text: item for item in program.items if isinstance(item, ast.FunctionDef)
+        }
+        previous = self._context
+        self._context = _RunContext(env, functions)
+        try:
+            for item in program.items:
+                if isinstance(item, ast.FunctionDef):
+                    continue
+                try:
+                    self._execute(item, env)
+                except (MemoryError, RecursionError) as error:
+                    raise WyjError(
+                        ErrorCode.RESOURCE, "statement exceeds host resources", item.span
+                    ) from error
+        finally:
+            # 无论成功还是诊断退出，都释放本次运行持有的环境和函数表。
+            self._context = previous
 
     def _execute(self, stmt: ast.Stmt, env: Environment) -> None:
         """执行一条语句，在初始化成功或目标可写后才更新绑定或对象。"""
@@ -147,6 +163,8 @@ class Interpreter:
                 raise _BreakLoop()
             case ast.Continue():
                 raise _ContinueLoop()
+            case ast.Return():
+                raise WyjError(ErrorCode.UNSUPPORTED, "explicit return is pending Task 05-04", stmt.span)
             case _:
                 raise TypeError(f"unsupported statement node: {type(stmt).__name__}")
 
@@ -318,16 +336,25 @@ class Interpreter:
     def _call(
         self, name: str, arguments: Sequence[ast.Expr], env: Environment, span: SourceSpan
     ) -> Value:
-        """按 §10.1 先查名和元数，再从左至右求实参并调用内置函数。"""
+        """按 §10.1 查找函数、检查元数，然后在调用者环境从左到右求实参。"""
         arity = BUILTIN_ARITIES.get(name)
+        context = self._context
+        function = None
         if arity is None:
-            raise WyjError(ErrorCode.NAME, f"undefined function {name!r}", span)
+            function = context.functions.get(name) if context is not None else None
+            if function is None:
+                raise WyjError(ErrorCode.NAME, f"undefined function {name!r}", span)
+            arity = len(function.parameters)
         if len(arguments) != arity:
             raise WyjError(
                 ErrorCode.ARITY,
                 f"{name!r} expects {arity} argument(s), got {len(arguments)}",
                 span,
             )
+        if function is not None:
+            args = [self._evaluate(argument, env) for argument in arguments]
+            return self._call_user(function, args, context.global_env)
+
         handler = BUILTIN_FUNCTIONS.get(name)
         if handler is None:
             raise WyjError(
@@ -335,3 +362,14 @@ class Interpreter:
             )
         args = [self._evaluate(argument, env) for argument in arguments]
         return handler(args, self._stdin, self._stdout, span)
+
+    def _call_user(
+        self, function: ast.FunctionDef, args: Sequence[Value], global_env: Environment
+    ) -> Value:
+        """用全局父环境建立局部绑定，函数自然结束时返回 Null。"""
+        # 局部环境作为参数传递，调用者的环境无需切换或在异常后重建。
+        local = Environment(global_env)
+        for parameter, value in zip(function.parameters, args, strict=True):
+            local.define(parameter.text, value)
+        self._execute_block(function.body, local)
+        return None

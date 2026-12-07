@@ -273,9 +273,71 @@ end"""
             "E_STATIC",
         )
 
+    def test_phase_05_03_forward_registration_and_separate_names(self):
+        script = """let greet := "binding"
+print(greet)
+print(greet("Alice"))
+fn greet(name) do
+    print("Hi " + name)
+end"""
+        self.assert_success(self.run_script(script), "binding\nHi Alice\nnull\n")
+        self.assert_error(
+            self.run_script("read()\nlet n := 1\nfn read() do\n    print(n)\nend"), "E_NAME"
+        )
+
+    def test_phase_05_03_global_parent_and_local_shadowing(self):
+        script = """let count := 1
+fn update() do
+    count := count + 1
+end
+fn shadow() do
+    let count := count + 99
+    update()
+    print(count)
+end
+shadow()
+print(count)"""
+        self.assert_success(self.run_script(script), "100\n2\n")
+        script = """fn caller() do
+    let local := "hidden"
+    callee()
+end
+fn callee() do
+    print(local)
+end
+caller()"""
+        self.assert_error(self.run_script(script), "E_NAME", location=":6:11:")
+
+    def test_phase_05_03_call_checks_names_and_arity_before_side_effects(self):
+        before = """fn f(a, b) do
+    print(a)
+    print(b)
+end
+fn side() do
+    print("argument")
+end
+"""
+        for tail, code in (
+            ("missing(side())", "E_NAME"),
+            ("f(side())", "E_ARITY"),
+            ("f(side(), 1, 2)", "E_ARITY"),
+            ("f(missing, side())", "E_NAME"),
+        ):
+            with self.subTest(tail=tail):
+                self.assert_error(self.run_script(before + tail), code)
+        self.assert_success(
+            self.run_script(before + 'f(print("left"), print("right"))'),
+            "left\nright\nnull\nnull\n",
+        )
+
+    def test_phase_05_03_reached_explicit_return_is_pending(self):
+        script = "fn pending() do\n    return 7\nend\n"
+        self.assert_success(self.run_script(script))
+        self.assert_error(self.run_script(script + "pending()"), "E_UNSUPPORTED", location=":2:5:")
+
     def test_phase_five_features_are_explicitly_unavailable(self):
         for script in (
-            "later()\nfn later() do\nend", 'input("prompt")', 'int("1")', 'float("1")',
+            'input("prompt")', 'int("1")', 'float("1")',
             'is_int("1")', 'is_float("1")', 'contains("", "")', "round(2.5, 0)",
         ):
             with self.subTest(script=script):
@@ -308,6 +370,16 @@ class RuntimeEntryTests(unittest.TestCase):
         with self.assertRaises(WyjError) as error:
             runtime.run(self.parse("print(x)"))
         self.assertIs(error.exception.code, ErrorCode.NAME)
+
+    def test_phase_05_03_failed_run_does_not_leak_function_table_or_bindings(self):
+        runtime = Interpreter(stdin=StringIO(), stdout=StringIO())
+        with self.assertRaises(WyjError) as ctx:
+            runtime.run(self.parse("let secret := 42\nfn fail() do\n    print(absent)\nend\nfail()"))
+        self.assertIs(ctx.exception.code, ErrorCode.NAME)
+        for source in ("fail()", "print(secret)"):
+            with self.subTest(source=source), self.assertRaises(WyjError) as ctx:
+                runtime.run(self.parse(source))
+            self.assertIs(ctx.exception.code, ErrorCode.NAME)
 
     def test_failed_write_maps_to_wyj_output_error(self):
         class BrokenStream(StringIO):

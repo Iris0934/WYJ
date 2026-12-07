@@ -1,0 +1,14 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p test_\*.py -k phase_05_03 -v
+test_phase_05_03_call_checks_names_and_arity_before_side_effects (test_cli_runtime.CliRuntimeTests.test_phase_05_03_call_checks_names_and_arity_before_side_effects) ... ok
+test_phase_05_03_forward_registration_and_separate_names (test_cli_runtime.CliRuntimeTests.test_phase_05_03_forward_registration_and_separate_names) ... ok
+test_phase_05_03_global_parent_and_local_shadowing (test_cli_runtime.CliRuntimeTests.test_phase_05_03_global_parent_and_local_shadowing) ... ok
+test_phase_05_03_reached_explicit_return_is_pending (test_cli_runtime.CliRuntimeTests.test_phase_05_03_reached_explicit_return_is_pending) ... ok
+test_phase_05_03_failed_run_does_not_leak_function_table_or_bindings (test_cli_runtime.RuntimeEntryTests.test_phase_05_03_failed_run_does_not_leak_function_table_or_bindings) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.842s
+
+OK
+
+exit_code: 0
