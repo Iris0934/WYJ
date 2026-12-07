@@ -1,0 +1,15 @@
+cwd: /mnt/d/GitHub/WYJ
+command: python3 -B -m unittest discover -s tests/development -p 'test_runtime_assignment.py' -v
+streams: stdout and stderr merged
+test_bad_target_errors_precede_rhs_and_preserve_container (test_runtime_assignment.AssignmentTests.test_bad_target_errors_precede_rhs_and_preserve_container) ... ok
+test_captures_original_container_and_evaluates_index_once (test_runtime_assignment.AssignmentTests.test_captures_original_container_and_evaluates_index_once) ... ok
+test_current_declaration_and_nearest_binding_assignment (test_runtime_assignment.AssignmentTests.test_current_declaration_and_nearest_binding_assignment) ... ok
+test_declaration_initializes_before_rebinding_and_can_change_type (test_runtime_assignment.AssignmentTests.test_declaration_initializes_before_rebinding_and_can_change_type) ... ok
+test_nested_updates_are_visible_through_shared_aliases (test_runtime_assignment.AssignmentTests.test_nested_updates_are_visible_through_shared_aliases) ... ok
+test_rechecks_original_array_length_and_keeps_rhs_side_effect (test_runtime_assignment.AssignmentTests.test_rechecks_original_array_length_and_keeps_rhs_side_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+exit_code: 0

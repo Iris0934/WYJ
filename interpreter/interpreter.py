@@ -1,10 +1,10 @@
-"""沿 AST 执行 WYJ 表达式，遵循 LANGUAGE.md §4、§6–8 的规则。
+"""沿 AST 执行 WYJ 声明、赋值及表达式，遵循 LANGUAGE.md §4–8。
 
 名称通过 Environment 查找，Token 提供运算符类别和诊断位置。
 """
 
+from collections.abc import Callable, Sequence
 from operator import add, floordiv, ge, gt, le, lt, mod, mul, sub, truediv
-from collections.abc import Sequence
 
 from . import ast_nodes as ast
 from .environment import Environment
@@ -35,6 +35,7 @@ _ORDERING = {TokenKind.LT: lt, TokenKind.LE: le, TokenKind.GT: gt, TokenKind.GE:
 
 type AccessSuffix = ast.IndexAccess | ast.FieldAccess
 type AccessLocation = tuple[list[Value], int] | tuple[dict[str, Value], str]
+type CapturedTarget = Callable[[Value], None]
 
 
 def _arithmetic(operator: Token, left: Value, right: Value) -> Value:
@@ -91,6 +92,40 @@ def _compare(operator: Token, left: Value, right: Value) -> bool:
 
 class Interpreter:
     """通过 AST 求值，在运行边界把宿主资源异常映射为 WYJ 诊断。"""
+
+    def _execute(self, stmt: ast.Stmt, env: Environment) -> None:
+        """执行一条语句，在初始化成功或目标可写后才更新绑定或对象。"""
+        match stmt:
+            case ast.Declaration(name=name, initializer=initializer):
+                # §5.2 规定旧绑定在初始化期间仍可读，失败也保留原绑定。
+                value = self._evaluate(initializer, env)
+                env.define(name.text, value)
+            case ast.Assignment(target=target, value=expr):
+                write = self._capture_target(target, env)
+                write(self._evaluate(expr, env))
+            case _:
+                raise TypeError(f"unsupported statement node: {type(stmt).__name__}")
+
+    def _capture_target(self, target: ast.AssignmentTarget, env: Environment) -> CapturedTarget:
+        """按 §5.4 检查并捕获左值，返回只对该位置写入的函数。"""
+        name = target.name
+        if not target.suffixes:
+            binding_env = env.resolve(name.text, name.span)
+            return lambda value: binding_env.define(name.text, value)
+
+        base = env.lookup(name.text, name.span)
+        parent = self._read_access(base, target.suffixes[:-1], env)
+        last = target.suffixes[-1]
+        container, key = self._access_location(parent, last, env)
+
+        def write(value: Value) -> None:
+            # 右侧可能重绑定名称或缩短数组。只复查原容器的下标，
+            # 不回头读取名称，也不再次执行目标里的下标表达式。
+            if type(container) is list:
+                check_array_index(container, key, last.span)
+            container[key] = value
+
+        return write
 
     def _evaluate(self, expr: ast.Expr, env: Environment) -> Value:
         """在指定环境求值；语言诊断向调用者传播。"""

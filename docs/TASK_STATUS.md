@@ -25,7 +25,7 @@
 | 04-03 | 算术运算与混合数值运算 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-03.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-03_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-03_attempt01_regression.txt) | 实际用户函数副作用留 05-04 |
 | 04-04 | 比较、逻辑运算及短路求值 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-04.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-04_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-04_attempt01_regression.txt) | 含用户函数的短路副作用留 05-04 |
 | 04-05 | 数组与记录结构的创建、读取和共享 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-05.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-05_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-05_attempt01_regression.txt) | 复合写入为 04-06，用户函数初始化副作用留 05-04 |
-| 04-06 | 赋值目标定位及复合对象修改 | TODO | — | — |
+| 04-06 | 赋值目标定位及复合对象修改 | DONE | [协作摘要](../agent_logs/interpreter/phase_04/task_04-06.md)、[专项](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_regression.txt) | 基础内置源码副作用留 04-07；真实用户函数副作用留 05-04 |
 | 04-07 | 基础输出、CLI 入口与集成验证 | TODO | — | — |
 | 05-01 | 条件分支解释执行 | TODO | — | — |
 | 05-02 | while、repeat 及循环控制 | TODO | — | — |

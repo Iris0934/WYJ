@@ -28,3 +28,4 @@
 - 04-03 实现算术 AST 求值、数值边界和位置诊断。 WSL2 专项 10 项、完整回归 128 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-03.md)
 - 04-04 实现比较、严格布尔及短路求值。 WSL2 专项 8 项、完整回归 136 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-04.md)
 - 04-05 完成复合值构造、读取和共享。 WSL2 专项 6 项、完整回归 142 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-05.md)
+- 04-06 完成变量及复合赋值与捕获写入。 WSL2 专项 6 项、完整回归 148 项通过。[协作摘要](../agent_logs/interpreter/phase_04/task_04-06.md)

@@ -160,3 +160,4 @@
 | 04-03 | D01、O01–O07、O11、O13–O15。覆盖大整数、值/类型、求值顺序、除零、非有限结果、下溢与带位置的资源诊断。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-03_attempt01_unit.txt) |
 | 04-04 | D03–D04、O08–O11、O13。六种比较、精确大整数/Float 比较、标量规则、循环对象身份、短路及实际求值侧的类型。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-04_attempt01_unit.txt) |
 | 04-05 | D04、A01–A03、R01、R03，§6.3 构造与链式求值顺序。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-05_attempt01_unit.txt) |
+| 04-06 | V01–V03、V07、D04、A02–A05、R02–R03。覆盖重复 let、失败不绑定、位置捕获、共享成员写入与重查数组范围。 | [专项](../agent_logs/interpreter/phase_04/evidence/04-06_attempt01_unit.txt) |
