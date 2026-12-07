@@ -127,4 +127,10 @@
 
 ## 课程任务二 · 独立黑盒自动测试
 
-WSL2 实测 144 个用例全部通过，覆盖规范 70 个编号与 12 个内置函数。Git 以实际黑盒测试交付提交为准。原始会话仍在 CodexHome，待用户核对本地归档。[协作摘要](blackbox_tests/DEVELOPMENT.md) · [测试证据](blackbox_tests/evidence/attempt01_suite.txt)
+WSL2 实测 144 个用例全部通过，覆盖规范 70 个编号与 12 个内置函数。交付提交为 `052b10743bb38391f8bdf0c9685d8ccd8453d130`。2026-12-08 用户确认初步人工验收通过。[协作摘要](blackbox_tests/DEVELOPMENT.md) · [测试证据](blackbox_tests/evidence/attempt01_suite.txt)
+
+### 独立黑盒测试本地累计会话快照
+
+- 会话 ID 为 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`，与阶段六归档来自同一 CodexHome 原件。快照覆盖解释器六个开发阶段的 36 张任务卡及独立黑盒测试开发过程。按 JSONL 从 1 开始计数，黑盒任务授权在第 3770 条，交付提交核对在第 3956 条，初步人工验收及收尾授权在第 3984 条。
+- [本地累计快照](transcripts/blackbox_tests.jsonl)截至 2026-12-08 01:15:18（UTC+08:00），包含 4,012 条完整记录，共 14,083,070 字节，SHA-256 为 `add4deb6d26957d7a48c6d94c1106cef9ddbe855127fdf12739816ffe6da75f3`。已回读并逐字节核对，前 12,287,961 字节与阶段六快照一致。CodexHome 原件以只读方式打开。
+- 快照仅在本地保存，未经脱敏。`transcripts/` 由 Git 忽略，当前索引及提交树中均无归档文件。

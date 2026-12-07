@@ -73,4 +73,4 @@
 
 ## 独立黑盒测试交付
 
-课程任务二已通过工程验证，等待人工验收。WSL2 实跑 144 个测试用例，全部通过。[使用说明](../tests/blackbox/README.md) · [实际日志](../agent_logs/blackbox_tests/evidence/attempt01_suite.txt)
+课程任务二已通过工程验证及初步人工验收，累计 Codex 会话已在本地归档。WSL2 实跑 144 个测试用例，全部通过。[使用说明](../tests/blackbox/README.md) · [实际日志](../agent_logs/blackbox_tests/evidence/attempt01_suite.txt) · [归档索引](../agent_logs/README.md#独立黑盒测试本地累计会话快照)
