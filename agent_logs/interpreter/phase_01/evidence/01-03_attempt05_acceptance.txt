@@ -1,0 +1,9 @@
+﻿Working directory: D:\GitHub\WYJ
+> python -B - (inline phase acceptance checks, stdout/stderr combined)
+Specification SHA-256 unchanged; 18 chapters, 70 matrix IDs, 12 builtin names/arities.
+Project, design, progress, and record documents and their relative file links are present.
+Local package imports; only its initialization file is present; no CLI yet. User acceptance boxes remain open.
+e59eee1 chore: initialize WYJ interpreter structure
+3198628 docs: review WYJ language reference
+Branch and baseline verified; working diff whitespace check passed; staging follows this check.
+Exit code: 0
