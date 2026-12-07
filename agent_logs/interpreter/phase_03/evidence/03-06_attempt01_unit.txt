@@ -1,0 +1,18 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_parser_functions.py -v
+test_accepts_forward_call_empty_params_and_bare_return (test_parser_functions.FunctionAndJumpTests.test_accepts_forward_call_empty_params_and_bare_return) ... ok
+test_break_continue_and_top_level_return_are_parsed_as_jumps (test_parser_functions.FunctionAndJumpTests.test_break_continue_and_top_level_return_are_parsed_as_jumps) ... ok
+test_empty_body_and_return_inside_nested_loop (test_parser_functions.FunctionAndJumpTests.test_empty_body_and_return_inside_nested_loop) ... ok
+test_multiline_parameters_and_recursive_call (test_parser_functions.FunctionAndJumpTests.test_multiline_parameters_and_recursive_call) ... ok
+test_preserves_repeated_parameters_for_static_check (test_parser_functions.FunctionAndJumpTests.test_preserves_repeated_parameters_for_static_check) ... ok
+test_rejects_arguments_on_jumps_and_invalid_return_expression (test_parser_functions.FunctionAndJumpTests.test_rejects_arguments_on_jumps_and_invalid_return_expression) ... ok
+test_rejects_function_definitions_inside_any_block (test_parser_functions.FunctionAndJumpTests.test_rejects_function_definitions_inside_any_block) ... ok
+test_rejects_trailing_parameter_comma_bad_parameters_and_missing_end (test_parser_functions.FunctionAndJumpTests.test_rejects_trailing_parameter_comma_bad_parameters_and_missing_end) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

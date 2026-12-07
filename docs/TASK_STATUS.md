@@ -18,7 +18,7 @@
 | 03-03 | 数组、记录、下标、成员访问及调用表达式 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-03.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-03_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-03_attempt01_regression.txt) | 重复字段静态拒绝留 03-07 |
 | 03-04 | 变量声明、赋值与调用语句 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-04.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-04_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-04_attempt01_regression.txt) | — |
 | 03-05 | 分支与循环语句解析 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-05.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-05_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-05_attempt01_regression.txt) | 跳转语句由 03-06 接入 |
-| 03-06 | 函数定义与控制转移语句解析 | TODO | — | — |
+| 03-06 | 函数定义与控制转移语句解析 | DONE | [协作摘要](../agent_logs/interpreter/phase_03/task_03-06.md)、[专项](../agent_logs/interpreter/phase_03/evidence/03-06_attempt01_unit.txt)、[回归](../agent_logs/interpreter/phase_03/evidence/03-06_attempt01_regression.txt) | 跳转位置及重复形参留 03-07 |
 | 03-07 | 静态检查与 Parser 回归测试 | TODO | — | — |
 | 04-01 | 运行时数据表示、类型检查与错误机制 | TODO | — | — |
 | 04-02 | 变量环境及名称查找 | TODO | — | — |

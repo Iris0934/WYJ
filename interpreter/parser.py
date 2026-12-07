@@ -46,7 +46,7 @@ class Parser:
         items: list[ast.Stmt | ast.FunctionDef] = []
         self._skip_newlines()
         while self._peek().kind is not TokenKind.EOF:
-            items.append(self._statement())
+            items.append(self._top_item())
             self._finish_line()
         end = self._expect(TokenKind.EOF).span
         return ast.Program(items, span=_cover(start, end))
@@ -71,6 +71,17 @@ class Parser:
         self._expect(TokenKind.NEWLINE, "end of the statement line")
         self._skip_newlines()
 
+    def _top_item(self) -> ast.FunctionDef | ast.Stmt:
+        """仅顶层入口接受 fn，普通语句及块内入口不支持函数定义。"""
+        keyword = self._match(TokenKind.FN)
+        if keyword is None:
+            return self._statement()
+        name = self._read_name("a function name after fn")
+        self._expect(TokenKind.LPAREN, "'(' after the function name")
+        parameters, _ = self._comma_list(self._read_name, TokenKind.RPAREN)
+        body, end = self._closed_block()
+        return ast.FunctionDef(name, parameters, body, span=_cover(keyword.span, end.span))
+
     def _statement(self) -> ast.Stmt:
         """按 §12 选择语句产生式，标识符起始由后继 Token 分流。"""
         if (keyword := self._match(TokenKind.LET)) is not None:
@@ -89,6 +100,12 @@ class Parser:
             self._expect(TokenKind.TIMES, "'times' after the repeat count")
             body, end = self._closed_block()
             return ast.Repeat(count, body, span=_cover(keyword.span, end.span))
+        if (keyword := self._match(TokenKind.RETURN)) is not None:
+            return self._return_statement(keyword)
+        if (keyword := self._match(TokenKind.BREAK)) is not None:
+            return ast.Break(span=keyword.span)
+        if (keyword := self._match(TokenKind.CONTINUE)) is not None:
+            return ast.Continue(span=keyword.span)
 
         name = self._read_name("a statement")
         if self._peek().kind is TokenKind.LPAREN:
@@ -101,6 +118,13 @@ class Parser:
         self._expect(TokenKind.ASSIGN, "':=' after the assignment target")
         value = self._expression()
         return ast.Assignment(target, value, span=_cover(name.span, value.span))
+
+    def _return_statement(self, keyword: Token) -> ast.Return:
+        """逻辑行结束时允许裸 return，合法出现的位置交静态检查。"""
+        if self._peek().kind is TokenKind.NEWLINE:
+            return ast.Return(None, span=keyword.span)
+        value = self._expression()
+        return ast.Return(value, span=_cover(keyword.span, value.span))
 
     def _when(self, keyword: Token) -> ast.When:
         """解析有序分支，otherwise when 与独立 otherwise 共用外层 end。"""

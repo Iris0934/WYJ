@@ -20,3 +20,4 @@
 - 03-03 完成容器、调用表达式与有序访问，区分尾逗号规则。WSL2 专项 8 项、完整回归 66 项通过。[协作摘要](../agent_logs/interpreter/phase_03/task_03-03.md)
 - 03-04 完成基础语句和完整程序的逻辑行检查，关闭 L04、.5 与 5. 的语法延期。WSL2 专项 8 项、完整回归 74 项通过。[协作摘要](../agent_logs/interpreter/phase_03/task_03-04.md)
 - 03-05 实现 when、while、repeat 和块停止符所有权。WSL2 专项 8 项、完整回归 82 项通过。[协作摘要](../agent_logs/interpreter/phase_03/task_03-05.md)
+- 03-06 接通顶层函数与控制转移语法，保留静态上下文检查边界。WSL2 专项 8 项、完整回归 90 项通过。[协作摘要](../agent_logs/interpreter/phase_03/task_03-06.md)
