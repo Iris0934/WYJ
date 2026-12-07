@@ -80,14 +80,19 @@
 
 | 卡 | 协作摘要 | 测试证据 | 已核对提交 | 原始会话 |
 |---|---|---|---|---|---|
-| 05-01 | [协作摘要](interpreter/phase_05/task_05-01.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-01_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-01_attempt01_regression.txt) | `4489961` | 待阶段开发结束后由用户核对 |
-| 05-02 | [协作摘要](interpreter/phase_05/task_05-02.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-02_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-02_attempt01_regression.txt) | `7918609` | 待阶段开发结束后由用户核对 |
-| 05-03 | [协作摘要](interpreter/phase_05/task_05-03.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_regression.txt) | `b8260d8` | 待阶段开发结束后由用户核对 |
-| 05-04 | [协作摘要](interpreter/phase_05/task_05-04.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_regression.txt) | `8a5ba55` | 待阶段开发结束后由用户核对 |
-| 05-05 | [协作摘要](interpreter/phase_05/task_05-05.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_regression.txt) | `e9d8ae7` | 待阶段开发结束后由用户核对 |
-| 05-06 | [协作摘要](interpreter/phase_05/task_05-06.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | `c31fd69` | 待阶段开发结束后由用户核对 |
-| 05-07 | [协作摘要](interpreter/phase_05/task_05-07.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_regression.txt) | 本卡提交后核对 | 待阶段开发结束后由用户核对 |
+| 05-01 | [协作摘要](interpreter/phase_05/task_05-01.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-01_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-01_attempt01_regression.txt) | `4489961` | [仅本地归档](#阶段-05-本地累计会话快照) |
+| 05-02 | [协作摘要](interpreter/phase_05/task_05-02.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-02_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-02_attempt01_regression.txt) | `7918609` | [仅本地归档](#阶段-05-本地累计会话快照) |
+| 05-03 | [协作摘要](interpreter/phase_05/task_05-03.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-03_attempt01_regression.txt) | `b8260d8` | [仅本地归档](#阶段-05-本地累计会话快照) |
+| 05-04 | [协作摘要](interpreter/phase_05/task_05-04.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-04_attempt01_regression.txt) | `8a5ba55` | [仅本地归档](#阶段-05-本地累计会话快照) |
+| 05-05 | [协作摘要](interpreter/phase_05/task_05-05.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-05_attempt02_regression.txt) | `e9d8ae7` | [仅本地归档](#阶段-05-本地累计会话快照) |
+| 05-06 | [协作摘要](interpreter/phase_05/task_05-06.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-06_attempt01_regression.txt) | `c31fd69` | [仅本地归档](#阶段-05-本地累计会话快照) |
+| 05-07 | [协作摘要](interpreter/phase_05/task_05-07.md) | [专项](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_unit.txt), [回归](../agent_logs/interpreter/phase_05/evidence/05-07_attempt01_regression.txt) | `e9f818a` | [仅本地归档](#阶段-05-本地累计会话快照) |
 
 [阶段五验收报告](../docs/FUNCTIONS_ACCEPTANCE.md) · [完整回归](interpreter/phase_05/evidence/05-07_attempt01_regression.txt) · [交付核对](interpreter/phase_05/evidence/05-07_attempt01_delivery.txt)
 
-已在 CodexHome 的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl` 定位会话 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`。该累计会话包含阶段 01–04 及阶段 05 的授权、任务执行和最终回归。阶段五原始会话由用户核对后仅在本地归档。`transcripts/` 由 Git 忽略。上表为协作摘要及测试输出。最后一卡提交哈希在独立提交完成后从分支历史核对。
+### 阶段 05 本地累计会话快照
+
+- 用户确认阶段五初步人工验收通过。会话 ID 为 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`，原件位于 CodexHome 下的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`。
+- 快照覆盖自会话开始至 2026-12-07 23:59:18（UTC+08:00），包含阶段一至五。快照前 7,182,615 字节与阶段四本地累计快照一致。已核对阶段五授权、Task 05-01 至 Task 05-07 的七次提交、204 项最终回归及本次初步人工验收与收尾请求。
+- [本地快照](transcripts/phase_05.jsonl)共 2,945 条完整 JSONL 记录、9,501,230 字节，SHA-256 为 `1b447580ac2e5729ffc9fa32ed77340fa33c2e25db6a415c3864cd3f707490f6`。归档回读与原件对应字节范围一致。按用户要求仅在本地保存，未经敏感信息审查及脱敏。
+- `transcripts/` 由 `.gitignore` 忽略。已核对 Git 索引及提交树，归档目录无跟踪文件。
