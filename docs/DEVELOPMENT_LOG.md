@@ -8,3 +8,4 @@
 - 阶段 01 收尾。用户反馈“阶段一初步人工验收通过”，并确认 `.wyj` 为标准扩展名，现行规范无强制扩展名要求时，CLI 按文件内容分析和执行。复核 §2、§2.3、§13.2，确认决定与现行条款无冲突，更新[规范审查](SPEC_REVIEW.md)、[CLI 接口](MODULE_INTERFACES.md)和[任务状态](TASK_STATUS.md)。收尾基于 `dev/phase-01-init` 的 `b75ee1b`，范围为交付核对和文档记录。通过当前会话 ID 定位 Codex 本地原件，仅核对会话元数据，归档待用户审查。
 - 收尾核对基线之外的 22 个交付文件（含 9 个证据文件）、文档相对链接及三张任务卡的提交。PowerShell 管道首次传入内联核查脚本时，中文状态断言因编码失败。改用 UTF-8 传入后，交付核查、规范原件比较和 `git diff --check` 均通过。Windows 中运行 `python -X utf8 -B -m unittest discover -s tests/development -p 'test_*.py' -v`，退出 0，2 项矩阵测试通过。
 - 02-01 完成源文件规范化、Token 和 Unicode 位置基础。目标 WSL2 基线 2 项、专项 8 项、完整回归 10 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-01.md)
+- 02-02 实现 ASCII 名称、保留字及最长符号匹配。WSL2 专项 5 项、完整回归 15 项通过。[协作摘要](../agent_logs/interpreter/phase_02/task_02-02.md)

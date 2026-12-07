@@ -1,0 +1,15 @@
+WSL 工作目录 /mnt/d/GitHub/WYJ。Linux stdout/stderr 合并。
+命令 python3 -B -m unittest discover -s tests/development -p test_lexer_names.py -v
+test_all_keywords_have_distinct_kinds (test_lexer_names.NameAndSymbolTests.test_all_keywords_have_distinct_kinds) ... ok
+test_names_scan_before_classifying_keywords (test_lexer_names.NameAndSymbolTests.test_names_scan_before_classifying_keywords) ... ok
+test_rejects_undefined_symbols_and_non_ascii_names_or_spacing (test_lexer_names.NameAndSymbolTests.test_rejects_undefined_symbols_and_non_ascii_names_or_spacing) ... ok
+test_remaining_single_character_symbols_are_distinct (test_lexer_names.NameAndSymbolTests.test_remaining_single_character_symbols_are_distinct) ... ok
+test_symbol_scanning_prefers_longest_match (test_lexer_names.NameAndSymbolTests.test_symbol_scanning_prefers_longest_match) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+退出码 0
+WSL 启动器 stderr（单独记录）
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。

@@ -10,7 +10,7 @@ from .source_positions import SourceSpan
 
 
 class TokenKind(Enum):
-    """词法类别，布尔及空值字面量随后按各自的关键字类别表达。"""
+    """区分字面量、名称、保留字、符号与逻辑行边界。"""
 
     IDENT = auto()
     INTEGER = auto()
@@ -18,6 +18,49 @@ class TokenKind(Enum):
     STRING = auto()
     NEWLINE = auto()
     EOF = auto()
+
+    LET = auto()
+    RECORD = auto()
+    TRUE = auto()
+    FALSE = auto()
+    NULL = auto()
+    WHEN = auto()
+    OTHERWISE = auto()
+    DO = auto()
+    END = auto()
+    WHILE = auto()
+    REPEAT = auto()
+    TIMES = auto()
+    BREAK = auto()
+    CONTINUE = auto()
+    FN = auto()
+    RETURN = auto()
+    AND = auto()
+    OR = auto()
+    NOT = auto()
+
+    ASSIGN = auto()
+    EQ = auto()
+    NE = auto()
+    LT = auto()
+    LE = auto()
+    GT = auto()
+    GE = auto()
+    PLUS = auto()
+    MINUS = auto()
+    STAR = auto()
+    SLASH = auto()
+    FLOOR_DIV = auto()
+    PERCENT = auto()
+    LPAREN = auto()
+    RPAREN = auto()
+    LBRACKET = auto()
+    RBRACKET = auto()
+    LBRACE = auto()
+    RBRACE = auto()
+    COMMA = auto()
+    COLON = auto()
+    DOT = auto()
 
 
 @dataclass(frozen=True, slots=True)
