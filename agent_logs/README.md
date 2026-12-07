@@ -18,4 +18,5 @@
 |---|---|---|---|---|
 | 02-01 | [协作摘要](interpreter/phase_02/task_02-01.md) | [专项](interpreter/phase_02/evidence/02-01_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-01_attempt01_regression.txt) | `c4448d5` | 待用户核对归档 |
 | 02-02 | [协作摘要](interpreter/phase_02/task_02-02.md) | [专项](interpreter/phase_02/evidence/02-02_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-02_attempt01_regression.txt) | `b68586a` | 待用户核对归档 |
-| 02-03 | [协作摘要](interpreter/phase_02/task_02-03.md) | [专项](interpreter/phase_02/evidence/02-03_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-03_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_02/task_02-03.md` | 待用户核对归档 |
+| 02-03 | [协作摘要](interpreter/phase_02/task_02-03.md) | [专项](interpreter/phase_02/evidence/02-03_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-03_attempt01_regression.txt) | `a75707a` | 待用户核对归档 |
+| 02-04 | [协作摘要](interpreter/phase_02/task_02-04.md) | [专项](interpreter/phase_02/evidence/02-04_attempt01_unit.txt)、[回归](interpreter/phase_02/evidence/02-04_attempt01_regression.txt) | `git log -1 --oneline -- agent_logs/interpreter/phase_02/task_02-04.md` | 待用户核对归档 |

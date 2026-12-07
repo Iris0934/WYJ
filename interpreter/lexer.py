@@ -61,6 +61,14 @@ _ONE_CHAR_SYMBOLS = {
     ".": TokenKind.DOT,
 }
 
+_STRING_ESCAPES = {
+    "n": "\n",
+    "r": "\r",
+    "t": "\t",
+    '"': '"',
+    "\\": "\\",
+}
+
 
 def _is_name_start(char: str) -> bool:
     """按 §3.1 限制名称首字符，避免宿主 Unicode 字母规则扩大文法。"""
@@ -80,13 +88,15 @@ class Lexer:
         self._reset()
 
     def tokenize(self) -> list[Token]:
-        """扫描空白、名称、数字与符号，字符串和逻辑行留后续卡。"""
+        """扫描空白、字面量、名称及符号，逻辑行留后续卡。"""
         self._reset()
         tokens = []
         while (char := self._peek()):
             start = self._position()
             if char in " \t":
                 self._advance()
+            elif char == '"':
+                tokens.append(self._scan_string(start))
             elif _is_name_start(char):
                 tokens.append(self._scan_name(start))
             elif _is_digit(char):
@@ -95,6 +105,42 @@ class Lexer:
                 tokens.append(self._scan_symbol(start))
         tokens.append(self._token(TokenKind.EOF, self._position()))
         return tokens
+
+    def _scan_string(self, start: SourcePosition) -> Token:
+        """按 §3.2–3.4 保留词素并解码值，双引号内字符独立于外层扫描。"""
+        if self._source.text.startswith('"""', self._offset):
+            for _ in range(3):
+                self._advance()
+            raise WyjError(
+                ErrorCode.LEX, "triple-quoted strings are not supported", self._span(start)
+            )
+        self._advance()
+        parts = []
+        while (char := self._peek()) not in ("", "\n"):
+            if char == '"':
+                self._advance()
+                return self._token(TokenKind.STRING, start, "".join(parts))
+            if char == "\\":
+                parts.append(self._scan_escape(self._position()))
+            else:
+                parts.append(self._advance())
+
+        message = "newline in string literal" if char == "\n" else "unterminated string literal"
+        raise WyjError(ErrorCode.LEX, message, self._span(start))
+
+    def _scan_escape(self, start: SourcePosition) -> str:
+        """只识别 §3.4 的五种转义，错误从反斜杠开始定位。"""
+        self._advance()
+        char = self._peek()
+        if char in ("", "\n"):
+            raise WyjError(ErrorCode.LEX, "incomplete string escape", self._span(start))
+        self._advance()
+        replacement = _STRING_ESCAPES.get(char)
+        if replacement is None:
+            raise WyjError(
+                ErrorCode.LEX, f"unknown string escape: {char!r}", self._span(start)
+            )
+        return replacement
 
     def _scan_name(self, start: SourcePosition) -> Token:
         """读完名称后判断关键字，保留词的前缀可以出现在普通标识符中。"""
