@@ -105,4 +105,11 @@
 | 06-02 | [协作摘要](interpreter/phase_06/task_06-02.md) | [专项](interpreter/phase_06/evidence/06-02_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-02_attempt01_regression.txt) | `b338222` | 待用户核对 |
 | 06-03 | [协作摘要](interpreter/phase_06/task_06-03.md) | [专项](interpreter/phase_06/evidence/06-03_attempt01_cli.txt)、[回归](interpreter/phase_06/evidence/06-03_attempt01_regression.txt) | `3d1ddbd` | 待用户核对 |
 | 06-04 | [协作摘要](interpreter/phase_06/task_06-04.md) | [专项](interpreter/phase_06/evidence/06-04_attempt02_cli.txt)、[回归](interpreter/phase_06/evidence/06-04_attempt02_regression.txt) | `0cdf122` | 待用户核对 |
-| 06-05 | [协作摘要](interpreter/phase_06/task_06-05.md) | [专项](interpreter/phase_06/evidence/06-05_attempt01_review.txt)、[回归](interpreter/phase_06/evidence/06-05_attempt01_regression.txt) | 见该卡提交 | 待用户核对 |
+| 06-05 | [协作摘要](interpreter/phase_06/task_06-05.md) | [专项](interpreter/phase_06/evidence/06-05_attempt01_review.txt)、[回归](interpreter/phase_06/evidence/06-05_attempt01_regression.txt) | `5930ca5` | 待用户核对 |
+| 06-06 | [协作摘要](interpreter/phase_06/task_06-06.md) | [专项](interpreter/phase_06/evidence/06-06_attempt01_clean_checkout.txt)、[回归](interpreter/phase_06/evidence/06-06_attempt01_regression.txt) | 见该卡提交 | 待用户核对 |
+
+### 阶段 06 验收及原始会话
+
+- 本阶段 Codex 会话 ID 为 `01a24f25-6fc5-7e02-af7d-59456c0cd1e4`，原件位于 CodexHome 下的 `sessions/2026/12/07/rollout-2026-12-07T14-16-23-01a24f25-6fc5-7e02-af7d-59456c0cd1e4.jsonl`。已核对阶段五快照与原件前缀一致，并确认本阶段授权和逐卡开发事件。累计会话覆盖阶段 01 至 06，阶段六待用户核对及本地归档。
+- 本机保有阶段 03、04、05 的本地副本。阶段 02 的单独副本按历史记录曾获批提交，目前本机在原归档路径未找到该独立文件。阶段 03 起的累计记录包含此前阶段内容。协作摘要与测试输出保存在各卡目录。
+- `transcripts/` 继续由 Git 忽略。 [最终验收](../docs/CONFORMANCE.md#最终验收) · [阶段六测试证据](interpreter/phase_06/evidence/)

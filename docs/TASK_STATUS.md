@@ -39,7 +39,7 @@
 | 06-03 | 异常程序及错误诊断验证 | DONE | [协作摘要](../agent_logs/interpreter/phase_06/task_06-03.md)、[专项](../agent_logs/interpreter/phase_06/evidence/06-03_attempt01_cli.txt)、[回归](../agent_logs/interpreter/phase_06/evidence/06-03_attempt01_regression.txt) | D-06-01 已稳定复现，移交 06-04 |
 | 06-04 | 跨模块回归测试与缺陷修复 | DONE | [协作摘要](../agent_logs/interpreter/phase_06/task_06-04.md)、[专项](../agent_logs/interpreter/phase_06/evidence/06-04_attempt02_cli.txt)、[回归](../agent_logs/interpreter/phase_06/evidence/06-04_attempt02_regression.txt) | D-06-01 已关闭 |
 | 06-05 | 源码注释与代码可读性审查 | DONE | [协作摘要](../agent_logs/interpreter/phase_06/task_06-05.md)、[专项](../agent_logs/interpreter/phase_06/evidence/06-05_attempt01_review.txt)、[回归](../agent_logs/interpreter/phase_06/evidence/06-05_attempt01_regression.txt) | — |
-| 06-06 | 运行说明、实现文档及最终验收 | TODO | — | — |
+| 06-06 | 运行说明、实现文档及最终验收 | DONE | [协作摘要](../agent_logs/interpreter/phase_06/task_06-06.md)、[专项](../agent_logs/interpreter/phase_06/evidence/06-06_attempt01_clean_checkout.txt)、[回归](../agent_logs/interpreter/phase_06/evidence/06-06_attempt01_regression.txt) | 工程验收通过，等待人工验收 |
 
 ## 证据维护
 每卡的证据列填写实际 `agent_logs/interpreter/phase_XX/task_XX-YY.md` 及测试证据链接（由摘要进一步链接也可）；失败和原始会话缺失如实登记。阶段归档状态与提交哈希在 `agent_logs/README.md` 索引中维护。不得覆盖已有真实进度。
@@ -59,6 +59,8 @@
 2026-12-07 用户确认阶段 05 初步人工验收通过。已核对 05-01 至 05-07 的会话覆盖，阶段一至五累计快照已归档至本地 `agent_logs/transcripts/phase_05.jsonl`，未经敏感信息审查及脱敏。归档目录由 Git 忽略。阶段 06 待另行授权。[归档索引](../agent_logs/README.md#阶段-05-本地累计会话快照)
 
 2026-12-08 用户确认阶段 05 正式人工验收通过，阶段五提交已合并至 `main`（本地核对为 `2b31177`），并明确授权阶段 06 连续执行。
+
+2026-12-08 Codex 完成阶段 06 的工程复验，当前工作区及本地干净检出各通过 216 项开发测试。D-06-01 已修复。正式人工验收、合并及阶段六的累计原始会话本地归档待用户确认。[最终验收](CONFORMANCE.md#最终验收)
 
 - [ ] 阶段 01：规范审查与工程初始化（卡证据及阶段必测项已核对）
 - [ ] 阶段 02：Lexer 词法分析器（卡证据及阶段必测项已核对）

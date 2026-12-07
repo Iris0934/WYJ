@@ -41,3 +41,16 @@ CLI 负责文件、执行生命周期、标准流和退出状态。Lexer 依赖�
 `main.py` 与 `interpreter/*.py` 共 15 个文件，2011 个物理行、1659 个非空行。用 Python AST 识别文档字符串、用 tokenize 识别独立注释行，去掉二者后为 1427 个非空行，统计保留含行尾注释的代码行。排除测试、示例及文档。[行数与依赖实查](../agent_logs/interpreter/phase_06/evidence/06-05_attempt01_review.txt)
 
 现场验收可从 `Lexer.tokenize` 中的逻辑行、`Parser._left_associative` 中的左折叠、`Interpreter._capture_target` 中的原位置写回及 `Interpreter._call` 中的调用顺序入手。四处均保留中文设计说明。
+
+## 现场验收问答
+
+1. **Lexer 为什么要维护括号栈？** `Lexer._track_brackets` 检查最近开始符号的配对类型。`tokenize` 根据栈是否为空决定是否产生逻辑行 Token。这样嵌套数组、记录和圆括号内可以跨行。
+2. **`007`、`1e3` 和 `5.foo` 如何分词？** `Lexer._scan_number` 按十进制读 007，完整消费指数得到 Float。点后为字母时保留点号；Parser 接受字段访问，运行层再检查容器类型。
+3. **为什么 `10-3-2` 得到 5？** `Parser._left_associative` 每次把累积结果作为下一节点的左子树。`Interpreter._evaluate_binary` 用显式栈依次计算长左结合链。
+4. **为什么保留重复字段和参数？** `RecordLiteral.fields` 和 `FunctionDef.parameters` 按源码顺序存列表。 `StaticChecker.check` 能定位重复项。合法字段也能按源码顺序初始化。
+5. **为什么 `false and missing` 合法，死分支里的非法 break 却会报错？** 静态检查涵盖全部语句的结构。名称解析发生在求值期，`_evaluate_infix` 短路后跳过右侧。
+6. **循环内的声明为何在循环后可见？** `Interpreter._execute_block` 传递同一个 Environment，`Environment.define` 写当前环境。循环只改变执行顺序。
+7. **函数能看到调用者局部变量吗？** `_call` 在调用者环境求实参，`_call_user` 创建以全局为父的新局部环境。函数体查找范围为本次调用局部和全局。
+8. **RHS 改变数组变量后赋值写到哪里？** `_capture_target` 先保存原对象和已求出的下标，执行 RHS 后复查原下标，成功才写回原数组。
+9. **return 如何穿过嵌套循环？** `_execute_iteration` 只接收当前循环的 break 和 continue。 `_ReturnFromCall` 携带值穿过循环层，由当前 `_call_user` 接收。
+10. **为什么不会把 true 当成整数，且提示能先于输入显示？** `values.is_number` 精确比较宿主类型。 `builtin_functions._input` 先写提示并刷新，再读取一行。两处分别对应 §4.2 与 §11.2。

@@ -74,7 +74,7 @@
 | O04 | §6 5/2 为 2.5，4/2 为 Float 2.0。 | `interpreter._arithmetic` | [`test_division_types_floor_and_remainder_sign`](../tests/development/test_runtime_arithmetic.py) | 通过 |
 | O05 | §6.3 负整除向下取整，余数与除数同号。 | `interpreter._arithmetic` | [`test_division_types_floor_and_remainder_sign`](../tests/development/test_runtime_arithmetic.py) | 通过 |
 | O06 | §6.2 Float 参与 // 或 % 报 E_TYPE。 | `interpreter._arithmetic` | [`test_types_are_checked_before_operating`](../tests/development/test_runtime_arithmetic.py) | 通过 |
-| O07 | §6.4 三种除法/取模的非法零除数报 E_ZERO，普通除法包含浮点负零。 | `interpreter._arithmetic` | [`test_zero_and_overflow_report_operator`](../tests/development/test_runtime_arithmetic.py) | 所列通过，正浮点零另见 06-03 |
+| O07 | §6.4 三种除法/取模的非法零除数报 E_ZERO，普通除法包含浮点负零。 | `interpreter._arithmetic` | [`test_zero_and_overflow_report_operator`](../tests/development/test_runtime_arithmetic.py) | 通过，正浮点零见 06-03 |
 | O08 | §6.4 5 与 5.0 相等，大整数的混合等值及有序比较保持精度。 | `interpreter._compare`、`interpreter._equal` | [`test_six_comparisons_return_boolean`](../tests/development/test_runtime_logic.py)、[`test_large_integer_comparison_does_not_round_integer`](../tests/development/test_runtime_logic.py) | 通过 |
 | O09 | §6 六种比较返回 Boolean。比较比 not 紧，and 比 or 紧。 | `parser._comparison`、`parser._not_expr`、`parser._and_expr`、`interpreter._compare` | [`test_six_comparisons_return_boolean`](../tests/development/test_runtime_logic.py)、[`test_not_binds_outside_comparison_and_can_recur`](../tests/development/test_parser_expressions.py)、[`test_and_binds_more_tightly_than_or`](../tests/development/test_parser_expressions.py) | 通过 |
 | O10 | §6 false and 与 true or 各自跳过未定义名称及右侧类型检查。 | `interpreter._evaluate_infix` | [`test_short_circuit_skips_value_and_type_checks`](../tests/development/test_runtime_logic.py)、[`test_phase_05_04_user_function_effects_follow_evaluation_order`](../tests/development/test_cli_runtime.py) | 通过 |
@@ -173,7 +173,7 @@
 | D-06-01 | 基线失败，06-04 已修复 | §11.2、§13.2。WSL2 运行 `python3 -B main.py examples/phase_04_basics.wyj > /dev/full`，脚本输出在 Python 最终刷新时失败，stderr 为宿主异常，退出 120。预期在 WYJ 调用位置给出项目既有 `E_OUTPUT` 并停止。06-03 建立稳定复现断言，06-04 修复。 |
 | G-06-01 | 已验证，06-02 | 补实际 `examples/hello.wyj`，复跑基础算术、共享、控制流、递归、学生示例，并独立检查数值、内置和副作用的组合。 |
 | G-06-02 | 已验证，输出缺陷经 06-04 修复 | 以精确诊断逐个复验源、词法、语法、静态及运行类别，覆盖 EOF、浮点正零、动态死分支、受控宿主资源边界及输出设备失败。 |
-| G-06-03 | 未验证，待 06-06 | 无先前缓存的本地干净 Git 检出复验。 |
+| G-06-03 | 已通过，06-06 | 无先前缓存的本地干净 Git 检出复验。 |
 
 [输出失败基线实测](../agent_logs/interpreter/phase_06/evidence/06-01_attempt01_output_probe.txt) · [06-01 摘要及结构核对](../agent_logs/interpreter/phase_06/task_06-01.md)
 
@@ -208,3 +208,20 @@
 D-06-01 由 `main.py` 的真实进程入口启用 stdout 行缓冲，`print` 的 LF 在当前调用内刷新，读前提示继续显式刷新。原有输出错误映射在调用处产生 `E_OUTPUT`。终止脚本后丢弃失败进程 stdout 的待刷新缓冲，避免 Python 关闭时再次报宿主异常。
 
 同一测试在基线退出 120，修复后仅报告首条调用的 `E_OUTPUT` 并退出 1。原有基础示例重定向至 /dev/full 时，实测 `examples/phase_04_basics.wyj:10:1: RuntimeError [E_OUTPUT]: cannot write to stdout`。四个正例全部通过，正例及错误专项 12 项、完整回归 216 项均通过，0 失败、0 跳过。[修复前复现](../agent_logs/interpreter/phase_06/evidence/06-04_attempt01_reproduce.txt) · [专项复测](../agent_logs/interpreter/phase_06/evidence/06-04_attempt02_cli.txt) · [实际输出错误复测](../agent_logs/interpreter/phase_06/evidence/06-04_attempt03_output_probe.txt) · [完整回归](../agent_logs/interpreter/phase_06/evidence/06-04_attempt02_regression.txt)
+
+## 最终验收
+
+在 WSL2 Ubuntu 24.04.1 LTS、Python 3.12.3 中，以本地 `git clone --no-local --single-branch` 检出候选 `5930ca55d0051b797793f84976a6c1bce6d7d991`。检出时工作区干净，无 Python 字节码、构建缓存、忽略的提示词目录或原始会话副本。交付卡仅修改文档及真实证据，解释器、规范、示例和开发测试均与候选一致。
+
+| 验收范围 | 实测结果 |
+|---|---|
+| §16.2 的 70 个编号 | 全部有实际源码及测试对应，复合规则按上表核对，正浮点零由 06-03 补验。 |
+| §11 的 12 个内置 | 全部经正常、边界及非法调用验证，固定元数用例均通过。 |
+| 干净检出与当前工作区完整回归 | 两处各运行 216 项，216 项通过、0 失败、0 跳过。 |
+| 规范示例 | 从 LANGUAGE.md 提取 32 段可执行原文，其中 30 段合法、2 段预期失败。另执行 §12.2 的 7 组正反例，共 14 个 CLI 程序，全部符合预期。 |
+| 仓库示例 | hello、基础示例、递归复合示例及学生示例共 4 个，stderr 为空，退出 0。 |
+| D-06-01 | 输出设备失败的回归用例通过，原始失败与定位证据保留。 |
+
+受控资源测试覆盖实际解析栈、递归调用栈和整数文本转换上限。内存错误在模块级通过故障注入验证，耗尽系统物理内存未作实测。保留 Python 3.12 默认的 4300 位十进制转换上限，深层语法与调用受宿主栈限制。当前开发验证范围内无已知未解决的必需功能问题。阶段六正式人工验收由用户确认。
+
+[干净检出、原文与示例实测](../agent_logs/interpreter/phase_06/evidence/06-06_attempt01_clean_checkout.txt) · [工作区完整回归](../agent_logs/interpreter/phase_06/evidence/06-06_attempt01_regression.txt) · [36 卡及交付核对](../agent_logs/interpreter/phase_06/evidence/06-06_attempt01_delivery.txt)
