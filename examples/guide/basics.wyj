@@ -1,0 +1,17 @@
+# 基础语法、运算、分支和函数
+fn square(n) do
+    return n * n
+end
+let value := 5
+print(square(value))
+print(5 / 2)
+print(-7 // 3)
+print(true == 1)
+when value >= 5 do
+    print("通过")
+otherwise
+    print("未通过")
+end
+repeat 2 times do
+    print("WYJ")
+end

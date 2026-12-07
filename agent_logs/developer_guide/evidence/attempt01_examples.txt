@@ -1,0 +1,57 @@
+cwd=/mnt/d/GitHub/WYJ
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+kernel=6.18.40.1-microsoft-standard-WSL2
+python=3.12.3
+
+[basics] PASS
+command: python3 -B main.py examples/guide/basics.wyj
+stdin: ''
+expected stdout: '25\n2.5\n-3\nfalse\n通过\nWYJ\nWYJ\n'
+expected stderr: ''
+expected exit: 0
+actual stdout: '25\n2.5\n-3\nfalse\n通过\nWYJ\nWYJ\n'
+actual stderr: ''
+actual exit: 0
+
+[array_tasks] PASS
+command: python3 -B main.py examples/guide/array_tasks.wyj
+stdin: ''
+expected stdout: '2\n1\n复习\n1\ntrue\n'
+expected stderr: ''
+expected exit: 0
+actual stdout: '2\n1\n复习\n1\ntrue\n'
+actual stderr: ''
+actual exit: 0
+
+[student_normal] PASS
+command: python3 -B main.py examples/guide/student_summary.wyj
+stdin: 'Alice\n80\n90\n100\n'
+expected stdout: '姓名：成绩：成绩：成绩：姓名：Alice\n有效成绩数：3\n平均成绩：90.0\n优秀\n'
+expected stderr: ''
+expected exit: 0
+actual stdout: '姓名：成绩：成绩：成绩：姓名：Alice\n有效成绩数：3\n平均成绩：90.0\n优秀\n'
+actual stderr: ''
+actual exit: 0
+
+[student_invalid] PASS
+command: python3 -B main.py examples/guide/student_summary.wyj
+stdin: 'Bob\nabc\n101\n60\n'
+expected stdout: '姓名：成绩：成绩无效\n成绩：成绩超出范围\n成绩：姓名：Bob\n有效成绩数：1\n平均成绩：60.0\n及格\n'
+expected stderr: ''
+expected exit: 0
+actual stdout: '姓名：成绩：成绩无效\n成绩：成绩超出范围\n成绩：姓名：Bob\n有效成绩数：1\n平均成绩：60.0\n及格\n'
+actual stderr: ''
+actual exit: 0
+
+[student_no_valid] PASS
+command: python3 -B main.py examples/guide/student_summary.wyj
+stdin: 'Chen\n\n-1\n1e9999\n'
+expected stdout: '姓名：成绩：成绩无效\n成绩：成绩超出范围\n成绩：成绩无效\n姓名：Chen\n有效成绩数：0\n暂无有效成绩\n'
+expected stderr: ''
+expected exit: 0
+actual stdout: '姓名：成绩：成绩无效\n成绩：成绩超出范围\n成绩：成绩无效\n姓名：Chen\n有效成绩数：0\n暂无有效成绩\n'
+actual stderr: ''
+actual exit: 0
+
+total=5 passed=5 failed=0
+verifier_exit=0

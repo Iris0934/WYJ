@@ -1,0 +1,42 @@
+fn average(scores) do
+    let i := 0
+    let total := 0
+    when len(scores) == 0 do
+        return null
+    end
+    while i < len(scores) do
+        total := total + scores[i]
+        i := i + 1
+    end
+    return total / len(scores)
+end
+
+let student := record {name: input("姓名："), scores: []}
+repeat 3 times do
+    let text := input("成绩：")
+    when is_float(text) do
+        let score := float(text)
+        when score >= 0 and score <= 100 do
+            append(student.scores, score)
+        otherwise
+            print("成绩超出范围")
+        end
+    otherwise
+        print("成绩无效")
+    end
+end
+let result := average(student.scores)
+print("姓名：" + student.name)
+print("有效成绩数：" + str(len(student.scores)))
+when result == null do
+    print("暂无有效成绩")
+otherwise
+    print("平均成绩：" + str(round(result, 2)))
+    when result >= 90 do
+        print("优秀")
+    otherwise when result >= 60 do
+        print("及格")
+    otherwise
+        print("不及格")
+    end
+end

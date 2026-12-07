@@ -74,3 +74,7 @@
 ## 独立黑盒测试交付
 
 课程任务二已通过工程验证及初步人工验收，累计 Codex 会话已在本地归档。WSL2 实跑 144 个测试用例，全部通过。[使用说明](../tests/blackbox/README.md) · [实际日志](../agent_logs/blackbox_tests/evidence/attempt01_suite.txt) · [归档索引](../agent_logs/README.md#独立黑盒测试本地累计会话快照)
+
+## 人类编程指南与 Agent Skill 交付
+
+课程任务四的专项工程验收已通过，待人工确认。Skill 元数据校验通过，三个教学示例在 WSL2 中的 5 项 CLI 检查全部通过。原始会话快照已在本地保存。[指南](PROGRAMMING_GUIDE.md) · [协作摘要](../agent_logs/developer_guide/DEVELOPMENT.md) · [测试证据](../agent_logs/developer_guide/evidence/attempt01_examples.txt)
