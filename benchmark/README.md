@@ -51,3 +51,5 @@ printf '100000\n' | /usr/bin/time -p python3 -B benchmark/python/b01_integer.py
 - 正式测量前宜提交已经验证的基准源码，使环境记录中的 Git HEAD 能标识实际基准版本。正式结果与最终报告另行提交。
 - `PERFORMANCE_REPORT.md` 报告目标 WSL2 环境的实际实验。quick 和 standard 的结果单独保留。
 - 初始素材来自 ChatGPT 提供的套件，原说明仅报告 Python 端验证。目标机的双语言验证见本仓库的结果目录。
+
+[实测报告](PERFORMANCE_REPORT.md) · [现场验收指南](DEFENSE_GUIDE.md) · [完整实验数据](results/full_20261208T022918_807518Z/SUMMARY.md)

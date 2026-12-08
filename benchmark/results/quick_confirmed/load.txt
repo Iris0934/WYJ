@@ -1,0 +1,84 @@
+2026-12-08T02:28:08.991078+00:00 before b01_integer n=10000
+0.15 0.03 0.01 1/269 442
+COMMAND         %CPU STAT
+python3          4.9 S+
+systemd          3.7 Ss
+systemd          1.2 Ss
+systemd-journal  1.0 S<s
+systemd-resolve  0.9 Ss
+systemd-udevd    0.8 Ss
+unattended-upgr  0.7 Ssl
+systemd-timesyn  0.5 Ssl
+
+2026-12-08T02:28:09.485750+00:00 before b02_integral n=10000
+0.15 0.03 0.01 1/270 453
+COMMAND         %CPU STAT
+python3          3.9 S+
+systemd          3.5 Ss
+systemd          1.1 Ss
+systemd-journal  1.0 S<s
+systemd-resolve  0.9 Ss
+systemd-udevd    0.8 Ss
+unattended-upgr  0.6 Ssl
+systemd-timesyn  0.5 Ssl
+
+2026-12-08T02:28:10.068314+00:00 before b03_fibonacci n=16
+0.15 0.03 0.01 1/270 463
+COMMAND         %CPU STAT
+systemd          3.4 Ss
+python3          3.3 S+
+systemd          1.0 Ss
+systemd-journal  0.9 S<s
+systemd-resolve  0.8 Ss
+systemd-udevd    0.7 Ss
+unattended-upgr  0.6 Ssl
+systemd-timesyn  0.5 Ssl
+
+2026-12-08T02:28:10.455231+00:00 before b04_sort n=100
+0.15 0.03 0.01 1/270 473
+COMMAND         %CPU STAT
+systemd          3.3 Ss
+python3          3.2 S+
+systemd          1.0 Ss
+systemd-journal  0.9 S<s
+systemd-resolve  0.8 Ss
+systemd-udevd    0.7 Ss
+unattended-upgr  0.6 Ssl
+systemd-timesyn  0.5 Ssl
+
+2026-12-08T02:28:10.911890+00:00 before b05_string n=5000
+0.15 0.03 0.01 1/270 483
+COMMAND         %CPU STAT
+systemd          3.2 Ss
+python3          3.0 S+
+systemd          1.0 Ss
+systemd-journal  0.8 S<s
+systemd-resolve  0.8 Ss
+systemd-udevd    0.7 Ss
+unattended-upgr  0.5 Ssl
+systemd-timesyn  0.5 Ssl
+
+2026-12-08T02:28:11.401936+00:00 before b06_records n=1000
+0.15 0.03 0.01 1/270 493
+COMMAND         %CPU STAT
+systemd          3.0 Ss
+python3          2.9 S+
+systemd          0.9 Ss
+systemd-journal  0.8 S<s
+systemd-resolve  0.7 Ss
+systemd-udevd    0.7 Ss
+unattended-upgr  0.5 Ssl
+systemd-timesyn  0.4 Ssl
+
+2026-12-08T02:28:11.818125+00:00 experiment ended
+0.15 0.03 0.01 1/270 503
+COMMAND         %CPU STAT
+systemd          2.9 Ss
+python3          2.5 S+
+systemd          0.9 Ss
+systemd-journal  0.8 S<s
+systemd-resolve  0.7 Ss
+systemd-udevd    0.6 Ss
+unattended-upgr  0.5 Ssl
+systemd-timesyn  0.4 Ssl
+

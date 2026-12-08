@@ -1,0 +1,5 @@
+command: python3 benchmark/run_benchmarks.py --quick --timeout 0.001 --output-dir benchmark/results/timeout_check
+Results: /mnt/d/GitHub/WYJ/benchmark/results/timeout_check
+b01_integer n=10000 warmup 0 WYJ: TIMEOUT 0.001912752 s
+Stopped on failure: TIMEOUT; inspect raw_results.csv.
+exit=1

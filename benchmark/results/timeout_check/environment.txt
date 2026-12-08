@@ -1,0 +1,121 @@
+UTC: 2026-12-08T02:28:01.281369+00:00
+Python: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+Python executable: /usr/bin/python3
+Platform: Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+CPU count: 16
+Mode: quick; repeats: 1; timeout: 0.001s
+WYJ language/version declaration:
+# WYJ v1.0 语言参考规范（Language Reference）
+
+- 语言名称：WYJ
+- 文件扩展名：`.wyj`
+- 文档版本：1.2（完整参考规范；含 1.1 的浮点数修订）
+- 语言类别：动态类型、通用解释型脚本语言
+- 实现目标：Python 3 标准库、递归下降分析、AST 解释执行
+- 状态：设计规范，尚未对实际解释器进行一致性验证；本文所有示例结果均为预期结果，不是实测记录。
+- 版本历史：1.0 初始设计；1.1 新增浮点数，`/` 改为普通除法，`//` 为整数整除；1.2 保留既定语法与功能，细化执行顺序、静态检查、数据模型、接口契约、异常边界与一致性测试。
+Git branch: dev/benchmark
+Git HEAD: 98194494e462c939121067ebe8df804797f2e255
+Git status before measurement:
+?? agent_logs/benchmark/
+?? benchmark/.capture.sh
+?? benchmark/results/
+GNU time: time (GNU Time) UNKNOWN
+Copyright (C) 2018 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Written by David Keppel, David MacKenzie, and Assaf Gordon.
+OS:
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+CPU:
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 8845H w/ Radeon 780M Graphics
+CPU family:                              25
+Model:                                   117
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                2
+BogoMIPS:                                7585.84
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                8 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Vulnerable: No microcode
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Memory:
+total        used        free      shared  buff/cache   available
+Mem:           6.6Gi       629Mi       4.9Gi       4.1Mi       1.3Gi       6.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+Source SHA256:
+ee9cbae594111914b440b9721e0564da18531207cb9c48bfa8677821ac8b70ea  main.py
+60cb660ad8dbc4a28eeae659eb39225dd349e0ec2ba2a76bcf88a4de3916c190  interpreter/__init__.py
+bc517eebb5d781b41d2ab919e11496890297344347c47a00be206cb74715c86b  interpreter/ast_nodes.py
+9df675f85baf5f98d4e992f21ca1799bc4b98f482845412f7375d987c2eebb51  interpreter/builtin_functions.py
+a9c6196b04d4182d86030fbe57ed56c3b1655a8f3ef2bee25574742df1d39afa  interpreter/builtin_signatures.py
+c23bbfe2c1e41cde67f86ca459d7eb3deac65e40ffacf368557ef81f4b04a1c0  interpreter/environment.py
+8992aaa3b2cec99a3e640d3364bbc75ff3939a7747c8e27f4806c87495e8088c  interpreter/errors.py
+4a4389236170780983009f444bb929e9ab55b2f2afea05b9980132b2389b14cc  interpreter/interpreter.py
+f501d8563ef960880cb097ba7144ad112e06f1d36efa96769d2b458b927fb109  interpreter/lexer.py
+cfb3f791509055044e74e2ae62be37e916ba9663c2ae5433a95abf32fd482f4f  interpreter/parser.py
+01ce3a236a3ad0c422990732bc5c2dc11b40c6bbfe055292270199ffed0a8ec0  interpreter/source.py
+377b08a232fcccd98d34de8a79bef8e9770db3e826edebcca27273d6de928120  interpreter/source_positions.py
+ead777a9ef3cdbd4af851757d8d6cb2043ec51b53fcad60602c9a28085aed5fa  interpreter/static_checker.py
+2de53587c65e6a9b8a105bd38fb2a2cf688851850debee96a587fce8b463d680  interpreter/tokens.py
+ff55ba7d1d55b97238274ad4f7fd89adf767c469ba67aa8cdea9b9d97d70d316  interpreter/values.py
+b9a6255974d3819ea4a05b09f39b1fd2ce54104372fe8d995f9c15511d0710bb  benchmark/run_benchmarks.py
+48b4a7263141824270326c73b099e4fb815ed0b37a056deefec0b075041d6e2f  benchmark/wyj/b01_integer.wyj
+d5deea5d351fb93f35bcd3fb5fb20d33d87756961277b7a5204674c4b1b23517  benchmark/wyj/b02_integral.wyj
+1dd709141aa5cdd5ccb7aabae10378da5de1bd3f54752ebc16005bcd0271b2a6  benchmark/wyj/b03_fibonacci.wyj
+679f89c5167eb9861e6421e0d4b2002e9d114950d4da9b8b6b39d5b66f06728b  benchmark/wyj/b04_sort.wyj
+1aec963e1fd65b522e1f0c57144018bbd1f6314e275fb742f7d48f0fed4242cf  benchmark/wyj/b05_string.wyj
+fbe37e1e7da1273bc215ea9e06b3c1f6394aba5bbcbee7e32aa4b8e38ebb5a8b  benchmark/wyj/b06_records.wyj
+3be4338ecf65ad41c616292fa8e0adf8ef66554fb6829912e10721db1124429b  benchmark/python/b01_integer.py
+4f3b06fc7c0a33781903c00dd98a2fb131976dd7d40da2a3004f7bfd9a1277af  benchmark/python/b02_integral.py
+2d59c7cb3f162ed9e1398b2bd88589b63aa647de85c39b1dce83879059d6d015  benchmark/python/b03_fibonacci.py
+4e51cfbf3ae6cb0a79f70894c210afa8c636249f4b8ac641aa42df6e18823dec  benchmark/python/b04_sort.py
+2bba957e6d07de6b8eadfbe58d3c6a5cef07198e8e3865bc397c0dbc97131ed6  benchmark/python/b05_string.py
+1c4eeeb7b8f0a05bcedb78239698e2222703a7ea996b2526da16c8b003439265  benchmark/python/b06_records.py

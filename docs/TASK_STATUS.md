@@ -84,3 +84,9 @@
 | 任务 | 状态 | 证据 | 人工验收 |
 |---|---|---|---|
 | 课程任务五 · WYJ Campus Navigator | DONE | WSL2 下 15 项交互测试全部通过。[协作摘要](../agent_logs/application/DEVELOPMENT.md) · [测试报告](../app/TEST_REPORT.md) | 待确认 |
+
+## WYJ 与 Python 性能比较交付
+
+| 任务 | 状态 | 证据 | 人工验收 |
+|---|---|---|---|
+| WYJ 与 Python 性能比较 | DONE | WSL2 完整实验 360 次正式运行和 36 次预热均通过。[实验报告](../benchmark/PERFORMANCE_REPORT.md) · [协作摘要](../agent_logs/benchmark/DEVELOPMENT.md) | 待确认 |

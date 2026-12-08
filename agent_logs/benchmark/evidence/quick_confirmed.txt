@@ -1,0 +1,28 @@
+command: python3 benchmark/run_benchmarks.py --quick --output-dir benchmark/results/quick_confirmed
+Results: /mnt/d/GitHub/WYJ/benchmark/results/quick_confirmed
+b01_integer n=10000 warmup 0 WYJ: PASS 0.213334717 s
+b01_integer n=10000 warmup 0 Python: PASS 0.026495661 s
+b01_integer n=10000 formal 1 Python: PASS 0.027074087 s
+b01_integer n=10000 formal 1 WYJ: PASS 0.201277759 s
+b02_integral n=10000 warmup 0 WYJ: PASS 0.252356433 s
+b02_integral n=10000 warmup 0 Python: PASS 0.025846908 s
+b02_integral n=10000 formal 1 Python: PASS 0.023483211 s
+b02_integral n=10000 formal 1 WYJ: PASS 0.258245806 s
+b03_fibonacci n=16 warmup 0 WYJ: PASS 0.162149614 s
+b03_fibonacci n=16 warmup 0 Python: PASS 0.023784006 s
+b03_fibonacci n=16 formal 1 Python: PASS 0.024169765 s
+b03_fibonacci n=16 formal 1 WYJ: PASS 0.158807455 s
+b04_sort n=100 warmup 0 WYJ: PASS 0.194595160 s
+b04_sort n=100 warmup 0 Python: PASS 0.027093594 s
+b04_sort n=100 formal 1 Python: PASS 0.024448894 s
+b04_sort n=100 formal 1 WYJ: PASS 0.190127209 s
+b05_string n=5000 warmup 0 WYJ: PASS 0.203325572 s
+b05_string n=5000 warmup 0 Python: PASS 0.026797332 s
+b05_string n=5000 formal 1 Python: PASS 0.027486756 s
+b05_string n=5000 formal 1 WYJ: PASS 0.212369629 s
+b06_records n=1000 warmup 0 WYJ: PASS 0.168937284 s
+b06_records n=1000 warmup 0 Python: PASS 0.025774543 s
+b06_records n=1000 formal 1 Python: PASS 0.025058615 s
+b06_records n=1000 formal 1 WYJ: PASS 0.174389272 s
+All 6 groups passed. Summary: /mnt/d/GitHub/WYJ/benchmark/results/quick_confirmed/SUMMARY.md
+exit=0
