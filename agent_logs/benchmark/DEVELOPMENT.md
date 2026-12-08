@@ -31,3 +31,11 @@
 standard 的 B05 中规模出现 23.76% CV，full 同规模为 7.24%。full 最高 19.72%，未追加测量。所有有效样本保留。五条 GNU real 较单调时钟高约 0.64–0.71 秒，后查本机 GNU time 使用 `gettimeofday`，CPython `perf_counter` 使用不可调整的 `CLOCK_MONOTONIC`。时钟调整仅是可能原因。另记录了 B03 大规模持续偏高的 sys 时间。R 的全量范围为 6.46–86.19，始终使用单调墙钟中位数。 [时钟诊断](evidence/clock_sources.txt) · [异常说明](../../benchmark/results/full_20261208T022918_807518Z/ANOMALIES.md)
 
 实验报告和 14 道现场问答已整理，尚待人工验收。未收到当前任务授权后的进一步修改意见。拟提交本次实测、图表、说明和索引。原始会话将按授权复制到 Git 忽略的 `agent_logs/transcripts/benchmark.jsonl`，提交后核对 SHA 及工作区。
+
+## 提交与本地归档核对
+
+实测及报告提交 `d2fcb83a9ba04bb1708684b57c0eaf972f405f6b` 已核对，提交后分支为 `dev/benchmark`，工作区干净。standard 与 full 的 28 个源文件散列一致，未修改解释器和被测脚本。文档本地链接通过检查，暂存区保留 `load.txt` 原始的快照分隔空行。
+
+2026-12-08 10:38:40（UTC+08:00）从当前会话原件复制至本地 `agent_logs/transcripts/benchmark.jsonl`，包含同一会话内此前的仓库协作内容以及本实验截至实测提交的工具记录。回读 714 条 JSONL 均可解析，共 2,090,708 字节，SHA-256 为 `155849c65693e354f0c900ac8507ac163087fdfba2c4a3057e4df4986c473dc5`。快照未经脱敏，Git 忽略该路径，实测提交树中无快照。
+
+归档收尾时，旧版 Windows PowerShell 不支持用 `&&` 连接检查与提交，首次组合命令退出 1，未执行 Git。随后分开检查和提交。
