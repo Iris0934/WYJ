@@ -1,0 +1,32 @@
+let n := int(input(""))
+let a := []
+let i := n
+while i > 0 do
+    append(a, i)
+    i := i - 1
+end
+i := 1
+while i < n do
+    let key := a[i]
+    let j := i - 1
+    while j >= 0 and a[j] > key do
+        a[j + 1] := a[j]
+        j := j - 1
+    end
+    a[j + 1] := key
+    i := i + 1
+end
+let valid := true
+let total := 0
+i := 0
+while i < n do
+    when a[i] != i + 1 do
+        valid := false
+    end
+    total := total + a[i]
+    i := i + 1
+end
+print(valid)
+print(total)
+print(a[0])
+print(a[n - 1])

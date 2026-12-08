@@ -1,0 +1,12 @@
+command: python -B benchmark/.analyze.py benchmark/results/full_20261208T022918_807518Z
+quick_20261208T022531_349917Z: 6 groups, 12 formal, 12 warmup; PASS, order/exit/summary independently checked
+quick_confirmed: 6 groups, 12 formal, 12 warmup; PASS, order/exit/summary independently checked
+standard_20261208T022811_967547Z: 6 groups, 120 formal, 12 warmup; PASS, order/exit/summary independently checked
+full_20261208T022918_807518Z: 18 groups, 360 formal, 36 warmup; PASS, order/exit/summary independently checked
+timeout_check: TIMEOUT, subprocess exit -9, no complete ratios; PASS
+Chart environment: 3.12.7 matplotlib 3.9.2
+wrote median_times.png
+wrote ratios.png
+wrote scale_trends.png
+wrote trial_boxplots.png
+exit=0

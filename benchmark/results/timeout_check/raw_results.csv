@@ -1,0 +1,2 @@
+case,n,language,phase,trial,elapsed_ns,elapsed_s,real_s,user_s,sys_s,time_output,exit_code,status,output_ok,failure,stdout,stderr,expected,command
+b01_integer,10000,WYJ,warmup,0,1912752,0.001912752,,,,,-9,TIMEOUT,False,TIMEOUT,,,[333283335000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj

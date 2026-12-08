@@ -148,3 +148,9 @@ WSL2 实测 144 个用例全部通过，覆盖规范 70 个编号与 12 个内�
 [原始会话本地快照](transcripts/application.jsonl)来自当前会话 `01a2519a-8dd7-7da1-aa43-e1e5fa566e7b`，保存在 Git 忽略目录，未经脱敏。快照覆盖截至复制时已经落盘的内容。
 
 已核对应用交付提交 `24eb19ccd066a6d7075abafb2c0a2fb873f37223`。2026-12-08 02:03（UTC+08:00）的快照包含 220 条可解析记录，共 782,028 字节，覆盖主提交的工具结果。[记录与校验信息](application/DEVELOPMENT.md#git-与原始会话)
+
+## WYJ 与 Python 性能比较实验
+
+在 WSL2 Ubuntu 24.04.1 LTS、Python 3.12.3 完成六组基准。完整实验 360 次正式运行和 36 次预热全部校验通过，待人工验收。实测源码提交为 `98194494e462c939121067ebe8df804797f2e255`。[协作摘要](benchmark/DEVELOPMENT.md) · [执行证据](benchmark/evidence/full.txt) · [实验报告](../benchmark/PERFORMANCE_REPORT.md)
+
+实测及报告提交为 `d2fcb83a9ba04bb1708684b57c0eaf972f405f6b`。[本地原始会话快照](transcripts/benchmark.jsonl)已回读校验，共 714 条 JSONL 记录，包含实测提交结果，由 Git 忽略。 [校验信息](benchmark/DEVELOPMENT.md#提交与本地归档核对)

@@ -1,0 +1,228 @@
+2026-12-08T02:29:19.920352+00:00 before b01_integer n=10000
+0.42 0.16 0.06 1/306 383
+COMMAND         %CPU STAT
+systemd          9.7 Ss
+python3          7.3 S+
+systemd          3.7 Ss
+snapd            3.3 Ssl
+systemd-journal  3.3 S<s
+systemd-udevd    2.4 Ss
+unattended-upgr  2.4 Ssl
+systemd-resolve  1.9 Ss
+
+2026-12-08T02:29:22.857157+00:00 before b01_integer n=100000
+0.47 0.17 0.06 1/282 429
+COMMAND         %CPU STAT
+systemd          5.5 Ss
+python3          3.3 S+
+systemd-journal  1.7 S<s
+snapd            1.6 Ssl
+systemd          1.3 Ss
+systemd-udevd    1.2 Ss
+unattended-upgr  1.1 Ssl
+systemd-resolve  0.9 Ss
+
+2026-12-08T02:29:32.527536+00:00 before b01_integer n=500000
+0.51 0.18 0.07 1/270 479
+COMMAND         %CPU STAT
+systemd          2.3 Ss
+python3          1.3 S+
+systemd-journal  0.6 S<s
+systemd-udevd    0.5 Ss
+unattended-upgr  0.4 Ssl
+systemd          0.4 Ss
+systemd-resolve  0.3 Ss
+systemd-timesyn  0.3 Ssl
+
+2026-12-08T02:30:12.281050+00:00 before b02_integral n=10000
+0.75 0.29 0.11 1/268 528
+COMMAND         %CPU STAT
+systemd          0.7 Ss
+python3          0.4 S+
+systemd-journal  0.1 S<s
+systemd-udevd    0.1 Ss
+unattended-upgr  0.1 Ssl
+systemd          0.1 Ss
+systemd-resolve  0.1 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:30:15.764505+00:00 before b02_integral n=50000
+0.77 0.30 0.11 1/268 574
+COMMAND         %CPU STAT
+systemd          0.6 Ss
+python3          0.4 S+
+systemd-journal  0.1 S<s
+systemd-udevd    0.1 Ss
+unattended-upgr  0.1 Ssl
+systemd          0.1 Ss
+systemd-resolve  0.1 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:30:25.508069+00:00 before b02_integral n=100000
+0.81 0.32 0.12 1/268 620
+COMMAND         %CPU STAT
+systemd          0.5 Ss
+python3          0.5 S+
+systemd-journal  0.1 S<s
+systemd-udevd    0.1 Ss
+unattended-upgr  0.1 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:30:41.461137+00:00 before b03_fibonacci n=16
+0.85 0.36 0.14 2/268 666
+COMMAND         %CPU STAT
+python3          0.4 S+
+systemd          0.4 Ss
+systemd-journal  0.1 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:30:43.828534+00:00 before b03_fibonacci n=20
+0.85 0.36 0.14 1/268 712
+COMMAND         %CPU STAT
+python3          0.5 S+
+systemd          0.4 Ss
+systemd-journal  0.1 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:30:47.612078+00:00 before b03_fibonacci n=24
+0.86 0.37 0.14 1/268 758
+COMMAND         %CPU STAT
+python3          0.5 S+
+systemd          0.4 Ss
+systemd-journal  0.1 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:31:14.940045+00:00 before b04_sort n=100
+1.06 0.46 0.18 1/268 804
+COMMAND         %CPU STAT
+python3          0.4 S+
+systemd          0.3 Ss
+systemd-journal  0.1 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:31:17.717877+00:00 before b04_sort n=300
+1.06 0.46 0.18 1/268 850
+COMMAND         %CPU STAT
+python3          0.4 S+
+systemd          0.3 Ss
+systemd-journal  0.1 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:31:24.736568+00:00 before b04_sort n=500
+1.05 0.47 0.19 1/268 896
+COMMAND         %CPU STAT
+python3          0.4 S+
+systemd          0.3 Ss
+systemd-journal  0.0 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:31:41.638029+00:00 before b05_string n=5000
+1.12 0.52 0.21 1/268 942
+COMMAND         %CPU STAT
+python3          0.4 S+
+systemd          0.2 Ss
+systemd-journal  0.0 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:31:44.205070+00:00 before b05_string n=20000
+1.12 0.52 0.21 1/268 988
+COMMAND         %CPU STAT
+python3          0.4 S+
+systemd          0.2 Ss
+systemd-journal  0.0 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:31:49.163306+00:00 before b05_string n=50000
+1.19 0.55 0.22 1/268 1034
+COMMAND         %CPU STAT
+python3          0.4 S+
+systemd          0.2 Ss
+systemd-journal  0.0 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:31:59.600460+00:00 before b06_records n=1000
+1.16 0.56 0.23 1/268 1080
+COMMAND         %CPU STAT
+python3          0.4 S+
+systemd          0.2 Ss
+systemd-journal  0.0 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:32:02.928189+00:00 before b06_records n=5000
+1.23 0.59 0.24 1/268 1126
+COMMAND         %CPU STAT
+python3          0.5 S+
+systemd          0.2 Ss
+systemd-journal  0.0 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:32:06.643960+00:00 before b06_records n=20000
+1.21 0.60 0.24 1/268 1172
+COMMAND         %CPU STAT
+python3          0.5 S+
+systemd          0.2 Ss
+systemd-journal  0.0 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+
+2026-12-08T02:32:14.456097+00:00 experiment ended
+1.19 0.60 0.25 1/268 1218
+COMMAND         %CPU STAT
+python3          0.5 S+
+systemd          0.2 Ss
+systemd-journal  0.0 S<s
+systemd-udevd    0.0 Ss
+unattended-upgr  0.0 Ssl
+systemd          0.0 Ss
+systemd-resolve  0.0 Ss
+systemd-timesyn  0.0 Ssl
+

@@ -1,0 +1,9 @@
+command: dpkg-query -W time
+time	1.9-0.2build1
+command: objdump -d /usr/bin/time | grep gettimeofday
+00000000000022a0 <gettimeofday@plt>:
+    2657:	e8 44 fc ff ff       	call   22a0 <gettimeofday@plt>
+    26c8:	e8 d3 fb ff ff       	call   22a0 <gettimeofday@plt>
+command: python3 -c [perf_counter clock info]
+namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)
+exit=0

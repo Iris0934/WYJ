@@ -1,0 +1,815 @@
+case,n,language,phase,trial,elapsed_ns,elapsed_s,real_s,user_s,sys_s,time_output,exit_code,status,output_ok,failure,stdout,stderr,expected,command
+b01_integer,100000,WYJ,warmup,0,799764089,0.799764089,0.79,0.69,0.01,"real 0.79
+user 0.69
+sys 0.01
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,Python,warmup,0,36892176,0.036892176,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,Python,formal,1,42176337,0.042176337,0.04,0.02,0.00,"real 0.04
+user 0.02
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,WYJ,formal,1,790083592,0.790083592,0.78,0.67,0.02,"real 0.78
+user 0.67
+sys 0.02
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,WYJ,formal,2,814175917,0.814175917,0.81,0.70,0.03,"real 0.81
+user 0.70
+sys 0.03
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,Python,formal,2,37466511,0.037466511,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,Python,formal,3,35584416,0.035584416,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,WYJ,formal,3,812889772,0.812889772,0.81,0.70,0.02,"real 0.81
+user 0.70
+sys 0.02
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,WYJ,formal,4,806722913,0.806722913,0.80,0.71,0.01,"real 0.80
+user 0.71
+sys 0.01
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,Python,formal,4,38883850,0.038883850,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,Python,formal,5,38130968,0.038130968,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,WYJ,formal,5,829815952,0.829815952,0.82,0.72,0.01,"real 0.82
+user 0.72
+sys 0.01
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,WYJ,formal,6,824787539,0.824787539,0.82,0.72,0.01,"real 0.82
+user 0.72
+sys 0.01
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,Python,formal,6,36958085,0.036958085,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,Python,formal,7,33532565,0.033532565,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,WYJ,formal,7,817901364,0.817901364,0.81,0.71,0.01,"real 0.81
+user 0.71
+sys 0.01
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,WYJ,formal,8,822856748,0.822856748,0.82,0.72,0.01,"real 0.82
+user 0.72
+sys 0.01
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,Python,formal,8,34454351,0.034454351,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,Python,formal,9,37067102,0.037067102,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b01_integer,100000,WYJ,formal,9,833558912,0.833558912,0.83,0.73,0.01,"real 0.83
+user 0.73
+sys 0.01
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,WYJ,formal,10,825621180,0.825621180,0.82,0.71,0.01,"real 0.82
+user 0.71
+sys 0.01
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b01_integer.wyj
+b01_integer,100000,Python,formal,10,38319439,0.038319439,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"333328333350000
+",,[333328333350000],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b01_integer.py
+b02_integral,50000,WYJ,warmup,0,775947677,0.775947677,0.77,0.67,0.01,"real 0.77
+user 0.67
+sys 0.01
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,Python,warmup,0,35190668,0.035190668,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,Python,formal,1,36864195,0.036864195,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,WYJ,formal,1,781116703,0.781116703,0.78,0.68,0.01,"real 0.78
+user 0.68
+sys 0.01
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,WYJ,formal,2,765182881,0.765182881,0.76,0.65,0.02,"real 0.76
+user 0.65
+sys 0.02
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,Python,formal,2,32625110,0.032625110,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,Python,formal,3,32647236,0.032647236,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,WYJ,formal,3,764265868,0.764265868,0.76,0.66,0.01,"real 0.76
+user 0.66
+sys 0.01
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,WYJ,formal,4,798446080,0.798446080,0.79,0.70,0.01,"real 0.79
+user 0.70
+sys 0.01
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,Python,formal,4,32630290,0.032630290,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,Python,formal,5,34862527,0.034862527,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,WYJ,formal,5,764299576,0.764299576,0.76,0.66,0.01,"real 0.76
+user 0.66
+sys 0.01
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,WYJ,formal,6,777710305,0.777710305,0.77,0.67,0.01,"real 0.77
+user 0.67
+sys 0.01
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,Python,formal,6,34395803,0.034395803,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,Python,formal,7,34181268,0.034181268,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,WYJ,formal,7,763930053,0.763930053,0.76,0.64,0.02,"real 0.76
+user 0.64
+sys 0.02
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,WYJ,formal,8,738936492,0.738936492,0.73,0.69,0.02,"real 0.73
+user 0.69
+sys 0.02
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,Python,formal,8,35051646,0.035051646,0.03,0.01,0.01,"real 0.03
+user 0.01
+sys 0.01
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,Python,formal,9,33731029,0.033731029,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b02_integral,50000,WYJ,formal,9,701968746,0.701968746,0.70,0.67,0.01,"real 0.70
+user 0.67
+sys 0.01
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,WYJ,formal,10,695763670,0.695763670,0.69,0.64,0.02,"real 0.69
+user 0.64
+sys 0.02
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b02_integral.wyj
+b02_integral,50000,Python,formal,10,29854131,0.029854131,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"3.141592653623119
+",,[3.141592653623127],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b02_integral.py
+b03_fibonacci,20,WYJ,warmup,0,273897542,0.273897542,0.27,0.17,0.04,"real 0.27
+user 0.17
+sys 0.04
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,Python,warmup,0,25771762,0.025771762,0.02,0.00,0.00,"real 0.02
+user 0.00
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,Python,formal,1,23987771,0.023987771,0.02,0.00,0.01,"real 0.02
+user 0.00
+sys 0.01
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,WYJ,formal,1,281719986,0.281719986,0.28,0.19,0.03,"real 0.28
+user 0.19
+sys 0.03
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,WYJ,formal,2,291285378,0.291285378,0.28,0.19,0.03,"real 0.28
+user 0.19
+sys 0.03
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,Python,formal,2,28735698,0.028735698,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,Python,formal,3,24738977,0.024738977,0.02,0.00,0.00,"real 0.02
+user 0.00
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,WYJ,formal,3,292519827,0.292519827,0.29,0.18,0.03,"real 0.29
+user 0.18
+sys 0.03
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,WYJ,formal,4,296161202,0.296161202,0.29,0.20,0.01,"real 0.29
+user 0.20
+sys 0.01
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,Python,formal,4,25517830,0.025517830,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,Python,formal,5,25239880,0.025239880,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,WYJ,formal,5,295066837,0.295066837,0.29,0.18,0.04,"real 0.29
+user 0.18
+sys 0.04
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,WYJ,formal,6,294617011,0.294617011,0.29,0.19,0.03,"real 0.29
+user 0.19
+sys 0.03
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,Python,formal,6,26685157,0.026685157,0.02,0.00,0.00,"real 0.02
+user 0.00
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,Python,formal,7,27080666,0.027080666,0.02,0.00,0.01,"real 0.02
+user 0.00
+sys 0.01
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,WYJ,formal,7,288600273,0.288600273,0.28,0.19,0.03,"real 0.28
+user 0.19
+sys 0.03
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,WYJ,formal,8,324455530,0.324455530,0.32,0.19,0.05,"real 0.32
+user 0.19
+sys 0.05
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,Python,formal,8,25002924,0.025002924,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,Python,formal,9,23914945,0.023914945,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b03_fibonacci,20,WYJ,formal,9,299818237,0.299818237,0.29,0.20,0.02,"real 0.29
+user 0.20
+sys 0.02
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,WYJ,formal,10,295122276,0.295122276,0.29,0.18,0.04,"real 0.29
+user 0.18
+sys 0.04
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b03_fibonacci.wyj
+b03_fibonacci,20,Python,formal,10,26445051,0.026445051,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"6765
+",,[6765],/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b03_fibonacci.py
+b04_sort,300,WYJ,warmup,0,564593435,0.564593435,0.56,0.46,0.01,"real 0.56
+user 0.46
+sys 0.01
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,Python,warmup,0,34493579,0.034493579,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,Python,formal,1,30598617,0.030598617,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,WYJ,formal,1,574406996,0.574406996,0.57,0.46,0.01,"real 0.57
+user 0.46
+sys 0.01
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,WYJ,formal,2,569683920,0.569683920,0.56,0.47,0.00,"real 0.56
+user 0.47
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,Python,formal,2,31310157,0.031310157,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,Python,formal,3,29695315,0.029695315,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,WYJ,formal,3,563071608,0.563071608,0.56,0.46,0.01,"real 0.56
+user 0.46
+sys 0.01
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,WYJ,formal,4,574360210,0.574360210,0.57,0.47,0.00,"real 0.57
+user 0.47
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,Python,formal,4,35647073,0.035647073,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,Python,formal,5,27841904,0.027841904,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,WYJ,formal,5,585967732,0.585967732,0.58,0.48,0.00,"real 0.58
+user 0.48
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,WYJ,formal,6,597682154,0.597682154,0.59,0.47,0.03,"real 0.59
+user 0.47
+sys 0.03
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,Python,formal,6,28808624,0.028808624,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,Python,formal,7,28173277,0.028173277,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,WYJ,formal,7,577366359,0.577366359,0.57,0.47,0.00,"real 0.57
+user 0.47
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,WYJ,formal,8,603703445,0.603703445,0.60,0.50,0.01,"real 0.60
+user 0.50
+sys 0.01
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,Python,formal,8,31357977,0.031357977,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,Python,formal,9,28456843,0.028456843,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b04_sort,300,WYJ,formal,9,571057326,0.571057326,0.56,0.46,0.02,"real 0.56
+user 0.46
+sys 0.02
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,WYJ,formal,10,642497187,0.642497187,0.64,0.55,0.00,"real 0.64
+user 0.55
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b04_sort.wyj
+b04_sort,300,Python,formal,10,29271708,0.029271708,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"true
+45150
+1
+300
+",,"['true', 45150, 1, 300]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b04_sort.py
+b05_string,20000,WYJ,warmup,0,412910026,0.412910026,0.41,0.30,0.02,"real 0.41
+user 0.30
+sys 0.02
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,Python,warmup,0,31473579,0.031473579,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,Python,formal,1,30788968,0.030788968,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,WYJ,formal,1,414846942,0.414846942,0.41,0.30,0.01,"real 0.41
+user 0.30
+sys 0.01
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,WYJ,formal,2,414255210,0.414255210,0.41,0.29,0.02,"real 0.41
+user 0.29
+sys 0.02
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,Python,formal,2,35893195,0.035893195,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,Python,formal,3,31656453,0.031656453,0.03,0.00,0.01,"real 0.03
+user 0.00
+sys 0.01
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,WYJ,formal,3,462044183,0.462044183,0.46,0.35,0.01,"real 0.46
+user 0.35
+sys 0.01
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,WYJ,formal,4,466976186,0.466976186,0.46,0.34,0.01,"real 0.46
+user 0.34
+sys 0.01
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,Python,formal,4,30087418,0.030087418,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,Python,formal,5,33167022,0.033167022,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,WYJ,formal,5,391417747,0.391417747,0.38,0.29,0.02,"real 0.38
+user 0.29
+sys 0.02
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,WYJ,formal,6,711578224,0.711578224,0.71,0.61,0.00,"real 0.71
+user 0.61
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,Python,formal,6,28536210,0.028536210,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,Python,formal,7,29227271,0.029227271,0.02,0.00,0.01,"real 0.02
+user 0.00
+sys 0.01
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,WYJ,formal,7,365129085,0.365129085,0.36,0.30,0.00,"real 0.36
+user 0.30
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,WYJ,formal,8,376500408,0.376500408,0.37,0.30,0.01,"real 0.37
+user 0.30
+sys 0.01
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,Python,formal,8,27780952,0.027780952,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,Python,formal,9,31656011,0.031656011,0.03,0.02,0.00,"real 0.03
+user 0.02
+sys 0.00
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b05_string,20000,WYJ,formal,9,375013947,0.375013947,0.37,0.27,0.04,"real 0.37
+user 0.27
+sys 0.04
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,WYJ,formal,10,376436892,0.376436892,0.37,0.29,0.02,"real 0.37
+user 0.29
+sys 0.02
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b05_string.wyj
+b05_string,20000,Python,formal,10,31200553,0.031200553,0.02,0.00,0.01,"real 0.02
+user 0.00
+sys 0.01
+",0,PASS,True,,"5420
+277800
+",,"[5420, 277800]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b05_string.py
+b06_records,5000,WYJ,warmup,0,304526374,0.304526374,0.30,0.20,0.01,"real 0.30
+user 0.20
+sys 0.01
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,Python,warmup,0,28866576,0.028866576,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,Python,formal,1,31441178,0.031441178,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,WYJ,formal,1,324173556,0.324173556,0.32,0.21,0.02,"real 0.32
+user 0.21
+sys 0.02
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,WYJ,formal,2,294951193,0.294951193,0.29,0.20,0.00,"real 0.29
+user 0.20
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,Python,formal,2,31410293,0.031410293,0.02,0.01,0.01,"real 0.02
+user 0.01
+sys 0.01
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,Python,formal,3,29316186,0.029316186,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,WYJ,formal,3,294575200,0.294575200,0.29,0.20,0.01,"real 0.29
+user 0.20
+sys 0.01
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,WYJ,formal,4,290844963,0.290844963,0.28,0.19,0.01,"real 0.28
+user 0.19
+sys 0.01
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,Python,formal,4,32546843,0.032546843,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,Python,formal,5,31637059,0.031637059,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,WYJ,formal,5,303464134,0.303464134,0.30,0.18,0.03,"real 0.30
+user 0.18
+sys 0.03
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,WYJ,formal,6,309355358,0.309355358,0.30,0.20,0.01,"real 0.30
+user 0.20
+sys 0.01
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,Python,formal,6,29033244,0.029033244,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,Python,formal,7,31360849,0.031360849,0.02,0.00,0.01,"real 0.02
+user 0.00
+sys 0.01
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,WYJ,formal,7,328633039,0.328633039,0.32,0.19,0.03,"real 0.32
+user 0.19
+sys 0.03
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,WYJ,formal,8,317974940,0.317974940,0.31,0.20,0.01,"real 0.31
+user 0.20
+sys 0.01
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,Python,formal,8,34456644,0.034456644,0.03,0.01,0.00,"real 0.03
+user 0.01
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,Python,formal,9,28624815,0.028624815,0.02,0.01,0.00,"real 0.02
+user 0.01
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py
+b06_records,5000,WYJ,formal,9,301038709,0.301038709,0.29,0.19,0.02,"real 0.29
+user 0.19
+sys 0.02
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,WYJ,formal,10,301526421,0.301526421,0.30,0.19,0.01,"real 0.30
+user 0.19
+sys 0.01
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B main.py benchmark/wyj/b06_records.wyj
+b06_records,5000,Python,formal,10,28354658,0.028354658,0.02,0.00,0.00,"real 0.02
+user 0.00
+sys 0.00
+",0,PASS,True,,"2031
+100
+50.0196
+10.94
+",,"[2031, 100, 50.0196, 10.94]",/usr/bin/time -p /usr/bin/python3 -B benchmark/python/b06_records.py

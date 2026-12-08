@@ -1,0 +1,33 @@
+fn make_student(i) do
+    return record {id: i, name: "student-" + str(i), score: (i * 17 + 23) % 101}
+end
+let n := int(input(""))
+let students := []
+let i := 0
+while i < n do
+    append(students, make_student(i))
+    i := i + 1
+end
+let passed := 0
+let excellent := 0
+let total := 0
+let highest := -1
+i := 0
+while i < len(students) do
+    let score := students[i].score
+    when score >= 60 do
+        passed := passed + 1
+    end
+    when score >= 90 do
+        excellent := excellent + 1
+    end
+    when score > highest do
+        highest := score
+    end
+    total := total + score
+    i := i + 1
+end
+print(passed)
+print(highest)
+print(total / n)
+print(excellent / n * 100.0)

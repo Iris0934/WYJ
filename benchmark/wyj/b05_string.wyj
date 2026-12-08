@@ -1,0 +1,14 @@
+let n := int(input(""))
+let i := 0
+let hits := 0
+let total := 0
+while i < n do
+    let text := "task-" + str(i % 1000) + "-ready"
+    when contains(text, "7") do
+        hits := hits + 1
+    end
+    total := total + len(text)
+    i := i + 1
+end
+print(hits)
+print(total)

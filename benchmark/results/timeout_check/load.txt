@@ -1,0 +1,24 @@
+2026-12-08T02:28:07.914508+00:00 before b01_integer n=10000
+0.15 0.03 0.01 1/270 426
+COMMAND         %CPU STAT
+systemd          4.1 Ss
+systemd          1.4 Ss
+systemd-journal  1.1 S<s
+systemd-resolve  1.1 Ss
+systemd-udevd    0.9 Ss
+unattended-upgr  0.8 Ssl
+python3          0.7 S+
+systemd-timesyn  0.6 Ssl
+
+2026-12-08T02:28:07.930365+00:00 experiment ended
+0.15 0.03 0.01 1/270 430
+COMMAND         %CPU STAT
+systemd          4.1 Ss
+systemd          1.4 Ss
+systemd-journal  1.1 S<s
+systemd-resolve  1.0 Ss
+systemd-udevd    0.9 Ss
+python3          0.8 S+
+unattended-upgr  0.8 Ssl
+systemd-timesyn  0.6 Ssl
+

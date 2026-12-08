@@ -1,0 +1,7 @@
+case,n,planned_runs_per_language,wyj_count,wyj_median_s,wyj_mean_s,wyj_min_s,wyj_max_s,wyj_stdev_s,wyj_cv_pct,wyj_median_real_s,wyj_median_user_s,wyj_median_sys_s,python_count,python_median_s,python_mean_s,python_min_s,python_max_s,python_stdev_s,python_cv_pct,python_median_real_s,python_median_user_s,python_median_sys_s,complete,ratio_wyj_python
+b01_integer,10000,1,0,,,,,,,,,,0,,,,,,,,,,False,
+b02_integral,10000,1,0,,,,,,,,,,0,,,,,,,,,,False,
+b03_fibonacci,16,1,0,,,,,,,,,,0,,,,,,,,,,False,
+b04_sort,100,1,0,,,,,,,,,,0,,,,,,,,,,False,
+b05_string,5000,1,0,,,,,,,,,,0,,,,,,,,,,False,
+b06_records,1000,1,0,,,,,,,,,,0,,,,,,,,,,False,

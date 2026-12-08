@@ -1,0 +1,8 @@
+fn fib(n) do
+    when n <= 1 do
+        return n
+    end
+    return fib(n - 1) + fib(n - 2)
+end
+let n := int(input(""))
+print(fib(n))
