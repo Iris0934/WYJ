@@ -78,3 +78,9 @@
 ## 人类编程指南与 Agent Skill 交付
 
 课程任务四的专项工程验收已通过，待人工确认。Skill 元数据校验通过，三个教学示例在 WSL2 中的 5 项 CLI 检查全部通过。原始会话快照已在本地保存。[指南](PROGRAMMING_GUIDE.md) · [协作摘要](../agent_logs/developer_guide/DEVELOPMENT.md) · [测试证据](../agent_logs/developer_guide/evidence/attempt01_examples.txt)
+
+## 校园导航应用交付
+
+| 任务 | 状态 | 证据 | 人工验收 |
+|---|---|---|---|
+| 课程任务五 · WYJ Campus Navigator | DONE | WSL2 下 15 项交互测试全部通过。[协作摘要](../agent_logs/application/DEVELOPMENT.md) · [测试报告](../app/TEST_REPORT.md) | 待确认 |
